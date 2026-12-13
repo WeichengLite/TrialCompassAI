@@ -1,0 +1,228 @@
+[
+  {
+    "id": "d-standard-of-care",
+    "tier": "documented",
+    "statement": "Both HCC sources describe atezolizumab plus bevacizumab as standard of care for advanced or unresectable hepatocellular carcinoma.",
+    "population": "Advanced / unresectable HCC",
+    "directlyInHcc": true,
+    "sourceIds": [
+      "zhu-2022-nat-med",
+      "cappuyns-2025-j-hepatol"
+    ]
+  },
+  {
+    "id": "d-bev-anti-vegf",
+    "tier": "documented",
+    "statement": "Zhu et al. describe bevacizumab as an anti-vascular endothelial growth factor (VEGF) antibody and atezolizumab as an anti-PD-L1 antibody, given together as combination therapy for unresectable HCC.",
+    "population": "Unresectable HCC",
+    "directlyInHcc": true,
+    "sourceIds": [
+      "zhu-2022-nat-med"
+    ]
+  },
+  {
+    "id": "d-zhu-design",
+    "tier": "documented",
+    "statement": "Zhu et al. integrated molecular analyses of tumour samples from 358 patients with HCC in the GO30140 phase 1b and IMbrave150 phase 3 trials, treated with atezolizumab plus bevacizumab, atezolizumab alone or sorafenib.",
+    "population": "HCC, trial samples",
+    "directlyInHcc": true,
+    "sourceIds": [
+      "zhu-2022-nat-med"
+    ]
+  },
+  {
+    "id": "d-cappuyns-design",
+    "tier": "documented",
+    "statement": "Cappuyns et al. derived single-cell RNA-sequencing signatures for 21 cell phenotypes and applied them to 422 RNA-sequencing samples from patients with advanced HCC treated with atezolizumab plus bevacizumab (n = 317), atezolizumab (n = 47) or sorafenib (n = 58).",
+    "population": "Advanced HCC, RNA-seq samples",
+    "directlyInHcc": true,
+    "sourceIds": [
+      "cappuyns-2025-j-hepatol"
+    ]
+  },
+  {
+    "id": "d-il8-myeloid-source",
+    "tier": "documented",
+    "statement": "In patients with metastatic urothelial carcinoma and renal cell carcinoma, single-cell RNA sequencing showed IL8 is primarily expressed in circulating and intratumoral myeloid cells, and high IL8 expression was associated with downregulation of the antigen-presentation machinery.",
+    "caveat": "Observed outside HCC. Whether the same holds in HCC is not shown by the sources reviewed.",
+    "population": "Metastatic urothelial and renal cell carcinoma (not HCC)",
+    "directlyInHcc": false,
+    "sourceIds": [
+      "yuen-2020-nat-med"
+    ]
+  },
+  {
+    "id": "a-il8-pan-cancer",
+    "tier": "association",
+    "statement": "Elevated baseline serum IL-8 was associated with poor outcome in 1,344 patients with advanced cancers treated with nivolumab and/or ipilimumab, everolimus or docetaxel in phase 3 trials.",
+    "caveat": "Association with outcome. The abstract does not state that HCC was included, and the treatments do not include atezolizumab plus bevacizumab.",
+    "population": "Advanced cancers, tumour types not listed in the abstract",
+    "directlyInHcc": false,
+    "sourceIds": [
+      "schalper-2020-nat-med"
+    ]
+  },
+  {
+    "id": "a-il8-atezolizumab-uc-rcc",
+    "tier": "association",
+    "statement": "High IL-8 in plasma, peripheral blood mononuclear cells and tumours was associated with decreased efficacy of atezolizumab in metastatic urothelial carcinoma and renal cell carcinoma, including in classically CD8+ T cell inflamed tumours.",
+    "caveat": "Studied atezolizumab, not atezolizumab plus bevacizumab, and not in HCC.",
+    "population": "Metastatic urothelial and renal cell carcinoma (not HCC)",
+    "directlyInHcc": false,
+    "sourceIds": [
+      "yuen-2020-nat-med"
+    ]
+  },
+  {
+    "id": "a-il8-on-treatment-uc",
+    "tier": "association",
+    "statement": "In metastatic urothelial carcinoma, patients whose plasma IL-8 decreased on treatment had improved overall survival with atezolizumab but not with chemotherapy.",
+    "caveat": "Describes a decrease in IL-8. It does not describe treatment-induced increases, and it was not studied in HCC.",
+    "population": "Metastatic urothelial carcinoma (not HCC)",
+    "directlyInHcc": false,
+    "sourceIds": [
+      "yuen-2020-nat-med"
+    ]
+  },
+  {
+    "id": "a-zhu-preexisting-immunity",
+    "tier": "association",
+    "statement": "Pre-existing immunity (high CD274 expression, a T-effector signature and intratumoral CD8+ T cell density) was associated with better clinical outcomes with atezolizumab plus bevacizumab.",
+    "population": "HCC, trial samples",
+    "directlyInHcc": true,
+    "sourceIds": [
+      "zhu-2022-nat-med"
+    ]
+  },
+  {
+    "id": "a-zhu-treg-oncofetal",
+    "tier": "association",
+    "statement": "Reduced clinical benefit with atezolizumab plus bevacizumab was associated with a high regulatory T cell to effector T cell ratio and with expression of the oncofetal genes GPC3 and AFP.",
+    "population": "HCC, trial samples",
+    "directlyInHcc": true,
+    "sourceIds": [
+      "zhu-2022-nat-med"
+    ]
+  },
+  {
+    "id": "a-zhu-myeloid-vs-atezolizumab",
+    "tier": "association",
+    "statement": "Improved outcomes with atezolizumab plus bevacizumab versus atezolizumab alone were associated with high expression of VEGF receptor 2 (KDR), Tregs and myeloid inflammation signatures.",
+    "caveat": "This compares the combination with atezolizumab alone. It does not show that myeloid inflammation predicts benefit from adding a CXCR1/2 inhibitor.",
+    "population": "HCC, trial samples",
+    "directlyInHcc": true,
+    "sourceIds": [
+      "zhu-2022-nat-med"
+    ]
+  },
+  {
+    "id": "a-cappuyns-myeloid-resistance",
+    "tier": "association",
+    "statement": "Primary resistance to atezolizumab plus bevacizumab was associated with enrichment of immunosuppressive myeloid populations (CD14+ monocytes and TREM2+ macrophages) and with Notch pathway activation.",
+    "caveat": "Describes primary resistance. It does not describe adaptive resistance that develops during treatment.",
+    "population": "Advanced HCC, RNA-seq samples",
+    "directlyInHcc": true,
+    "sourceIds": [
+      "cappuyns-2025-j-hepatol"
+    ]
+  },
+  {
+    "id": "a-cappuyns-response-patterns",
+    "tier": "association",
+    "statement": "Two response patterns to atezolizumab plus bevacizumab were reported: an immune-mediated pattern (CD8+ T effector cells with CXCL10+ macrophages) and an angiogenesis-related pattern marked by reduced expression of neuropilin-1 (NRP1). The authors define Immune-competent and Angiogenesis-driven subgroups, each with longer overall survival on atezolizumab plus bevacizumab than on sorafenib (p of interaction = 0.027), and a Resistant subset.",
+    "population": "Advanced HCC, RNA-seq samples",
+    "directlyInHcc": true,
+    "sourceIds": [
+      "cappuyns-2025-j-hepatol"
+    ]
+  },
+  {
+    "id": "h-intervention",
+    "tier": "hypothesis",
+    "statement": "Adding CXCR1/2 inhibition to atezolizumab plus bevacizumab could improve outcomes in a subgroup whose tumours rely on CXCL8–CXCR1/2 signalling to escape VEGF blockade.",
+    "caveat": "None of the four sources reviewed evaluates a CXCR1/2 inhibitor, in HCC or in any other setting.",
+    "population": "Proposed, no patient data",
+    "directlyInHcc": false,
+    "sourceIds": []
+  },
+  {
+    "id": "h-vegf-hypoxia",
+    "tier": "hypothesis",
+    "statement": "VEGF blockade may reduce tumour blood supply and increase hypoxia or inflammatory stress in some tumours.",
+    "caveat": "Not tested by any source reviewed here.",
+    "population": "Proposed, no patient data",
+    "directlyInHcc": false,
+    "sourceIds": []
+  },
+  {
+    "id": "h-hypoxia-cxcl8",
+    "tier": "hypothesis",
+    "statement": "Hypoxic or inflammatory stress may induce CXCL8 production by tumour or stromal cells.",
+    "caveat": "No verified source for this link has been added yet.",
+    "population": "Proposed, no patient data",
+    "directlyInHcc": false,
+    "sourceIds": []
+  },
+  {
+    "id": "h-cxcr12-signalling",
+    "tier": "hypothesis",
+    "statement": "In HCC treated with atezolizumab plus bevacizumab, CXCL8 may signal through CXCR1/2 on myeloid cells and other cells in the tumour microenvironment.",
+    "caveat": "Related context only: Yuen et al. found IL8 mainly expressed in myeloid cells in non-HCC tumours. That does not show CXCR1/2 signalling in HCC. A verified source for general CXCL8–CXCR1/2 receptor biology has not been added.",
+    "population": "Proposed, no patient data",
+    "directlyInHcc": false,
+    "sourceIds": [
+      "yuen-2020-nat-med"
+    ]
+  },
+  {
+    "id": "h-myeloid-angiogenesis",
+    "tier": "hypothesis",
+    "statement": "CXCR1/2 signalling may drive myeloid recruitment and VEGF-independent (alternative) angiogenesis.",
+    "caveat": "Related context only: Cappuyns et al. link immunosuppressive myeloid populations to primary resistance, which is a different question.",
+    "population": "Proposed, no patient data",
+    "directlyInHcc": false,
+    "sourceIds": [
+      "cappuyns-2025-j-hepatol"
+    ]
+  },
+  {
+    "id": "h-adaptive-resistance",
+    "tier": "hypothesis",
+    "statement": "Myeloid recruitment and alternative angiogenesis may contribute to adaptive resistance to atezolizumab plus bevacizumab.",
+    "caveat": "Related context only: the cited work addresses primary, not adaptive, resistance.",
+    "population": "Proposed, no patient data",
+    "directlyInHcc": false,
+    "sourceIds": [
+      "cappuyns-2025-j-hepatol"
+    ]
+  },
+  {
+    "id": "h-induced-il8",
+    "tier": "hypothesis",
+    "statement": "A rise in IL-8 after treatment starts may mark adaptive activation of this pathway, so baseline IL-8 alone could miss some patients.",
+    "caveat": "Related context only: the only on-treatment IL-8 finding reviewed is a decrease in urothelial carcinoma, not an increase in HCC.",
+    "population": "Proposed, no patient data",
+    "directlyInHcc": false,
+    "sourceIds": [
+      "yuen-2020-nat-med"
+    ]
+  },
+  {
+    "id": "h-ctnnb1-context",
+    "tier": "hypothesis",
+    "statement": "CTNNB1 mutation status may change the immune and inflammatory context of the tumour, which could change whether IL-8 is a driver, a marker or irrelevant. The direction of any effect is unknown.",
+    "caveat": "No source reviewed examines CTNNB1 together with IL-8.",
+    "population": "Proposed, no patient data",
+    "directlyInHcc": false,
+    "sourceIds": []
+  },
+  {
+    "id": "h-low-il8-limited",
+    "tier": "hypothesis",
+    "statement": "Tumours with low baseline IL-8 and no treatment-induced rise may have little CXCL8 signalling to inhibit, so added CXCR1/2 inhibition might add little.",
+    "caveat": "Cut-offs for low and high IL-8 in HCC have not been established.",
+    "population": "Proposed, no patient data",
+    "directlyInHcc": false,
+    "sourceIds": []
+  }
+]

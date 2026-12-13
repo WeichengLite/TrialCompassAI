@@ -1,0 +1,109 @@
+[
+  {
+    "id": "zhu-2022-nat-med",
+    "title": "Molecular correlates of clinical response and resistance to atezolizumab in combination with bevacizumab in advanced hepatocellular carcinoma",
+    "journal": "Nature Medicine",
+    "year": 2022,
+    "firstAuthor": "Zhu AX",
+    "citationDetail": "Online 23 Jun 2022 (Crossref); print issue Aug 2022 (PubMed)",
+    "doi": "10.1038/s41591-022-01868-2",
+    "pmid": "35739268",
+    "url": "https://doi.org/10.1038/s41591-022-01868-2",
+    "scope": "Integrated molecular analyses of tumour samples from 358 patients with HCC in the GO30140 phase 1b and IMbrave150 phase 3 trials, treated with atezolizumab plus bevacizumab, atezolizumab alone or sorafenib. Includes paired pre- and post-treatment biopsies, in situ analyses and mouse models.",
+    "hccInPopulation": "yes",
+    "limitations": [
+      "Only the abstract was reviewed. The abstract does not mention IL-8/CXCL8, CTNNB1 or CXCR1/2.",
+      "Reports correlates of outcome with existing therapy. It does not evaluate any CXCR1/2 inhibitor.",
+      "An association with outcome does not show that a new drug would help a subgroup."
+    ],
+    "verification": {
+      "suppliedBy": "Product owner",
+      "metadataCheckedAgainst": [
+        "Crossref",
+        "PubMed"
+      ],
+      "checkedOn": "2026-12-13",
+      "contentReviewed": "abstract"
+    }
+  },
+  {
+    "id": "schalper-2020-nat-med",
+    "title": "Elevated serum interleukin-8 is associated with enhanced intratumor neutrophils and reduced clinical benefit of immune-checkpoint inhibitors",
+    "journal": "Nature Medicine",
+    "year": 2020,
+    "firstAuthor": "Schalper KA",
+    "citationDetail": "May 2020 issue (Crossref, PubMed)",
+    "doi": "10.1038/s41591-020-0856-x",
+    "pmid": "32405062",
+    "url": "https://doi.org/10.1038/s41591-020-0856-x",
+    "scope": "Retrospective analysis of baseline serum IL-8 in 1,344 patients with advanced cancers treated with nivolumab and/or ipilimumab, everolimus or docetaxel in phase 3 clinical trials.",
+    "hccInPopulation": "not-stated",
+    "limitations": [
+      "Only the abstract was reviewed. It does not name the tumour types, so HCC involvement cannot be confirmed from it.",
+      "Observational association with outcome. No therapy targeting IL-8 or CXCR1/2 was tested.",
+      "The treatments named in the abstract do not include atezolizumab plus bevacizumab."
+    ],
+    "verification": {
+      "suppliedBy": "Product owner",
+      "metadataCheckedAgainst": [
+        "Crossref",
+        "PubMed"
+      ],
+      "checkedOn": "2026-12-13",
+      "contentReviewed": "abstract"
+    }
+  },
+  {
+    "id": "yuen-2020-nat-med",
+    "title": "High systemic and tumor-associated IL-8 correlates with reduced clinical benefit of PD-L1 blockade",
+    "journal": "Nature Medicine",
+    "year": 2020,
+    "firstAuthor": "Yuen KC",
+    "citationDetail": "May 2020 issue (Crossref, PubMed)",
+    "doi": "10.1038/s41591-020-0860-1",
+    "pmid": "32405063",
+    "url": "https://doi.org/10.1038/s41591-020-0860-1",
+    "scope": "Analysis of plasma IL-8 and IL8 gene expression in peripheral blood mononuclear cells and tumours of 1,445 patients with metastatic urothelial carcinoma or metastatic renal cell carcinoma treated with atezolizumab in randomised trials, plus single-cell RNA sequencing of the immune compartment.",
+    "hccInPopulation": "no",
+    "limitations": [
+      "Only the abstract was reviewed.",
+      "Studied urothelial and renal cell carcinoma. HCC was not part of the analysed population.",
+      "Association only. No therapy targeting IL-8 or CXCR1/2 was tested."
+    ],
+    "verification": {
+      "suppliedBy": "Product owner",
+      "metadataCheckedAgainst": [
+        "Crossref",
+        "PubMed"
+      ],
+      "checkedOn": "2026-12-13",
+      "contentReviewed": "abstract"
+    }
+  },
+  {
+    "id": "cappuyns-2025-j-hepatol",
+    "title": "Single-cell RNA sequencing-derived signatures define response patterns to atezolizumab + bevacizumab in advanced hepatocellular carcinoma",
+    "journal": "Journal of Hepatology",
+    "year": 2025,
+    "firstAuthor": "Cappuyns S",
+    "citationDetail": "J Hepatol 82(6):1036-1049; epub 19 Dec 2024 (PubMed)",
+    "doi": "10.1016/j.jhep.2024.12.016",
+    "pmid": "39709141",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39709141/",
+    "scope": "Single-cell-derived signatures for 21 cell phenotypes applied to 422 RNA-sequencing samples from patients with advanced HCC treated with atezolizumab plus bevacizumab (n = 317), atezolizumab (n = 47) or sorafenib (n = 58).",
+    "hccInPopulation": "yes",
+    "limitations": [
+      "Only the abstract was reviewed. The abstract does not mention IL-8/CXCL8, CTNNB1 or CXCR1/2.",
+      "Describes primary resistance. It does not study adaptive resistance.",
+      "Correlative signatures. It does not evaluate any CXCR1/2 inhibitor."
+    ],
+    "verification": {
+      "suppliedBy": "Product owner",
+      "metadataCheckedAgainst": [
+        "PubMed"
+      ],
+      "checkedOn": "2026-12-13",
+      "contentReviewed": "abstract"
+    }
+  }
+]

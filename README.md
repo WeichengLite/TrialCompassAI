@@ -26,4 +26,11 @@ See [AGENTS.md](./AGENTS.md) for the product mission, scientific requirements an
 
 ## Status
 
-Phase 1: project foundation and landing page. The demonstration workspace at `/demo/hcc-cxcl8` is a placeholder.
+- **Phase 1:** project foundation and landing page.
+- **Phase 2:** research dashboard at `/demo/hcc-cxcl8` with five sections: research context, mechanism graph, patient population explorer (four synthetic cohorts), population expansion and an evidence panel. It uses curated JSON and deterministic logic. There is no live AI yet.
+
+Tests: `npm test`. The four initial references are recorded in `src/data/programs/hcc-cxcl8/sources.json` with their limitations. None of them evaluates a CXCR1/2 inhibitor.
+
+## Adding another disease or target
+
+Create `src/data/programs/<id>/` with `program.json`, `evidence.json`, `gaps.json` and `sources.json`, then register it in `src/lib/research/programs.ts`. The schema in `src/lib/research/schema.ts` validates structure and cross-references (for example, a node cannot claim more than its evidence supports).

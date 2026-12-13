@@ -1,0 +1,608 @@
+{
+  "schemaVersion": 1,
+  "id": "hcc-cxcl8",
+  "title": "CXCL8–CXCR1/2 in advanced hepatocellular carcinoma",
+  "researchQuestion": "Which patient populations might benefit from adding CXCR1/2 inhibition to atezolizumab plus bevacizumab, why might they, and what should be investigated next?",
+  "context": {
+    "disease": {
+      "name": "Hepatocellular carcinoma",
+      "abbreviation": "HCC",
+      "setting": "Advanced / unresectable disease"
+    },
+    "targetPathway": {
+      "name": "CXCL8–CXCR1/2",
+      "summary": "CXCL8 (also called IL-8) is a chemokine. CXCR1 and CXCR2 are its receptors. In this demonstration the pathway is a hypothesis to be tested, not an established resistance mechanism in HCC.",
+      "components": [
+        "CXCL8 (IL-8)",
+        "CXCR1",
+        "CXCR2"
+      ]
+    },
+    "standardTherapy": {
+      "name": "Atezolizumab + bevacizumab",
+      "agents": [
+        "Atezolizumab (anti-PD-L1)",
+        "Bevacizumab (anti-VEGF)"
+      ],
+      "summary": "The combination is described in the reviewed HCC sources as standard of care for advanced or unresectable HCC."
+    },
+    "proposedIntervention": {
+      "name": "Additional CXCR1/2 inhibition",
+      "summary": "Add a CXCR1/2 inhibitor to the standard combination in patients whose tumours may depend on this pathway.",
+      "status": "Hypothesis only. None of the reviewed sources evaluates a CXCR1/2 inhibitor."
+    }
+  },
+  "attributes": [
+    {
+      "id": "ctnnb1",
+      "kind": "categorical",
+      "role": "modifier",
+      "label": "CTNNB1 genotype",
+      "description": "Whether the tumour carries an activating CTNNB1 mutation. It is shown as a flag and is not scored, because no reviewed source establishes how CTNNB1 changes this pathway.",
+      "options": [
+        {
+          "value": "wild-type",
+          "label": "Wild-type"
+        },
+        {
+          "value": "mutant",
+          "label": "Mutant"
+        }
+      ]
+    },
+    {
+      "id": "baseline-il8",
+      "kind": "index",
+      "role": "driver",
+      "label": "Baseline IL-8",
+      "description": "Synthetic index of IL-8 before treatment (higher means more IL-8).",
+      "min": 0,
+      "max": 100,
+      "lowBelow": 30,
+      "highAtOrAbove": 60,
+      "scaleLabel": "Synthetic index 0–100"
+    },
+    {
+      "id": "il8-induction",
+      "kind": "index",
+      "role": "driver",
+      "label": "Treatment-induced IL-8 rise",
+      "description": "Synthetic index of how much IL-8 rises after treatment starts (higher means a larger rise).",
+      "min": 0,
+      "max": 100,
+      "lowBelow": 30,
+      "highAtOrAbove": 60,
+      "scaleLabel": "Synthetic index 0–100"
+    },
+    {
+      "id": "myeloid-inflammation",
+      "kind": "index",
+      "role": "driver",
+      "label": "Myeloid inflammation",
+      "description": "Synthetic index of myeloid-cell inflammatory activity in the tumour.",
+      "min": 0,
+      "max": 100,
+      "lowBelow": 30,
+      "highAtOrAbove": 60,
+      "scaleLabel": "Synthetic index 0–100"
+    },
+    {
+      "id": "hypoxia",
+      "kind": "index",
+      "role": "driver",
+      "label": "Hypoxia",
+      "description": "Synthetic index of tumour hypoxia.",
+      "min": 0,
+      "max": 100,
+      "lowBelow": 30,
+      "highAtOrAbove": 60,
+      "scaleLabel": "Synthetic index 0–100"
+    }
+  ],
+  "stratificationFactors": [
+    {
+      "id": "factor-ctnnb1",
+      "label": "CTNNB1 genotype",
+      "attributeId": "ctnnb1",
+      "description": "Candidate factor. Its role in this pathway is unknown in the reviewed sources, so it is treated as a modifier to investigate.",
+      "evidenceIds": [
+        "h-ctnnb1-context"
+      ],
+      "gapIds": [
+        "g-ctnnb1-il8"
+      ]
+    },
+    {
+      "id": "factor-baseline-il8",
+      "label": "Baseline IL-8",
+      "attributeId": "baseline-il8",
+      "description": "High baseline IL-8 is associated with reduced benefit from immune checkpoint blockade in other cancers. It has not been shown to predict benefit from CXCR1/2 inhibition.",
+      "evidenceIds": [
+        "a-il8-pan-cancer",
+        "a-il8-atezolizumab-uc-rcc"
+      ],
+      "gapIds": [
+        "g-no-hcc-il8-data",
+        "g-thresholds"
+      ]
+    },
+    {
+      "id": "factor-il8-induction",
+      "label": "Treatment-induced IL-8 changes",
+      "attributeId": "il8-induction",
+      "description": "Candidate marker of adaptive pathway activation. The one on-treatment finding reviewed is a decrease in IL-8 in urothelial carcinoma.",
+      "evidenceIds": [
+        "a-il8-on-treatment-uc",
+        "h-induced-il8"
+      ],
+      "gapIds": [
+        "g-induced-il8-hcc"
+      ]
+    },
+    {
+      "id": "factor-myeloid",
+      "label": "Myeloid inflammation",
+      "attributeId": "myeloid-inflammation",
+      "description": "Myeloid signatures appear in HCC outcome associations, with direction depending on the comparison and the study.",
+      "evidenceIds": [
+        "a-zhu-myeloid-vs-atezolizumab",
+        "a-cappuyns-myeloid-resistance"
+      ],
+      "gapIds": [
+        "g-myeloid-heterogeneity"
+      ]
+    },
+    {
+      "id": "factor-hypoxia",
+      "label": "Hypoxia",
+      "attributeId": "hypoxia",
+      "description": "Candidate upstream stress signal after VEGF blockade. Not tested by the reviewed sources.",
+      "evidenceIds": [
+        "h-vegf-hypoxia",
+        "h-hypoxia-cxcl8"
+      ],
+      "gapIds": [
+        "g-hypoxia-after-vegf"
+      ]
+    }
+  ],
+  "mechanism": {
+    "focusNodeId": "cxcl8-induction",
+    "nodes": [
+      {
+        "id": "vegf-blockade",
+        "order": 1,
+        "label": "VEGF blockade",
+        "shortLabel": "VEGF blockade",
+        "claimTier": "documented",
+        "summary": "Bevacizumab, an anti-VEGF antibody, is part of the standard regimen.",
+        "rationale": "That bevacizumab is anti-VEGF and is given with atezolizumab in this setting is stated in a verified source. The consequences of VEGF blockade in the following steps are not.",
+        "uncertainties": [
+          "Only the existence and purpose of the drug is documented here. Effects on tumour oxygenation and inflammation in patients are not shown by the reviewed sources."
+        ],
+        "investigate": [
+          "Review paired pre- and post-treatment biopsy data for changes in vascular and hypoxia markers."
+        ],
+        "evidenceIds": [
+          "d-bev-anti-vegf",
+          "d-standard-of-care"
+        ],
+        "signal": {
+          "measured": false,
+          "reason": "Every patient in this setting receives VEGF blockade, so it does not vary between cohorts."
+        }
+      },
+      {
+        "id": "hypoxia-stress",
+        "order": 2,
+        "label": "Potential hypoxia / inflammatory stress",
+        "shortLabel": "Hypoxia / stress",
+        "claimTier": "hypothesis",
+        "summary": "Reduced blood supply could leave some tumours hypoxic or inflamed.",
+        "rationale": "If VEGF blockade reduces tumour vasculature, oxygen delivery could fall. Hypoxia is a recognised stress that can change gene expression, which is why it is proposed as an upstream trigger.",
+        "uncertainties": [
+          "No reviewed source shows increased hypoxia after bevacizumab in HCC.",
+          "The size and frequency of any such effect is unknown.",
+          "Some tumours may not become hypoxic at all."
+        ],
+        "investigate": [
+          "Measure hypoxia markers before and after treatment in HCC samples.",
+          "Test whether hypoxia precedes IL-8 rises in preclinical HCC models."
+        ],
+        "evidenceIds": [
+          "h-vegf-hypoxia"
+        ],
+        "signal": {
+          "measured": true,
+          "attributeIds": [
+            "hypoxia"
+          ]
+        }
+      },
+      {
+        "id": "cxcl8-induction",
+        "order": 3,
+        "label": "CXCL8 induction",
+        "shortLabel": "CXCL8 induction",
+        "claimTier": "hypothesis",
+        "summary": "Stress signals could raise CXCL8 (IL-8) production, at baseline or after treatment begins.",
+        "rationale": "High IL-8 is associated with reduced benefit from immune checkpoint blockade in other cancers, and IL8 expression was found mainly in myeloid cells in urothelial and renal tumours. These associations motivate the idea, but they are not HCC data and do not show that stress induces CXCL8.",
+        "uncertainties": [
+          "The reviewed abstracts report no IL-8 data from HCC treated with atezolizumab plus bevacizumab.",
+          "Whether hypoxia induces CXCL8 in HCC is unverified.",
+          "High IL-8 may be a marker of poor prognosis rather than a driver."
+        ],
+        "investigate": [
+          "Measure plasma IL-8 or IL8 expression in HCC cohorts with outcome data.",
+          "Sample IL-8 serially to see whether it rises after treatment starts."
+        ],
+        "evidenceIds": [
+          "h-hypoxia-cxcl8",
+          "a-il8-pan-cancer",
+          "a-il8-atezolizumab-uc-rcc",
+          "a-il8-on-treatment-uc",
+          "d-il8-myeloid-source"
+        ],
+        "signal": {
+          "measured": true,
+          "attributeIds": [
+            "baseline-il8",
+            "il8-induction"
+          ]
+        }
+      },
+      {
+        "id": "cxcr12-signalling",
+        "order": 4,
+        "label": "CXCR1/2 signalling",
+        "shortLabel": "CXCR1/2 signalling",
+        "claimTier": "hypothesis",
+        "summary": "CXCL8 could act through CXCR1 and CXCR2 on myeloid and other cells.",
+        "rationale": "CXCR1 and CXCR2 are the receptors for CXCL8, so their activity is the point where the proposed drug would act. Whether the receptors are present and active in HCC tumours treated with this regimen is the central open question.",
+        "uncertainties": [
+          "No reviewed source measures CXCR1/2 expression or activity in HCC.",
+          "Other ligands can also signal through these receptors.",
+          "No CXCR1/2 inhibitor is evaluated in the reviewed sources."
+        ],
+        "investigate": [
+          "Measure CXCR1 and CXCR2 expression by cell type in HCC tumours.",
+          "Check whether CXCR1/2 activity tracks IL-8 levels."
+        ],
+        "evidenceIds": [
+          "h-cxcr12-signalling",
+          "h-intervention"
+        ],
+        "signal": {
+          "measured": false,
+          "reason": "CXCR1/2 expression or activity is not an attribute in this model. It needs data."
+        }
+      },
+      {
+        "id": "myeloid-angiogenesis",
+        "order": 5,
+        "label": "Myeloid recruitment and alternative angiogenesis",
+        "shortLabel": "Myeloid / angiogenesis",
+        "claimTier": "hypothesis",
+        "summary": "Receptor signalling could draw in myeloid cells and support blood-vessel growth that does not depend on VEGF.",
+        "rationale": "Myeloid cells can shape the tumour microenvironment. In HCC, immunosuppressive myeloid populations were associated with primary resistance and myeloid inflammation signatures were associated with improved outcomes versus atezolizumab alone. These findings point in different directions and neither tests this link.",
+        "uncertainties": [
+          "The two HCC myeloid findings use different comparisons and are not reconciled.",
+          "Alternative angiogenesis in HCC under VEGF blockade is not shown by the reviewed sources.",
+          "The myeloid index in this demonstration measures inflammation only, not recruitment or angiogenesis."
+        ],
+        "investigate": [
+          "Compare myeloid cell states between IL-8 high and IL-8 low HCC tumours.",
+          "Look for VEGF-independent angiogenic signatures in tumours that progress."
+        ],
+        "evidenceIds": [
+          "h-myeloid-angiogenesis",
+          "a-zhu-myeloid-vs-atezolizumab",
+          "a-cappuyns-myeloid-resistance"
+        ],
+        "signal": {
+          "measured": true,
+          "attributeIds": [
+            "myeloid-inflammation"
+          ],
+          "coverageNote": "Covers myeloid inflammation only. Alternative angiogenesis is not measured."
+        }
+      },
+      {
+        "id": "adaptive-resistance",
+        "order": 6,
+        "label": "Adaptive resistance",
+        "shortLabel": "Adaptive resistance",
+        "claimTier": "hypothesis",
+        "summary": "These changes could together let tumours escape the standard combination over time.",
+        "rationale": "Adaptive resistance means resistance that develops during treatment, as opposed to primary resistance that is present from the start. The cited HCC work describes primary resistance, so this step is the least supported.",
+        "uncertainties": [
+          "The reviewed HCC sources address primary resistance, not adaptive resistance.",
+          "Resistance may arise through unrelated routes, such as Treg activity or Notch signalling, which were also associated with reduced benefit."
+        ],
+        "investigate": [
+          "Compare paired pre- and post-progression biopsies for CXCL8 pathway activity.",
+          "Test whether CXCR1/2 inhibition delays resistance in preclinical HCC models."
+        ],
+        "evidenceIds": [
+          "h-adaptive-resistance",
+          "a-cappuyns-myeloid-resistance",
+          "a-zhu-treg-oncofetal"
+        ],
+        "signal": {
+          "measured": false,
+          "reason": "Resistance is an outcome over time. It cannot be read from a baseline cohort profile."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-vegf-hypoxia",
+        "from": "vegf-blockade",
+        "to": "hypoxia-stress",
+        "tier": "hypothesis",
+        "rationale": "Reduced vascular supply could lower oxygen delivery.",
+        "uncertainty": "Not shown in HCC by the reviewed sources.",
+        "evidenceIds": [
+          "h-vegf-hypoxia"
+        ]
+      },
+      {
+        "id": "edge-hypoxia-cxcl8",
+        "from": "hypoxia-stress",
+        "to": "cxcl8-induction",
+        "tier": "hypothesis",
+        "rationale": "Hypoxic and inflammatory stress can alter cytokine expression.",
+        "uncertainty": "No verified source for this link in HCC has been added.",
+        "evidenceIds": [
+          "h-hypoxia-cxcl8"
+        ]
+      },
+      {
+        "id": "edge-cxcl8-cxcr12",
+        "from": "cxcl8-induction",
+        "to": "cxcr12-signalling",
+        "tier": "hypothesis",
+        "rationale": "CXCL8 is the ligand and CXCR1/2 are its receptors.",
+        "uncertainty": "Receptor expression and activity in HCC are not measured in the reviewed sources.",
+        "evidenceIds": [
+          "h-cxcr12-signalling"
+        ]
+      },
+      {
+        "id": "edge-cxcr12-myeloid",
+        "from": "cxcr12-signalling",
+        "to": "myeloid-angiogenesis",
+        "tier": "hypothesis",
+        "rationale": "Chemokine receptors on myeloid cells can guide recruitment.",
+        "uncertainty": "Not tested in HCC by the reviewed sources.",
+        "evidenceIds": [
+          "h-myeloid-angiogenesis"
+        ]
+      },
+      {
+        "id": "edge-myeloid-resistance",
+        "from": "myeloid-angiogenesis",
+        "to": "adaptive-resistance",
+        "tier": "hypothesis",
+        "rationale": "A changed microenvironment could support escape from therapy.",
+        "uncertainty": "The reviewed HCC findings concern primary resistance, not adaptive resistance.",
+        "evidenceIds": [
+          "h-adaptive-resistance"
+        ]
+      }
+    ]
+  },
+  "cohorts": [
+    {
+      "id": "wt-il8-high",
+      "label": "CTNNB1 wild-type, IL-8 high",
+      "shortLabel": "WT · IL-8 high",
+      "synthetic": true,
+      "description": "Wild-type tumours with high IL-8 before treatment.",
+      "values": {
+        "ctnnb1": "wild-type",
+        "baseline-il8": 78,
+        "il8-induction": 35,
+        "myeloid-inflammation": 68,
+        "hypoxia": 52
+      }
+    },
+    {
+      "id": "wt-il8-induced",
+      "label": "CTNNB1 wild-type, treatment-induced IL-8",
+      "shortLabel": "WT · IL-8 induced",
+      "synthetic": true,
+      "description": "Wild-type tumours with modest baseline IL-8 that rises after treatment starts.",
+      "values": {
+        "ctnnb1": "wild-type",
+        "baseline-il8": 28,
+        "il8-induction": 82,
+        "myeloid-inflammation": 55,
+        "hypoxia": 74
+      }
+    },
+    {
+      "id": "mut-il8-high",
+      "label": "CTNNB1 mutant, IL-8 high",
+      "shortLabel": "Mutant · IL-8 high",
+      "synthetic": true,
+      "description": "CTNNB1-mutant tumours with high IL-8 before treatment.",
+      "values": {
+        "ctnnb1": "mutant",
+        "baseline-il8": 74,
+        "il8-induction": 24,
+        "myeloid-inflammation": 40,
+        "hypoxia": 48
+      }
+    },
+    {
+      "id": "wt-il8-low",
+      "label": "CTNNB1 wild-type, IL-8 low",
+      "shortLabel": "WT · IL-8 low",
+      "synthetic": true,
+      "description": "Wild-type tumours with low IL-8 before and after treatment.",
+      "values": {
+        "ctnnb1": "wild-type",
+        "baseline-il8": 12,
+        "il8-induction": 10,
+        "myeloid-inflammation": 28,
+        "hypoxia": 22
+      }
+    }
+  ],
+  "expansionRules": [
+    {
+      "id": "rule-wt-il8-high",
+      "title": "Wild-type with high baseline IL-8",
+      "when": [
+        {
+          "attributeId": "ctnnb1",
+          "equals": "wild-type"
+        },
+        {
+          "attributeId": "baseline-il8",
+          "levels": [
+            "high"
+          ]
+        }
+      ],
+      "limitedBenefit": "High IL-8 is associated with reduced benefit from immune checkpoint blockade in other cancers, but that does not show that blocking CXCR1/2 would reverse it. IL-8 may mark a generally unfavourable tumour state rather than drive resistance, and the receptors may not be active. Benefit could also be limited if other resistance routes dominate.",
+      "investigate": [
+        "Test whether IL-8 is a driver or a marker: does lowering it change outcomes in models?",
+        "Measure CXCR1 and CXCR2 on tumour and myeloid cells in IL-8-high HCC samples.",
+        "Establish what counts as high IL-8 in HCC from real data."
+      ],
+      "evidenceIds": [
+        "a-il8-pan-cancer",
+        "a-il8-atezolizumab-uc-rcc",
+        "h-intervention"
+      ]
+    },
+    {
+      "id": "rule-wt-il8-induced",
+      "title": "Wild-type with treatment-induced IL-8",
+      "when": [
+        {
+          "attributeId": "ctnnb1",
+          "equals": "wild-type"
+        },
+        {
+          "attributeId": "il8-induction",
+          "levels": [
+            "high"
+          ]
+        },
+        {
+          "attributeId": "baseline-il8",
+          "levels": [
+            "low",
+            "intermediate"
+          ]
+        }
+      ],
+      "limitedBenefit": "A baseline IL-8 test would not flag this group, so a trial using baseline IL-8 alone could miss it and dilute any signal. The rise may be a short-lived response rather than a lasting driver, and when to sample is unknown. The one on-treatment IL-8 finding reviewed is a decrease in a different cancer.",
+      "investigate": [
+        "Collect serial plasma IL-8 in HCC patients on atezolizumab plus bevacizumab.",
+        "Define what size and timing of IL-8 rise matters, using pre-specified analysis.",
+        "Check whether a rise precedes progression or just follows tumour burden."
+      ],
+      "evidenceIds": [
+        "a-il8-on-treatment-uc",
+        "h-induced-il8",
+        "h-hypoxia-cxcl8"
+      ]
+    },
+    {
+      "id": "rule-mut-il8-high",
+      "title": "CTNNB1 mutant with high baseline IL-8",
+      "when": [
+        {
+          "attributeId": "ctnnb1",
+          "equals": "mutant"
+        },
+        {
+          "attributeId": "baseline-il8",
+          "levels": [
+            "high"
+          ]
+        }
+      ],
+      "limitedBenefit": "CTNNB1 mutation could change the tumour's immune and inflammatory setting, so high IL-8 may not link to CXCR1/2-dependent myeloid activity in the same way. The direction of any effect is unknown. Benefit could be limited if resistance runs through a different route in these tumours.",
+      "investigate": [
+        "Analyse CTNNB1 status against IL-8, myeloid infiltration and outcome in annotated HCC datasets.",
+        "Test whether CXCR1/2 inhibition acts differently in CTNNB1-mutant HCC models.",
+        "Look for competing resistance routes in this group."
+      ],
+      "evidenceIds": [
+        "h-ctnnb1-context",
+        "h-intervention"
+      ]
+    },
+    {
+      "id": "rule-wt-il8-low",
+      "title": "Wild-type with low IL-8",
+      "when": [
+        {
+          "attributeId": "ctnnb1",
+          "equals": "wild-type"
+        },
+        {
+          "attributeId": "baseline-il8",
+          "levels": [
+            "low"
+          ]
+        },
+        {
+          "attributeId": "il8-induction",
+          "levels": [
+            "low"
+          ]
+        }
+      ],
+      "limitedBenefit": "With little IL-8 before or after treatment, there may be little CXCL8 signal for an inhibitor to block, so added benefit seems less likely. Low plasma IL-8 would not rule out local production in the tumour.",
+      "investigate": [
+        "Check IL8 expression in tumour tissue in patients with low plasma IL-8.",
+        "Look for other resistance features instead, such as a high Treg to effector T cell ratio, oncofetal gene expression or Notch activation.",
+        "Confirm that low-IL-8 HCC tumours also lack CXCR1/2 activity."
+      ],
+      "evidenceIds": [
+        "h-low-il8-limited",
+        "a-zhu-treg-oncofetal",
+        "a-cappuyns-myeloid-resistance"
+      ]
+    },
+    {
+      "id": "rule-hypoxia-without-il8",
+      "title": "High hypoxia without an IL-8 signal",
+      "when": [
+        {
+          "attributeId": "hypoxia",
+          "levels": [
+            "high"
+          ]
+        },
+        {
+          "attributeId": "baseline-il8",
+          "levels": [
+            "low"
+          ]
+        },
+        {
+          "attributeId": "il8-induction",
+          "levels": [
+            "low"
+          ]
+        }
+      ],
+      "limitedBenefit": "Hypoxia without an IL-8 signal suggests that stress is not routed through CXCL8 in these tumours, so other hypoxia-driven pathways may matter more.",
+      "investigate": [
+        "Identify which cytokines or angiogenic factors rise in hypoxic tumours that lack IL-8.",
+        "Test whether hypoxia and IL-8 are linked at all in HCC samples."
+      ],
+      "evidenceIds": [
+        "h-vegf-hypoxia",
+        "h-hypoxia-cxcl8"
+      ]
+    }
+  ]
+}

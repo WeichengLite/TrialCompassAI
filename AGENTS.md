@@ -27,7 +27,10 @@ Demo route: `/demo/hcc-cxcl8`.
 - shadcn/ui components in `src/components/ui` (add more with `npx shadcn@latest add <name>`), Lucide icons
 - Vercel AI SDK (`ai`) and Vercel AI Gateway for model calls
 - Zod for every structured AI output and for validating curated evidence
-- Curated scientific evidence lives in local JSON under `src/data/evidence`
+- Curated scientific evidence lives in local JSON under `src/data/programs/<program-id>/`
+- A "research program" (disease + target pathway) is plain data validated by `programSchema` in `src/lib/research/schema.ts`. To add a disease or target, add a new folder of JSON files and register it in `src/lib/research/programs.ts`. UI components take a `ResearchProgram` prop and contain no HCC or CXCL8 specifics.
+- Dashboard logic (levels, node signals, cohort comparison, expansion rules) is deterministic and lives in `src/lib/research/engine.ts`. No model calls in Phase 2.
+- Vitest + Testing Library for tests (`npm test`)
 - Git for version control, Vercel for deployment
 
 Out of scope for the MVP: database, authentication, Python backend, model training. Do not add them.
@@ -38,19 +41,23 @@ Out of scope for the MVP: database, authentication, Python backend, model traini
 src/
   app/                       Routes (App Router)
     page.tsx                 Landing page
-    demo/hcc-cxcl8/          CXCL8 / HCC demonstration
+    demo/hcc-cxcl8/          Research dashboard for the CXCL8 / HCC use case
   components/
     ui/                      shadcn/ui primitives
     brand/                   Logo and brand elements
     landing/                 Landing page sections
-    evidence/                Evidence tier badges and evidence display
+    evidence/                Evidence tier badge
+    dashboard/               Dashboard sections (context, mechanism graph,
+                             population explorer, expansion, evidence panel)
   lib/
     utils.ts                 cn() helper
-    evidence/                Evidence tiers and record schemas (Zod)
-    ai/                      AI SDK / Gateway calls and structured-output schemas
+    evidence/                Evidence tiers; source, record and gap schemas (Zod)
+    research/                Program schema, loader (programs.ts), pure engine
+    ai/                      AI SDK / Gateway calls (not implemented yet)
   data/
-    evidence/                Curated evidence JSON (see its README)
-    cohorts/                 Synthetic example cohorts only (see its README)
+    programs/<program-id>/   One folder per disease + target program:
+                             program.json, evidence.json, gaps.json, sources.json
+    evidence/, cohorts/      READMEs only; content lives in programs/
 ```
 
 ## Scientific requirements (non-negotiable)
@@ -61,7 +68,10 @@ src/
    - `association`: a clinical correlation; not proof of causation or predictive value
    - `hypothesis`: an unvalidated mechanistic idea
 3. Never present an `association` or `hypothesis` with the wording or styling of `documented` evidence. Show the tier next to the statement in the UI.
-4. A `documented` record must carry a source reference that a human has verified. AI output may never create or upgrade a `documented` record.
+4. A `documented` or `association` record must cite a verified source from `sources.json`, which records who verified it, against which registry, on what date and whether only the abstract was read. AI output may never create or upgrade such a record. A source listed on a `hypothesis` is "related context only" and does not validate it.
+   - Never write that a source shows more than the reviewed text states. Record what the source does not show in its `limitations`.
+   - `directlyInHcc` may be true only when every cited source has `hccInPopulation: "yes"`. The schema enforces this.
+   - The four initial sources do not evaluate any CXCR1/2 inhibitor and must never be described as validating CXCR1/2 inhibition in HCC. `program-data.test.ts` guards this.
 5. **All example cohorts are synthetic**, labelled as synthetic wherever shown, and contain no real patient data.
 6. AI-generated content is always labelled as AI-generated and as a hypothesis unless it is quoting a verified evidence record.
 7. User-facing text keeps the research-use-only framing. No dosing, no patient-level treatment advice.
@@ -74,7 +84,7 @@ src/
 - No secrets in code. Use environment variables (`.env.local`, git-ignored) for AI Gateway credentials.
 - Keep the design language: premium scientific software, light background, navy typography (`text-navy`), teal accents (`text-teal-deep`, `bg-teal-soft`), generous spacing. Avoid a generic chatbot look.
 - Brand and evidence colors are theme tokens in `src/app/globals.css`. Reuse them instead of hard-coding colors.
-- Before committing run: `npm run lint`, `npx tsc --noEmit`, `npm run build`.
+- Before committing run: `npm run lint`, `npx tsc --noEmit`, `npm test`, `npm run build`.
 - Do not push to GitHub unless the product owner asks.
 
 ## Commands
@@ -84,6 +94,7 @@ npm run dev      # development server at http://localhost:3000
 npm run build    # production build
 npm run start    # serve the production build
 npm run lint     # ESLint
+npm test         # Vitest (data guards, engine, dashboard interactions)
 ```
 
 <!-- BEGIN:nextjs-agent-rules -->

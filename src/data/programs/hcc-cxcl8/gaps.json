@@ -1,0 +1,95 @@
+[
+  {
+    "id": "g-no-cxcr12-inhibitor-data",
+    "title": "No evidence on CXCR1/2 inhibition in HCC",
+    "description": "None of the four verified sources evaluates a CXCR1/2 inhibitor in HCC or with atezolizumab plus bevacizumab. The proposed intervention rests on hypothesis.",
+    "suggestedAction": "Search for preclinical and clinical studies of CXCR1/2 inhibitors in liver cancer models and for any trial registry entries. Add only sources a person has verified.",
+    "priority": "high",
+    "relatedNodeIds": [
+      "cxcr12-signalling",
+      "adaptive-resistance"
+    ]
+  },
+  {
+    "id": "g-no-hcc-il8-data",
+    "title": "No IL-8 data in HCC from the reviewed sources",
+    "description": "The reviewed abstracts do not report IL-8 or CXCL8 in patients with HCC treated with atezolizumab plus bevacizumab. The IL-8 associations come from other cancers.",
+    "suggestedAction": "Review the full text and supplements of the HCC sources, and look for HCC cohorts with plasma IL-8 or IL8 expression and outcome data.",
+    "priority": "high",
+    "relatedNodeIds": [
+      "cxcl8-induction"
+    ]
+  },
+  {
+    "id": "g-induced-il8-hcc",
+    "title": "Treatment-induced IL-8 not described in HCC",
+    "description": "The on-treatment IL-8 finding reviewed is a decrease in urothelial carcinoma. Treatment-induced increases after VEGF blockade in HCC are not described.",
+    "suggestedAction": "Identify HCC cohorts with serial plasma or paired biopsies, including the paired biopsies in Zhu et al., and check them for IL-8 changes.",
+    "priority": "high",
+    "relatedNodeIds": [
+      "cxcl8-induction",
+      "hypoxia-stress"
+    ]
+  },
+  {
+    "id": "g-hypoxia-after-vegf",
+    "title": "Hypoxia after VEGF blockade not established",
+    "description": "The reviewed sources do not show that bevacizumab increases hypoxia or inflammatory stress in HCC.",
+    "suggestedAction": "Review paired pre/post-treatment data for hypoxia markers and test in preclinical HCC models.",
+    "priority": "high",
+    "relatedNodeIds": [
+      "vegf-blockade",
+      "hypoxia-stress"
+    ]
+  },
+  {
+    "id": "g-ctnnb1-il8",
+    "title": "CTNNB1 and IL-8 not linked in reviewed sources",
+    "description": "The reviewed sources do not examine CTNNB1 mutation together with IL-8 or response to atezolizumab plus bevacizumab.",
+    "suggestedAction": "Analyse CTNNB1 status against IL-8 and outcome in annotated HCC datasets before assigning any biological role.",
+    "priority": "high",
+    "relatedNodeIds": [
+      "cxcl8-induction"
+    ]
+  },
+  {
+    "id": "g-thresholds",
+    "title": "No validated IL-8 thresholds in HCC",
+    "description": "Low, intermediate and high cut-offs for IL-8 have not been established for HCC. The index scales in this demonstration are synthetic and illustrative.",
+    "suggestedAction": "Define thresholds from real, consented HCC data with pre-specified analysis before using them for stratification.",
+    "priority": "high",
+    "relatedNodeIds": [
+      "cxcl8-induction"
+    ]
+  },
+  {
+    "id": "g-receptor-biology-source",
+    "title": "Receptor biology source not yet added",
+    "description": "General CXCL8–CXCR1/2 receptor biology is not cited because no verified source has been added.",
+    "suggestedAction": "Add a verified review or primary source on CXCL8, CXCR1 and CXCR2 expression and signalling.",
+    "priority": "medium",
+    "relatedNodeIds": [
+      "cxcr12-signalling",
+      "myeloid-angiogenesis"
+    ]
+  },
+  {
+    "id": "g-myeloid-heterogeneity",
+    "title": "Myeloid findings are not reconciled",
+    "description": "Zhu et al. associate myeloid inflammation signatures with better outcomes for the combination versus atezolizumab alone, while Cappuyns et al. associate immunosuppressive myeloid populations with primary resistance. The abstracts do not explain how these fit together.",
+    "suggestedAction": "Compare how each study defined its myeloid signature and test which myeloid states carry CXCR1/2.",
+    "priority": "medium",
+    "relatedNodeIds": [
+      "myeloid-angiogenesis",
+      "adaptive-resistance"
+    ]
+  },
+  {
+    "id": "g-abstract-only",
+    "title": "Sources reviewed at abstract level only",
+    "description": "Every source was reviewed from its abstract. Details in the full texts may support, qualify or contradict the statements here.",
+    "suggestedAction": "Read each full text and update the limitations and records accordingly.",
+    "priority": "medium",
+    "relatedNodeIds": []
+  }
+]
