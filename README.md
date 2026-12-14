@@ -48,3 +48,11 @@ The logic is deterministic and UI-free, in `src/lib/intelligence/`:
 - `guard.ts`: rejects response probabilities, automatic CTNNB1 exclusion language and claims that a source validates CXCR1/2 inhibition.
 
 Each biomarker in the Population Explorer has a Not measured toggle. A missing value is never read as low, normal or wild-type. The output is hypothesis generation for research use only. It is not a prediction of response and not a treatment recommendation.
+
+## Phase 4: live AI evaluation
+
+The dashboard has an AI evaluation section. **Run AI Evaluation** calls `POST /api/evaluate`, which runs two models in sequence through the Vercel AI Gateway: a hypothesis generator and an independent scientific critic. Progress is streamed as each step completes. Every cited evidence id is verified against the curated evidence database, and a run with an unknown id fails with the invalid ids listed. The result has eight sections and always requires human review.
+
+**View Prerecorded Demo** shows stored output of real runs, badged "Prerecorded Demo Output — Not Live AI". It is never shown in place of a failed live run.
+
+Setup: copy `.env.example` to `.env.local` and set `AI_GATEWAY_API_KEY` (or deploy on Vercel with OIDC) and optionally `AI_GATEWAY_MODEL`, `EVALUATE_DEMO_TOKEN` and `EVALUATE_RATE_LIMIT`. Without credentials the endpoint returns 503. Credentials are server-side only.

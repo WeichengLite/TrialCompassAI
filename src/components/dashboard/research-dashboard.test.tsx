@@ -2,6 +2,8 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { hccCxcl8Analysis as analysis, hccCxcl8Program as program } from "@/lib/research/programs";
+import { prerecordedSchema } from "@/lib/ai/prerecorded";
+import prerecordedJson from "@/data/programs/hcc-cxcl8/prerecorded-ai.json";
 import { ResearchDashboard } from "./research-dashboard";
 
 beforeAll(() => {
@@ -13,17 +15,18 @@ beforeAll(() => {
   vi.stubGlobal("IntersectionObserver", IO);
 });
 
+const prerecorded = prerecordedSchema.parse(prerecordedJson);
 const setup = () => {
   const user = userEvent.setup();
-  render(<ResearchDashboard program={program} analysis={analysis} />);
+  render(<ResearchDashboard program={program} analysis={analysis} prerecorded={prerecorded} />);
   return user;
 };
 const section = (id: string) => document.getElementById(id) as HTMLElement;
 
 describe("dashboard structure", () => {
-  it("renders the six sections in order", () => {
+  it("renders the seven sections in order", () => {
     setup();
-    const headings = ["Research context", "Mechanism graph", "Patient population explorer", "Scientific evaluation", "Population expansion", "Evidence panel"];
+    const headings = ["Research context", "Mechanism graph", "Patient population explorer", "Scientific evaluation", "AI evaluation", "Population expansion", "Evidence panel"];
     const rendered = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
     expect(rendered).toEqual(headings);
   });

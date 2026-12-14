@@ -12,6 +12,8 @@ import {
 } from "@/lib/research/engine";
 import type { ProgramAnalysis } from "@/lib/intelligence/schema";
 import type { ResearchProgram } from "@/lib/research/schema";
+import type { Prerecorded } from "@/lib/ai/prerecorded";
+import { AiEvaluation } from "./ai-evaluation";
 import { ScientificEvaluation } from "./scientific-evaluation";
 import { EvidencePanel } from "./evidence-panel";
 import { MechanismGraph, type GraphSelection } from "./mechanism-graph";
@@ -26,11 +28,12 @@ export const DASHBOARD_SECTIONS = [
   { id: "mechanism", label: "Mechanism" },
   { id: "populations", label: "Populations" },
   { id: "evaluation", label: "Evaluation" },
+  { id: "ai", label: "AI evaluation" },
   { id: "expansion", label: "Expansion" },
   { id: "evidence", label: "Evidence" },
 ] as const;
 
-export function ResearchDashboard({ program, analysis }: { program: ResearchProgram; analysis: ProgramAnalysis }) {
+export function ResearchDashboard({ program, analysis, prerecorded }: { program: ResearchProgram; analysis: ProgramAnalysis; prerecorded?: Prerecorded }) {
   const initial = useMemo<CohortState>(
     () => Object.fromEntries(program.cohorts.map((c) => [c.id, cohortValues(program, c.id)])),
     [program],
@@ -151,8 +154,24 @@ export function ResearchDashboard({ program, analysis }: { program: ResearchProg
         </SectionShell>
 
         <SectionShell
-          id="expansion"
+          id="ai"
           number={5}
+          title="AI evaluation"
+          description="A live, server-side run of two AI agents on the selected cohort: a hypothesis generator and an independent scientific critic. Separate from the rule-based evaluation above, and always for human review."
+        >
+          <AiEvaluation
+            program={program}
+            cohortId={selectedId}
+            cohortLabel={selected.label}
+            values={values}
+            edited={edited}
+            prerecorded={prerecorded}
+          />
+        </SectionShell>
+
+        <SectionShell
+          id="expansion"
+          number={6}
           title="Population expansion"
           description="Why each subgroup might gain little from the added drug, and which mechanism or evidence to look at next. This is a list of things to test, not a ranking of patients."
         >
@@ -166,7 +185,7 @@ export function ResearchDashboard({ program, analysis }: { program: ResearchProg
 
         <SectionShell
           id="evidence"
-          number={6}
+          number={7}
           title="Evidence panel"
           description="What is documented, what is only an association, what is hypothesis, and what is still missing."
         >

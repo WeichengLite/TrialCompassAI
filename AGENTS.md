@@ -56,7 +56,9 @@ src/
     research/                Program schema, loader (programs.ts), pure engine
     intelligence/            Evidence evaluator, stratification engine, critic,
                              cohort report builder, language guards (UI-free)
-    ai/                      AI SDK / Gateway calls (not implemented yet)
+    ai/                      Phase 4 live AI evaluation: request validation, prompts,
+                             two-agent pipeline, citation verification, rate limiter,
+                             NDJSON stream reader, prerecorded-demo schema
   data/
     programs/<program-id>/   One folder per disease + target program:
                              program.json, evidence.json, gaps.json, sources.json,
@@ -90,6 +92,17 @@ src/
 - Curated analysis text must pass `findGuardViolations`. `parseAnalysis` and the tests enforce it.
 - Phase 3 adds no sources. The four verified sources stay as they are.
 
+## Phase 4 live AI evaluation (non-negotiable)
+
+- `POST /api/evaluate` (`src/app/api/evaluate/route.ts`) streams NDJSON events as each real step finishes: `input-validated`, `agent1-started`, `agent1-completed`, `citations-verified`, `agent2-started`, `agent2-completed`, then `complete` or `error`. Pure logic is in `src/lib/ai/`.
+- Two sequential calls through the Vercel AI Gateway with `generateText` and `Output.object` (ai v7): Agent 1 (hypothesis generator), then Agent 2 (independent scientific critic). Model from `AI_GATEWAY_MODEL` (default `openai/gpt-4o-mini`). Auth is server-side only: `AI_GATEWAY_API_KEY` or Vercel OIDC. Never `NEXT_PUBLIC_*`, never in logs, tests, fixtures or screenshots.
+- Every evidence id from both agents is checked against `evidence.json`. An unknown id rejects the whole run with the invalid ids listed. Ids are never filtered. Labels, tiers and kinds in the report come from the curated data, not the model.
+- The Phase 3 language guard runs over all model text. Flags appear in the critic findings and raise human-review priority.
+- Human review is always required for AI output.
+- **Never substitute canned output for a failed live request.** Missing auth is 503, bad input 400/413, rate limit 429 with Retry-After, token 401. Gateway, timeout and verification failures arrive as an `error` event. The prerecorded demo is a separate button, labelled "Prerecorded Demo Output — Not Live AI", and is never shown automatically.
+- Limits: strict request schema (4 KB body, claim up to 400 characters, integer ranges), `maxOutputTokens` per agent, 25 s per agent, `maxDuration = 60`, per-IP sliding window (default 5 per 10 minutes, `EVALUATE_RATE_LIMIT`), optional `EVALUATE_DEMO_TOKEN` checked against the `x-demo-token` header. The limiter is in memory, so each serverless instance keeps its own window.
+- `src/data/programs/<id>/prerecorded-ai.json` holds unedited results of real runs, one per synthetic cohort. Regenerate it by running the pipeline, not by editing text.
+
 ## Development constraints
 
 - Read the relevant guide in `node_modules/next/dist/docs/` before writing Next.js code. This Next.js version differs from older releases (see the block below).
@@ -100,6 +113,7 @@ src/
 - Brand and evidence colors are theme tokens in `src/app/globals.css`. Reuse them instead of hard-coding colors.
 - Before committing run: `npm run lint`, `npx tsc --noEmit`, `npm test`, `npm run build`.
 - Do not push to GitHub unless the product owner asks.
+- Never commit `.env.local`. Check `git ls-files | grep -i env` shows only `.env.example`.
 
 ## Commands
 

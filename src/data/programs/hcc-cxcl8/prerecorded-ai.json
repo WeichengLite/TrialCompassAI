@@ -1,0 +1,553 @@
+{
+ "schemaVersion": 1,
+ "label": "Prerecorded Demo Output — Not Live AI",
+ "recordedAt": "2026-12-14",
+ "note": "Each entry is the unedited result of a real run of the live pipeline on the unedited synthetic cohort.",
+ "cohorts": {
+  "wt-il8-high": {
+   "report": {
+    "aiGenerated": true,
+    "model": "openai/gpt-4o-mini",
+    "hypothesis": "Adding CXCR1/2 inhibition to atezolizumab plus bevacizumab may improve outcomes in patients with advanced hepatocellular carcinoma characterized by high baseline IL-8 and myeloid inflammation, suggesting that CXCL8–CXCR1/2 signaling contributes to adaptive resistance against standard therapy.",
+    "mechanisticRationale": "The hypothesis is based on the premise that high IL-8 levels may promote myeloid recruitment and alternative angiogenesis through CXCR1/2 signaling, potentially leading to adaptive resistance to VEGF blockade. However, the exact role of CXCR1/2 in this context remains uncertain, as no direct evidence supports the efficacy of CXCR1/2 inhibition in HCC.",
+    "supportingEvidence": [
+     {
+      "evidenceId": "d-standard-of-care",
+      "label": "Both HCC sources describe atezolizumab plus bevacizumab as standard of care for advanced or unresectable hepatocellular carcinoma.",
+      "tier": "documented",
+      "kind": "contextual",
+      "directlyInHcc": true,
+      "relevance": "Describes atezolizumab plus bevacizumab as standard care for advanced HCC, but does not evaluate CXCR1/2 inhibition."
+     },
+     {
+      "evidenceId": "d-bev-anti-vegf",
+      "label": "Zhu et al. describe bevacizumab as an anti-vascular endothelial growth factor (VEGF) antibody and atezolizumab as an anti-PD-L1 antibody, given together as combination therapy for unresectable HCC.",
+      "tier": "documented",
+      "kind": "contextual",
+      "directlyInHcc": true,
+      "relevance": "Confirms bevacizumab as an anti-VEGF antibody, but does not demonstrate the effects of VEGF blockade on IL-8 or myeloid inflammation."
+     },
+     {
+      "evidenceId": "d-il8-myeloid-source",
+      "label": "In patients with metastatic urothelial carcinoma and renal cell carcinoma, single-cell RNA sequencing showed IL8 is primarily expressed in circulating and intratumoral myeloid cells, and high IL8 expression was associated with downregulation of the antigen-presentation machinery.",
+      "tier": "documented",
+      "kind": "contextual",
+      "directlyInHcc": false,
+      "relevance": "Indicates IL-8 is expressed in myeloid cells, but this evidence is from non-HCC contexts and does not validate CXCR1/2 inhibition."
+     },
+     {
+      "evidenceId": "a-il8-atezolizumab-uc-rcc",
+      "label": "High IL-8 in plasma, peripheral blood mononuclear cells and tumours was associated with decreased efficacy of atezolizumab in metastatic urothelial carcinoma and renal cell carcinoma, including in classically CD8+ T cell inflamed tumours.",
+      "tier": "association",
+      "kind": "prognostic",
+      "directlyInHcc": false,
+      "relevance": "Shows high IL-8 correlates with decreased efficacy of atezolizumab in other cancers, but does not confirm the impact of CXCR1/2 inhibition in HCC."
+     }
+    ],
+    "evidenceGaps": [
+     "No evidence evaluates the effect of CXCR1/2 inhibition in HCC.",
+     "Lack of studies linking IL-8 levels to treatment outcomes specifically in HCC with CXCR1/2 inhibition.",
+     "No direct evidence of CXCR1/2 signaling in the context of HCC treatment."
+    ],
+    "proposedValidationStudies": [
+     {
+      "title": "Phase II Trial of CXCR1/2 Inhibition with Atezolizumab and Bevacizumab in Advanced HCC",
+      "design": "Randomized, double-blind, placebo-controlled trial comparing standard therapy with and without CXCR1/2 inhibition.",
+      "readout": "Primary endpoint: progression-free survival; secondary endpoints: overall survival, response rate, and safety."
+     }
+    ],
+    "populationExpansion": [
+     {
+      "title": "Exploration of CXCR1/2 Inhibition in Other Tumor Types with High IL-8",
+      "description": "Investigate the role of CXCR1/2 inhibition in other malignancies characterized by high IL-8 levels and myeloid inflammation to assess generalizability."
+     },
+     {
+      "title": "Biomarker-Driven Trials in HCC",
+      "description": "Conduct trials that stratify patients based on IL-8 and myeloid inflammation levels to better understand the potential benefit of CXCR1/2 inhibition."
+     }
+    ],
+    "criticFindings": {
+     "verdict": "unsupported",
+     "summary": "The hypothesis proposes adding CXCR1/2 inhibition to standard therapy for advanced hepatocellular carcinoma (HCC) based on high IL-8 and myeloid inflammation. However, no evidence supports the efficacy of CXCR1/2 inhibition in HCC, and the claims made are based on non-HCC contexts or associations that do not validate the proposed intervention.",
+     "overclaims": [
+      {
+       "claim": "Adding CXCR1/2 inhibition may improve outcomes in patients with high baseline IL-8 and myeloid inflammation.",
+       "reason": "No evidence evaluates the effect of CXCR1/2 inhibition in HCC, making this claim unsupported.",
+       "evidenceIds": [
+        "h-intervention"
+       ]
+      },
+      {
+       "claim": "High IL-8 levels may promote myeloid recruitment and alternative angiogenesis through CXCR1/2 signaling.",
+       "reason": "This mechanism is hypothesized but lacks direct evidence in HCC, particularly regarding the role of CXCR1/2.",
+       "evidenceIds": [
+        "h-cxcr12-signalling"
+       ]
+      }
+     ],
+     "missingTreatmentInteractionEvidence": [
+      "No evidence evaluates the effect of CXCR1/2 inhibition in HCC.",
+      "Lack of studies linking IL-8 levels to treatment outcomes specifically in HCC with CXCR1/2 inhibition.",
+      "No direct evidence of CXCR1/2 signaling in the context of HCC treatment."
+     ],
+     "unsupportedCitations": [
+      {
+       "evidenceId": "d-il8-myeloid-source",
+       "problem": "This evidence is from non-HCC contexts and does not validate CXCR1/2 inhibition."
+      },
+      {
+       "evidenceId": "a-il8-atezolizumab-uc-rcc",
+       "problem": "This study shows high IL-8 correlates with decreased efficacy of atezolizumab in other cancers, but does not confirm the impact of CXCR1/2 inhibition in HCC."
+      }
+     ],
+     "competingMechanisms": [
+      {
+       "label": "Myeloid inflammation and primary resistance",
+       "description": "Primary resistance to atezolizumab plus bevacizumab is associated with immunosuppressive myeloid populations, which may confound the interpretation of myeloid inflammation's role in adaptive resistance.",
+       "evidenceIds": [
+        "a-cappuyns-myeloid-resistance"
+       ]
+      },
+      {
+       "label": "VEGF blockade and hypoxia",
+       "description": "VEGF blockade may lead to hypoxia, but this relationship is not established in the reviewed sources, leaving the role of hypoxia in IL-8 signaling unclear.",
+       "evidenceIds": [
+        "h-vegf-hypoxia"
+       ]
+      }
+     ],
+     "guardFlags": []
+    },
+    "humanReview": {
+     "status": "required",
+     "priority": "elevated",
+     "reasons": [
+      "This is an unvalidated AI-generated research hypothesis. A qualified researcher must review it before any use.",
+      "No cited evidence tests whether a biomarker changes the effect of adding CXCR1/2 inhibition in HCC.",
+      "The scientific critic's verdict is \"unsupported\".",
+      "The critic found 2 possible overclaim(s).",
+      "The critic questioned 2 citation(s)."
+     ]
+    }
+   },
+   "meta": {
+    "model": "openai/gpt-4o-mini",
+    "timingsMs": {
+     "agent1": 10842,
+     "agent2": 5188,
+     "total": 16035
+    },
+    "usage": {
+     "agent1": 4249,
+     "agent2": 4742
+    }
+   }
+  },
+  "wt-il8-induced": {
+   "report": {
+    "aiGenerated": true,
+    "model": "openai/gpt-4o-mini",
+    "hypothesis": "Adding CXCR1/2 inhibition to atezolizumab plus bevacizumab may enhance treatment efficacy in advanced hepatocellular carcinoma by targeting adaptive IL-8 signaling pathways activated by treatment-induced myeloid inflammation and hypoxia.",
+    "mechanisticRationale": "The combination of atezolizumab and bevacizumab may induce hypoxia and inflammatory stress, leading to increased CXCL8 (IL-8) production. This rise in IL-8 could activate CXCR1/2 signaling pathways, promoting myeloid recruitment and alternative angiogenesis, which may contribute to adaptive resistance against the standard therapy. However, the exact impact of CXCR1/2 inhibition in this context remains uncertain due to a lack of direct evidence.",
+    "supportingEvidence": [
+     {
+      "evidenceId": "d-standard-of-care",
+      "label": "Both HCC sources describe atezolizumab plus bevacizumab as standard of care for advanced or unresectable hepatocellular carcinoma.",
+      "tier": "documented",
+      "kind": "contextual",
+      "directlyInHcc": true,
+      "relevance": "Describes atezolizumab plus bevacizumab as standard care for advanced HCC but does not evaluate CXCR1/2 inhibition."
+     },
+     {
+      "evidenceId": "d-bev-anti-vegf",
+      "label": "Zhu et al. describe bevacizumab as an anti-vascular endothelial growth factor (VEGF) antibody and atezolizumab as an anti-PD-L1 antibody, given together as combination therapy for unresectable HCC.",
+      "tier": "documented",
+      "kind": "contextual",
+      "directlyInHcc": true,
+      "relevance": "Confirms bevacizumab's role in VEGF blockade, which may lead to hypoxia, but does not directly link this to IL-8 induction or CXCR1/2 signaling."
+     },
+     {
+      "evidenceId": "a-il8-atezolizumab-uc-rcc",
+      "label": "High IL-8 in plasma, peripheral blood mononuclear cells and tumours was associated with decreased efficacy of atezolizumab in metastatic urothelial carcinoma and renal cell carcinoma, including in classically CD8+ T cell inflamed tumours.",
+      "tier": "association",
+      "kind": "prognostic",
+      "directlyInHcc": false,
+      "relevance": "Indicates high IL-8 is associated with decreased efficacy of atezolizumab in other cancers, suggesting that IL-8 may negatively impact treatment outcomes, but does not address CXCR1/2 inhibition."
+     }
+    ],
+    "evidenceGaps": [
+     "No studies evaluate the effect of CXCR1/2 inhibition in HCC or its interaction with IL-8 signaling.",
+     "Lack of evidence linking treatment-induced IL-8 rises specifically to adaptive resistance mechanisms in HCC.",
+     "No validated thresholds for IL-8 levels in HCC to determine the potential benefit of CXCR1/2 inhibition."
+    ],
+    "proposedValidationStudies": [
+     {
+      "title": "Assessing the Impact of CXCR1/2 Inhibition on Treatment Outcomes in Advanced HCC",
+      "design": "A randomized controlled trial comparing atezolizumab plus bevacizumab with and without CXCR1/2 inhibition in patients with advanced HCC and elevated treatment-induced IL-8 levels.",
+      "readout": "Primary endpoint: progression-free survival; Secondary endpoints: overall survival, IL-8 levels, and myeloid cell infiltration."
+     }
+    ],
+    "populationExpansion": [
+     {
+      "title": "Exploring CXCR1/2 Inhibition in Diverse HCC Genotypes",
+      "description": "Investigate the effects of CXCR1/2 inhibition in HCC patients with varying CTNNB1 mutation statuses to assess if the presence of these mutations influences treatment response."
+     },
+     {
+      "title": "Evaluating IL-8 Dynamics in HCC Treatment",
+      "description": "Longitudinal studies to monitor IL-8 levels before and after treatment initiation to establish a clearer understanding of its role in treatment response and resistance."
+     }
+    ],
+    "criticFindings": {
+     "verdict": "unsupported",
+     "summary": "The hypothesis proposes that adding CXCR1/2 inhibition to atezolizumab plus bevacizumab may enhance treatment efficacy in advanced hepatocellular carcinoma by targeting adaptive IL-8 signaling pathways. However, there is no evidence from the curated sources to support the efficacy of CXCR1/2 inhibition in this context, nor is there validation of the proposed mechanisms in HCC.",
+     "overclaims": [
+      {
+       "claim": "Adding CXCR1/2 inhibition may enhance treatment efficacy in advanced hepatocellular carcinoma.",
+       "reason": "No evidence supports the efficacy of CXCR1/2 inhibition in HCC or its interaction with IL-8 signaling.",
+       "evidenceIds": [
+        "h-intervention"
+       ]
+      },
+      {
+       "claim": "The combination of atezolizumab and bevacizumab may induce hypoxia and inflammatory stress, leading to increased CXCL8 (IL-8) production.",
+       "reason": "This mechanism has not been validated in HCC; the sources do not confirm this link.",
+       "evidenceIds": [
+        "h-vegf-hypoxia"
+       ]
+      },
+      {
+       "claim": "A rise in IL-8 could activate CXCR1/2 signaling pathways, promoting myeloid recruitment and alternative angiogenesis.",
+       "reason": "No evidence in the reviewed sources demonstrates this mechanism in HCC or validates CXCR1/2 signaling in this context.",
+       "evidenceIds": [
+        "h-cxcr12-signalling"
+       ]
+      }
+     ],
+     "missingTreatmentInteractionEvidence": [
+      "No studies evaluate the effect of CXCR1/2 inhibition in HCC or its interaction with IL-8 signaling.",
+      "Lack of evidence linking treatment-induced IL-8 rises specifically to adaptive resistance mechanisms in HCC.",
+      "No validated thresholds for IL-8 levels in HCC to determine the potential benefit of CXCR1/2 inhibition."
+     ],
+     "unsupportedCitations": [
+      {
+       "evidenceId": "d-standard-of-care",
+       "problem": "Describes standard care but does not evaluate CXCR1/2 inhibition."
+      },
+      {
+       "evidenceId": "d-bev-anti-vegf",
+       "problem": "Confirms role in VEGF blockade but does not link this to IL-8 induction or CXCR1/2 signaling."
+      },
+      {
+       "evidenceId": "a-il8-atezolizumab-uc-rcc",
+       "problem": "Indicates high IL-8 is associated with decreased efficacy of atezolizumab but does not address CXCR1/2 inhibition."
+      }
+     ],
+     "competingMechanisms": [
+      {
+       "label": "Regulatory T cell and oncofetal gene routes",
+       "description": "These pathways may influence treatment outcomes independently of IL-8 signaling and CXCR1/2 inhibition.",
+       "evidenceIds": [
+        "a-zhu-treg-oncofetal"
+       ]
+      },
+      {
+       "label": "Angiogenesis-related response pattern",
+       "description": "This response may affect treatment efficacy and is not accounted for in the hypothesis.",
+       "evidenceIds": [
+        "a-cappuyns-response-patterns"
+       ]
+      },
+      {
+       "label": "Pre-existing T cell immunity",
+       "description": "This factor may also impact treatment outcomes, complicating the interpretation of IL-8 signaling effects.",
+       "evidenceIds": [
+        "a-zhu-preexisting-immunity"
+       ]
+      }
+     ],
+     "guardFlags": []
+    },
+    "humanReview": {
+     "status": "required",
+     "priority": "elevated",
+     "reasons": [
+      "This is an unvalidated AI-generated research hypothesis. A qualified researcher must review it before any use.",
+      "No cited evidence tests whether a biomarker changes the effect of adding CXCR1/2 inhibition in HCC.",
+      "The scientific critic's verdict is \"unsupported\".",
+      "The critic found 3 possible overclaim(s).",
+      "The critic questioned 3 citation(s)."
+     ]
+    }
+   },
+   "meta": {
+    "model": "openai/gpt-4o-mini",
+    "timingsMs": {
+     "agent1": 7597,
+     "agent2": 6729,
+     "total": 14327
+    },
+    "usage": {
+     "agent1": 4191,
+     "agent2": 4795
+    }
+   }
+  },
+  "mut-il8-high": {
+   "report": {
+    "aiGenerated": true,
+    "model": "openai/gpt-4o-mini",
+    "hypothesis": "Adding CXCR1/2 inhibition to atezolizumab plus bevacizumab may improve outcomes in patients with advanced hepatocellular carcinoma characterized by high baseline IL-8 and CTNNB1 mutations, due to potential myeloid recruitment and alternative angiogenesis pathways.",
+    "mechanisticRationale": "The hypothesis is based on the premise that high IL-8 levels may indicate reliance on CXCL8–CXCR1/2 signaling for tumor survival and adaptation to VEGF blockade, although the exact relationship remains uncertain and untested in HCC.",
+    "supportingEvidence": [
+     {
+      "evidenceId": "a-il8-atezolizumab-uc-rcc",
+      "label": "High IL-8 in plasma, peripheral blood mononuclear cells and tumours was associated with decreased efficacy of atezolizumab in metastatic urothelial carcinoma and renal cell carcinoma, including in classically CD8+ T cell inflamed tumours.",
+      "tier": "association",
+      "kind": "prognostic",
+      "directlyInHcc": false,
+      "relevance": "This evidence suggests that high IL-8 is associated with decreased efficacy of atezolizumab in other cancers, indicating a potential role for CXCR1/2 signaling in treatment resistance, but does not confirm this in HCC or with the proposed combination."
+     },
+     {
+      "evidenceId": "a-cappuyns-myeloid-resistance",
+      "label": "Primary resistance to atezolizumab plus bevacizumab was associated with enrichment of immunosuppressive myeloid populations (CD14+ monocytes and TREM2+ macrophages) and with Notch pathway activation.",
+      "tier": "association",
+      "kind": "prognostic",
+      "directlyInHcc": true,
+      "relevance": "This study links immunosuppressive myeloid populations to primary resistance in HCC, suggesting that myeloid recruitment may play a role in treatment outcomes, yet it does not specifically address CXCR1/2 inhibition."
+     },
+     {
+      "evidenceId": "h-intervention",
+      "label": "Adding CXCR1/2 inhibition to atezolizumab plus bevacizumab could improve outcomes in a subgroup whose tumours rely on CXCL8–CXCR1/2 signalling to escape VEGF blockade.",
+      "tier": "hypothesis",
+      "kind": "hypothetical",
+      "directlyInHcc": false,
+      "relevance": "This hypothesis proposes that CXCR1/2 inhibition could improve outcomes in a subgroup reliant on CXCL8 signaling, but it remains unvalidated and lacks direct evidence from HCC studies."
+     }
+    ],
+    "evidenceGaps": [
+     "No studies directly evaluate the effect of CXCR1/2 inhibition in HCC.",
+     "The role of CTNNB1 mutations in modulating IL-8's impact on treatment response is not explored.",
+     "The relationship between IL-8 levels and myeloid recruitment in the context of CXCR1/2 inhibition has not been tested."
+    ],
+    "proposedValidationStudies": [
+     {
+      "title": "Phase II Trial of CXCR1/2 Inhibition with Atezolizumab and Bevacizumab in HCC",
+      "design": "Randomized, double-blind, placebo-controlled trial comparing standard therapy with and without CXCR1/2 inhibition in patients with advanced HCC.",
+      "readout": "Primary endpoint: progression-free survival; secondary endpoints: overall survival, response rate, and safety profile."
+     },
+     {
+      "title": "Biomarker Analysis of IL-8 and Myeloid Infiltration in HCC Patients",
+      "design": "Retrospective analysis of tumor samples from patients treated with atezolizumab plus bevacizumab to assess IL-8 levels and myeloid cell populations.",
+      "readout": "Correlation of IL-8 levels and myeloid signatures with treatment outcomes."
+     }
+    ],
+    "populationExpansion": [
+     {
+      "title": "Exploration of CXCR1/2 Inhibition in Other Tumor Types with High IL-8",
+      "description": "Investigate the effects of CXCR1/2 inhibition in other cancers with high IL-8 levels to gather preliminary data that may support its use in HCC."
+     },
+     {
+      "title": "CTNNB1 Mutation Impact on IL-8 Signaling in HCC",
+      "description": "Study the influence of CTNNB1 mutations on IL-8 signaling pathways and treatment responses to better understand its role in HCC."
+     }
+    ],
+    "criticFindings": {
+     "verdict": "needs-revision",
+     "summary": "The hypothesis proposes adding CXCR1/2 inhibition to standard therapy for advanced HCC based on high IL-8 levels and CTNNB1 mutations. However, it relies on unvalidated assumptions and evidence from outside HCC, lacks direct evidence for the proposed intervention, and does not adequately address the role of CTNNB1 mutations in this context.",
+     "overclaims": [
+      {
+       "claim": "High IL-8 levels may indicate reliance on CXCL8–CXCR1/2 signaling for tumor survival and adaptation to VEGF blockade.",
+       "reason": "This claim assumes a direct relationship between high IL-8 and CXCR1/2 signaling in HCC, which has not been tested.",
+       "evidenceIds": [
+        "h-intervention"
+       ]
+      },
+      {
+       "claim": "Adding CXCR1/2 inhibition may improve outcomes in patients with advanced HCC characterized by high baseline IL-8 and CTNNB1 mutations.",
+       "reason": "No evidence supports the efficacy of CXCR1/2 inhibition in HCC, and the hypothesis is based on unvalidated assumptions.",
+       "evidenceIds": [
+        "h-intervention"
+       ]
+      }
+     ],
+     "missingTreatmentInteractionEvidence": [
+      "The role of CTNNB1 mutations in modulating IL-8's impact on treatment response is not explored.",
+      "The relationship between IL-8 levels and myeloid recruitment in the context of CXCR1/2 inhibition has not been tested."
+     ],
+     "unsupportedCitations": [
+      {
+       "evidenceId": "a-il8-atezolizumab-uc-rcc",
+       "problem": "This evidence discusses IL-8's association with decreased efficacy of atezolizumab in non-HCC cancers, not supporting the proposed intervention in HCC."
+      },
+      {
+       "evidenceId": "a-cappuyns-myeloid-resistance",
+       "problem": "This study links myeloid populations to primary resistance but does not address CXCR1/2 inhibition or its effects."
+      },
+      {
+       "evidenceId": "h-intervention",
+       "problem": "This is a hypothesis and not evidence; it does not validate the proposed intervention."
+      }
+     ],
+     "competingMechanisms": [
+      {
+       "label": "CTNNB1 mutation effects",
+       "description": "CTNNB1 mutations may alter the immune and inflammatory context of the tumor, potentially affecting IL-8's role as a driver or marker.",
+       "evidenceIds": [
+        "h-ctnnb1-context"
+       ]
+      },
+      {
+       "label": "Myeloid recruitment and resistance",
+       "description": "Myeloid recruitment may contribute to primary resistance rather than adaptive resistance, complicating the interpretation of IL-8's role.",
+       "evidenceIds": [
+        "a-cappuyns-myeloid-resistance"
+       ]
+      }
+     ],
+     "guardFlags": []
+    },
+    "humanReview": {
+     "status": "required",
+     "priority": "elevated",
+     "reasons": [
+      "This is an unvalidated AI-generated research hypothesis. A qualified researcher must review it before any use.",
+      "No cited evidence tests whether a biomarker changes the effect of adding CXCR1/2 inhibition in HCC.",
+      "The scientific critic's verdict is \"needs-revision\".",
+      "The critic found 2 possible overclaim(s).",
+      "The critic questioned 3 citation(s)."
+     ]
+    }
+   },
+   "meta": {
+    "model": "openai/gpt-4o-mini",
+    "timingsMs": {
+     "agent1": 13926,
+     "agent2": 8530,
+     "total": 22457
+    },
+    "usage": {
+     "agent1": 4281,
+     "agent2": 4790
+    }
+   }
+  },
+  "wt-il8-low": {
+   "report": {
+    "aiGenerated": true,
+    "model": "openai/gpt-4o-mini",
+    "hypothesis": "Adding CXCR1/2 inhibition to atezolizumab plus bevacizumab may not significantly improve outcomes in patients with advanced hepatocellular carcinoma characterized by low baseline IL-8 and no treatment-induced rise in IL-8.",
+    "mechanisticRationale": "The hypothesis is based on the premise that low IL-8 levels, both at baseline and post-treatment, suggest minimal CXCL8–CXCR1/2 signaling activity, which may limit the potential benefit of CXCR1/2 inhibition. However, the exact relationship between IL-8 levels and CXCR1/2 signaling in this context remains uncertain.",
+    "supportingEvidence": [
+     {
+      "evidenceId": "h-low-il8-limited",
+      "label": "Tumours with low baseline IL-8 and no treatment-induced rise may have little CXCL8 signalling to inhibit, so added CXCR1/2 inhibition might add little.",
+      "tier": "hypothesis",
+      "kind": "hypothetical",
+      "directlyInHcc": false,
+      "relevance": "This hypothesis suggests that tumors with low baseline IL-8 and no treatment-induced rise may have limited CXCL8 signaling to inhibit, indicating that adding CXCR1/2 inhibition might provide little additional benefit."
+     },
+     {
+      "evidenceId": "h-induced-il8",
+      "label": "A rise in IL-8 after treatment starts may mark adaptive activation of this pathway, so baseline IL-8 alone could miss some patients.",
+      "tier": "hypothesis",
+      "kind": "hypothetical",
+      "directlyInHcc": false,
+      "relevance": "The hypothesis posits that a rise in IL-8 after treatment could indicate adaptive activation of the CXCL8–CXCR1/2 pathway, but this is not supported by evidence in the reviewed sources."
+     }
+    ],
+    "evidenceGaps": [
+     "No evidence evaluates the effect of CXCR1/2 inhibition in the context of low IL-8 levels in HCC.",
+     "No studies assess the relationship between IL-8 dynamics and the efficacy of CXCR1/2 inhibition in HCC."
+    ],
+    "proposedValidationStudies": [
+     {
+      "title": "Evaluate the impact of CXCR1/2 inhibition in HCC with varying IL-8 levels",
+      "design": "A randomized controlled trial comparing atezolizumab plus bevacizumab with and without CXCR1/2 inhibition in patients with advanced HCC, stratified by baseline IL-8 levels.",
+      "readout": "Primary endpoint: progression-free survival; Secondary endpoints: overall survival, IL-8 levels pre- and post-treatment."
+     }
+    ],
+    "populationExpansion": [
+     {
+      "title": "Investigate CXCR1/2 inhibition in HCC with high IL-8",
+      "description": "Expand the study to include patients with high baseline IL-8 levels to assess if CXCR1/2 inhibition provides a therapeutic benefit in this subgroup."
+     },
+     {
+      "title": "Assess the role of CTNNB1 mutation status in IL-8 signaling",
+      "description": "Include analysis of CTNNB1 mutation status to explore its potential impact on IL-8 dynamics and the efficacy of CXCR1/2 inhibition."
+     }
+    ],
+    "criticFindings": {
+     "verdict": "needs-revision",
+     "summary": "The hypothesis suggests that adding CXCR1/2 inhibition may not significantly improve outcomes in patients with low baseline IL-8 and no treatment-induced rise. However, it relies on unvalidated assumptions about the relationship between IL-8 levels and CXCR1/2 signaling, and lacks direct evidence supporting the proposed intervention in HCC.",
+     "overclaims": [
+      {
+       "claim": "Adding CXCR1/2 inhibition may not significantly improve outcomes in patients with advanced hepatocellular carcinoma characterized by low baseline IL-8 and no treatment-induced rise in IL-8.",
+       "reason": "The hypothesis assumes a direct relationship between low IL-8 levels and limited CXCL8–CXCR1/2 signaling without supporting evidence from the reviewed sources.",
+       "evidenceIds": [
+        "h-low-il8-limited"
+       ]
+      }
+     ],
+     "missingTreatmentInteractionEvidence": [
+      "No evidence evaluates the effect of CXCR1/2 inhibition in the context of low IL-8 levels in HCC.",
+      "No studies assess the relationship between IL-8 dynamics and the efficacy of CXCR1/2 inhibition in HCC."
+     ],
+     "unsupportedCitations": [
+      {
+       "evidenceId": "h-induced-il8",
+       "problem": "The hypothesis posits that a rise in IL-8 after treatment could indicate adaptive activation of the CXCL8–CXCR1/2 pathway, but this is not supported by evidence in the reviewed sources."
+      }
+     ],
+     "competingMechanisms": [
+      {
+       "label": "Regulatory T cell and oncofetal gene routes",
+       "description": "The hypothesis does not consider the potential impact of regulatory T cells and oncofetal gene expression on treatment outcomes, which may confound the relationship between IL-8 levels and CXCR1/2 inhibition.",
+       "evidenceIds": [
+        "a-zhu-treg-oncofetal",
+        "a-zhu-myeloid-vs-atezolizumab"
+       ]
+      },
+      {
+       "label": "Angiogenesis-related response pattern",
+       "description": "The hypothesis overlooks the angiogenesis-related response patterns that may influence treatment efficacy, which are not directly linked to IL-8 levels.",
+       "evidenceIds": [
+        "a-cappuyns-response-patterns"
+       ]
+      },
+      {
+       "label": "Pre-existing T cell immunity",
+       "description": "The role of pre-existing T cell immunity in influencing treatment outcomes is not addressed, which could affect the interpretation of IL-8 levels in this context.",
+       "evidenceIds": [
+        "a-zhu-preexisting-immunity"
+       ]
+      }
+     ],
+     "guardFlags": []
+    },
+    "humanReview": {
+     "status": "required",
+     "priority": "elevated",
+     "reasons": [
+      "This is an unvalidated AI-generated research hypothesis. A qualified researcher must review it before any use.",
+      "No cited evidence tests whether a biomarker changes the effect of adding CXCR1/2 inhibition in HCC.",
+      "The scientific critic's verdict is \"needs-revision\".",
+      "The critic found 1 possible overclaim(s).",
+      "The critic questioned 1 citation(s)."
+     ]
+    }
+   },
+   "meta": {
+    "model": "openai/gpt-4o-mini",
+    "timingsMs": {
+     "agent1": 6578,
+     "agent2": 5274,
+     "total": 11852
+    },
+    "usage": {
+     "agent1": 4044,
+     "agent2": 4512
+    }
+   }
+  }
+ }
+}
