@@ -1,5 +1,5 @@
 import { ResearchDashboard } from "@/components/dashboard/research-dashboard";
-import { hccCxcl8Program } from "@/lib/research/programs";
+import { hccCxcl8Analysis, hccCxcl8Program } from "@/lib/research/programs";
 
 export const metadata = {
   title: "CXCL8 / HCC research dashboard | TrialCompass AI",
@@ -8,5 +8,5 @@ export const metadata = {
 };
 
 export default function HccCxcl8DemoPage() {
-  return <ResearchDashboard program={hccCxcl8Program} />;
+  return <ResearchDashboard program={hccCxcl8Program} analysis={hccCxcl8Analysis} />;
 }

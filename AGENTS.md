@@ -29,7 +29,8 @@ Demo route: `/demo/hcc-cxcl8`.
 - Zod for every structured AI output and for validating curated evidence
 - Curated scientific evidence lives in local JSON under `src/data/programs/<program-id>/`
 - A "research program" (disease + target pathway) is plain data validated by `programSchema` in `src/lib/research/schema.ts`. To add a disease or target, add a new folder of JSON files and register it in `src/lib/research/programs.ts`. UI components take a `ResearchProgram` prop and contain no HCC or CXCL8 specifics.
-- Dashboard logic (levels, node signals, cohort comparison, expansion rules) is deterministic and lives in `src/lib/research/engine.ts`. No model calls in Phase 2.
+- Dashboard logic (levels, node signals, cohort comparison, expansion rules) is deterministic and lives in `src/lib/research/engine.ts`. No model calls in Phase 2 or Phase 3.
+- Scientific intelligence (Phase 3) lives in `src/lib/intelligence/` and is UI-free: no React, Next.js or component imports (enforced by a test). It has three separate parts: the evidence evaluator (`evaluator.ts`), the mechanism-based stratification engine (`stratification.ts`) and the scientific critic (`critic.ts`). `report.ts` combines them into the nine-field cohort report. `vocab.ts` is dependency-free so client code can import it. `guard.ts` holds the language guards. Curated appraisals, claims, rules, caps, experiments and review items are data in `src/data/programs/<id>/analysis.json`, validated by `parseAnalysis` in `schema.ts` when the program loads.
 - Vitest + Testing Library for tests (`npm test`)
 - Git for version control, Vercel for deployment
 
@@ -53,10 +54,13 @@ src/
     utils.ts                 cn() helper
     evidence/                Evidence tiers; source, record and gap schemas (Zod)
     research/                Program schema, loader (programs.ts), pure engine
+    intelligence/            Evidence evaluator, stratification engine, critic,
+                             cohort report builder, language guards (UI-free)
     ai/                      AI SDK / Gateway calls (not implemented yet)
   data/
     programs/<program-id>/   One folder per disease + target program:
-                             program.json, evidence.json, gaps.json, sources.json
+                             program.json, evidence.json, gaps.json, sources.json,
+                             analysis.json (Phase 3 curated appraisals and rules)
     evidence/, cohorts/      READMEs only; content lives in programs/
 ```
 
@@ -75,6 +79,16 @@ src/
 5. **All example cohorts are synthetic**, labelled as synthetic wherever shown, and contain no real patient data.
 6. AI-generated content is always labelled as AI-generated and as a hypothesis unless it is quoting a verified evidence record.
 7. User-facing text keeps the research-use-only framing. No dosing, no patient-level treatment advice.
+
+## Phase 3 scientific rules (non-negotiable)
+
+- Never estimate numerical treatment-response probabilities. The output is a research priority class: primary, secondary, exploratory or insufficient.
+- High IL-8 alone does not prove incremental benefit from CXCR1/2 inhibition. The critic flags it, and a lone high IL-8 cannot be ranked primary.
+- CTNNB1 mutation is never an automatic exclusion criterion. A mutant profile is capped at secondary because the modifier direction is unknown, and it stays in scope.
+- A missing value (`null`) is never low, normal or wild-type. A condition on a missing value is false unless it asks for "missing". A rule whose required biomarkers are missing drops one class.
+- Evidence kind (prognostic, predictive, preclinical, hypothetical, contextual) is recorded per evidence record in `analysis.json`. Predictive evidence counts only for the treatment contrast studied. No curated evidence is predictive for the proposed CXCR1/2 inhibitor.
+- Curated analysis text must pass `findGuardViolations`. `parseAnalysis` and the tests enforce it.
+- Phase 3 adds no sources. The four verified sources stay as they are.
 
 ## Development constraints
 

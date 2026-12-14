@@ -7,6 +7,7 @@ import {
   evidenceSourceSchema,
   idSchema,
 } from "@/lib/evidence/record";
+import { conditionSchema, findConditionIssues } from "./conditions";
 
 /**
  * A research program describes one disease and one target pathway. Adding a new
@@ -14,8 +15,8 @@ import {
  * schema. No UI code is specific to HCC or CXCL8.
  */
 
-export const levelSchema = z.enum(["low", "intermediate", "high"]);
-export type Level = z.infer<typeof levelSchema>;
+export { levelSchema, type Level } from "./level";
+export { conditionSchema, type Condition } from "./conditions";
 
 const attributeBase = {
   id: idSchema,
@@ -103,13 +104,9 @@ export const cohortSchema = z.object({
   description: z.string().min(1),
   /** Literal true: a non-synthetic cohort cannot pass validation. */
   synthetic: z.literal(true),
-  values: z.record(idSchema, z.union([z.string(), z.number()])),
+  /** null means "not measured". A synthetic cohort may leave an attribute unmeasured. */
+  values: z.record(idSchema, z.union([z.string(), z.number(), z.null()])),
 });
-
-const conditionSchema = z.union([
-  z.object({ attributeId: idSchema, equals: z.string().min(1) }).strict(),
-  z.object({ attributeId: idSchema, levels: z.array(levelSchema).min(1) }).strict(),
-]);
 
 export const expansionRuleSchema = z.object({
   id: idSchema,
@@ -254,6 +251,8 @@ export function findProgramIssues(p: ResearchProgram): string[] {
       const v = c.values[a.id];
       if (v === undefined) {
         issues.push(`Cohort "${c.id}" is missing attribute "${a.id}"`);
+      } else if (v === null) {
+        continue;
       } else if (a.kind === "categorical") {
         if (!a.options.some((o) => o.value === v)) issues.push(`Cohort "${c.id}" has invalid value for "${a.id}"`);
       } else if (typeof v !== "number" || v < a.min || v > a.max) {
@@ -267,18 +266,7 @@ export function findProgramIssues(p: ResearchProgram): string[] {
 
   for (const r of p.expansionRules) {
     checkEvidenceRefs(`Rule "${r.id}"`, r.evidenceIds);
-    for (const c of r.when) {
-      const a = attributes.get(c.attributeId);
-      if (!a) {
-        issues.push(`Rule "${r.id}" references unknown attribute "${c.attributeId}"`);
-      } else if ("equals" in c) {
-        if (a.kind !== "categorical" || !a.options.some((o) => o.value === c.equals)) {
-          issues.push(`Rule "${r.id}" has invalid equals condition on "${a.id}"`);
-        }
-      } else if (a.kind !== "index") {
-        issues.push(`Rule "${r.id}" uses levels on non-index attribute "${a.id}"`);
-      }
-    }
+    for (const c of r.when) issues.push(...findConditionIssues(p.attributes, `Rule "${r.id}"`, c));
   }
   return issues;
 }

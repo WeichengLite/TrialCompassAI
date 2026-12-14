@@ -10,7 +10,9 @@ import {
   nodeSignals,
   type ProfileValues,
 } from "@/lib/research/engine";
+import type { ProgramAnalysis } from "@/lib/intelligence/schema";
 import type { ResearchProgram } from "@/lib/research/schema";
+import { ScientificEvaluation } from "./scientific-evaluation";
 import { EvidencePanel } from "./evidence-panel";
 import { MechanismGraph, type GraphSelection } from "./mechanism-graph";
 import { PopulationExpansion } from "./population-expansion";
@@ -23,11 +25,12 @@ export const DASHBOARD_SECTIONS = [
   { id: "context", label: "Research context" },
   { id: "mechanism", label: "Mechanism" },
   { id: "populations", label: "Populations" },
+  { id: "evaluation", label: "Evaluation" },
   { id: "expansion", label: "Expansion" },
   { id: "evidence", label: "Evidence" },
 ] as const;
 
-export function ResearchDashboard({ program }: { program: ResearchProgram }) {
+export function ResearchDashboard({ program, analysis }: { program: ResearchProgram; analysis: ProgramAnalysis }) {
   const initial = useMemo<CohortState>(
     () => Object.fromEntries(program.cohorts.map((c) => [c.id, cohortValues(program, c.id)])),
     [program],
@@ -52,7 +55,7 @@ export function ResearchDashboard({ program }: { program: ResearchProgram }) {
     },
     [],
   );
-  const onEdit = useCallback((cohortId: string, attributeId: string, value: string | number) => {
+  const onEdit = useCallback((cohortId: string, attributeId: string, value: string | number | null) => {
     setState((prev) => ({ ...prev, [cohortId]: { ...prev[cohortId], [attributeId]: value } as ProfileValues }));
   }, []);
   const onReset = useCallback(
@@ -133,8 +136,23 @@ export function ResearchDashboard({ program }: { program: ResearchProgram }) {
         </SectionShell>
 
         <SectionShell
-          id="expansion"
+          id="evaluation"
           number={4}
+          title="Scientific evaluation"
+          description="A rule-based evaluation of the selected cohort in nine parts: evidence appraisal, a transparent research-priority class, the critic's challenges and the validation work that follows. It updates as you edit attributes or mark a biomarker as not measured."
+        >
+          <ScientificEvaluation
+            program={program}
+            analysis={analysis}
+            values={values}
+            cohortLabel={selected.label}
+            edited={edited}
+          />
+        </SectionShell>
+
+        <SectionShell
+          id="expansion"
+          number={5}
           title="Population expansion"
           description="Why each subgroup might gain little from the added drug, and which mechanism or evidence to look at next. This is a list of things to test, not a ranking of patients."
         >
@@ -148,7 +166,7 @@ export function ResearchDashboard({ program }: { program: ResearchProgram }) {
 
         <SectionShell
           id="evidence"
-          number={5}
+          number={6}
           title="Evidence panel"
           description="What is documented, what is only an association, what is hypothesis, and what is still missing."
         >

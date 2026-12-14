@@ -34,3 +34,17 @@ Tests: `npm test`. The four initial references are recorded in `src/data/program
 ## Adding another disease or target
 
 Create `src/data/programs/<id>/` with `program.json`, `evidence.json`, `gaps.json` and `sources.json`, then register it in `src/lib/research/programs.ts`. The schema in `src/lib/research/schema.ts` validates structure and cross-references (for example, a node cannot claim more than its evidence supports).
+
+## Phase 3: scientific intelligence engine
+
+The dashboard at `/demo/hcc-cxcl8` has a Scientific evaluation section. For the selected synthetic cohort it reports nine fields: population definition, mechanistic rationale, supporting evidence, contradictory or missing evidence, research priority, proposed validation experiment, suggested trial hypothesis, population expansion opportunities and human review requirements.
+
+The logic is deterministic and UI-free, in `src/lib/intelligence/`:
+
+- `evaluator.ts`: which evidence supports a claim, and whether it is prognostic, predictive, preclinical, hypothetical or contextual.
+- `stratification.ts`: transparent rules that give primary, secondary, exploratory or insufficient.
+- `critic.ts`: unsupported causal claims, missing biomarkers, competing mechanisms, missing treatment-interaction evidence and non-HCC evidence.
+- `report.ts`: builds the nine-field report.
+- `guard.ts`: rejects response probabilities, automatic CTNNB1 exclusion language and claims that a source validates CXCR1/2 inhibition.
+
+Each biomarker in the Population Explorer has a Not measured toggle. A missing value is never read as low, normal or wild-type. The output is hypothesis generation for research use only. It is not a prediction of response and not a treatment recommendation.

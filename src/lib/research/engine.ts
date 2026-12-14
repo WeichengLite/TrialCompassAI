@@ -1,4 +1,5 @@
 import type { EvidenceTier } from "@/lib/evidence/tiers";
+import type { Condition, SimpleCondition } from "./conditions";
 import type {
   Attribute,
   ExpansionRule,
@@ -8,8 +9,15 @@ import type {
   ResearchProgram,
 } from "./schema";
 
+/** One attribute value. null (or undefined, or NaN) means "not measured". */
+export type ProfileValue = string | number | null | undefined;
+
 /** Attribute values for one profile, keyed by attribute id. */
-export type ProfileValues = Record<string, string | number>;
+export type ProfileValues = Record<string, ProfileValue>;
+
+export function isMissing(value: ProfileValue): value is null | undefined {
+  return value === null || value === undefined || (typeof value === "number" && Number.isNaN(value));
+}
 
 const LEVEL_RANK: Record<Level, number> = { low: 0, intermediate: 1, high: 2 };
 
@@ -17,6 +25,12 @@ export function levelOf(attribute: IndexAttribute, value: number): Level {
   if (value >= attribute.highAtOrAbove) return "high";
   if (value < attribute.lowBelow) return "low";
   return "intermediate";
+}
+
+/** Level of a value, or null when the value was not measured. */
+export function levelOfValue(attribute: IndexAttribute, value: ProfileValue): Level | null {
+  if (isMissing(value) || typeof value !== "number") return null;
+  return levelOf(attribute, value);
 }
 
 export function clampToAttribute(attribute: IndexAttribute, value: number): number {
@@ -37,6 +51,8 @@ export type NodeSignal =
       level: Level;
       /** The attribute that set the level, and its value. */
       driver: { attributeId: string; label: string; value: number };
+      /** Attributes for this node that were not measured in the profile. */
+      unmeasuredAttributes: string[];
       coverageNote?: string;
     };
 
@@ -48,18 +64,31 @@ export function nodeSignal(
 ): NodeSignal {
   if (!node.signal.measured) return { measured: false, reason: node.signal.reason };
   let best: { level: Level; attribute: IndexAttribute; value: number } | undefined;
+  const unmeasuredAttributes: string[] = [];
   for (const id of node.signal.attributeIds) {
     const attribute = getAttribute(program, id);
     if (attribute.kind !== "index") continue;
-    const value = Number(values[id]);
-    const level = levelOf(attribute, value);
-    if (!best || LEVEL_RANK[level] > LEVEL_RANK[best.level]) best = { level, attribute, value };
+    const value = values[id];
+    const level = levelOfValue(attribute, value);
+    if (level === null) {
+      unmeasuredAttributes.push(attribute.label);
+      continue;
+    }
+    if (!best || LEVEL_RANK[level] > LEVEL_RANK[best.level]) {
+      best = { level, attribute, value: Number(value) };
+    }
   }
-  if (!best) return { measured: false, reason: "No index attribute is available." };
+  if (!best) {
+    return {
+      measured: false,
+      reason: "Not measured in this profile: " + unmeasuredAttributes.join(", ") + ".",
+    };
+  }
   return {
     measured: true,
     level: best.level,
     driver: { attributeId: best.attribute.id, label: best.attribute.label, value: best.value },
+    unmeasuredAttributes,
     coverageNote: node.signal.coverageNote,
   };
 }
@@ -75,6 +104,7 @@ export function nodeSignals(
 
 export type PathwayAlignment = {
   elevated: number;
+  /** Steps that can be read for this profile. Unmeasured steps are not counted. */
   measured: number;
   /** Plain-language label. It describes the synthetic profile, not expected benefit. */
   label: string;
@@ -93,7 +123,14 @@ export function pathwayAlignment(
   const measured = signals.filter((s) => s.measured);
   const elevated = measured.filter((s) => s.measured && s.level === "high").length;
   const share = measured.length === 0 ? 0 : elevated / measured.length;
-  const label = share >= 2 / 3 ? "Strong fit" : share > 0 ? "Partial fit" : "Weak fit";
+  const label =
+    measured.length === 0
+      ? "Not assessable"
+      : share >= 2 / 3
+        ? "Strong fit"
+        : share > 0
+          ? "Partial fit"
+          : "Weak fit";
   return { elevated, measured: measured.length, label };
 }
 
@@ -101,16 +138,17 @@ export type AttributeDifference = {
   attributeId: string;
   label: string;
   kind: Attribute["kind"];
-  a: string | number;
-  b: string | number;
+  a: ProfileValue;
+  b: ProfileValue;
   display: { a: string; b: string };
-  levels?: { a: Level; b: Level };
-  /** For index attributes: b minus a. */
+  levels?: { a: Level | null; b: Level | null };
+  /** For index attributes: b minus a. Absent when either value was not measured. */
   delta?: number;
   same: boolean;
 };
 
-function display(attribute: Attribute, value: string | number): string {
+function display(attribute: Attribute, value: ProfileValue): string {
+  if (isMissing(value)) return "Not measured";
   if (attribute.kind === "categorical") {
     return attribute.options.find((o) => o.value === value)?.label ?? String(value);
   }
@@ -132,17 +170,46 @@ export function compareProfiles(
       a: av,
       b: bv,
       display: { a: display(attribute, av), b: display(attribute, bv) },
-      same: av === bv,
+      same: (isMissing(av) && isMissing(bv)) || av === bv,
     };
     if (attribute.kind === "index") {
       return {
         ...base,
-        levels: { a: levelOf(attribute, Number(av)), b: levelOf(attribute, Number(bv)) },
-        delta: Number(bv) - Number(av),
+        levels: { a: levelOfValue(attribute, av), b: levelOfValue(attribute, bv) },
+        ...(isMissing(av) || isMissing(bv) ? {} : { delta: Number(bv) - Number(av) }),
       };
     }
     return base;
   });
+}
+
+function evaluateSimple(
+  program: ResearchProgram,
+  condition: SimpleCondition,
+  values: ProfileValues,
+): boolean {
+  const attribute = getAttribute(program, condition.attributeId);
+  const value = values[condition.attributeId];
+  const missing = isMissing(value);
+  if ("missing" in condition) return condition.missing === missing;
+  if ("equals" in condition) return !missing && value === condition.equals;
+  if (attribute.kind !== "index") return false;
+  if (missing) return condition.levels.includes("missing");
+  const level = levelOfValue(attribute, value);
+  return level !== null && condition.levels.includes(level);
+}
+
+/**
+ * A condition on a missing value is false unless it asks for "missing" itself.
+ * A value that was not measured is never read as low or as wild-type.
+ */
+export function evaluateCondition(
+  program: ResearchProgram,
+  condition: Condition,
+  values: ProfileValues,
+): boolean {
+  if ("anyOf" in condition) return condition.anyOf.some((c) => evaluateSimple(program, c, values));
+  return evaluateSimple(program, condition, values);
 }
 
 export function ruleApplies(
@@ -150,13 +217,7 @@ export function ruleApplies(
   rule: ExpansionRule,
   values: ProfileValues,
 ): boolean {
-  return rule.when.every((condition) => {
-    const attribute = getAttribute(program, condition.attributeId);
-    const value = values[condition.attributeId];
-    if ("equals" in condition) return value === condition.equals;
-    if (attribute.kind !== "index") return false;
-    return condition.levels.includes(levelOf(attribute, Number(value)));
-  });
+  return rule.when.every((condition) => evaluateCondition(program, condition, values));
 }
 
 export function matchingRules(

@@ -1,3 +1,5 @@
+import { parseAnalysis, type ProgramAnalysis } from "@/lib/intelligence/schema";
+import analysis from "@/data/programs/hcc-cxcl8/analysis.json";
 import { parseProgram, type ResearchProgram } from "./schema";
 import program from "@/data/programs/hcc-cxcl8/program.json";
 import evidence from "@/data/programs/hcc-cxcl8/evidence.json";
@@ -15,6 +17,12 @@ export const hccCxcl8Program: ResearchProgram = parseProgram({
   gaps,
   sources,
 });
+
+export const hccCxcl8Analysis: ProgramAnalysis = parseAnalysis(hccCxcl8Program, analysis);
+
+export const analyses: Record<string, ProgramAnalysis> = {
+  [hccCxcl8Program.id]: hccCxcl8Analysis,
+};
 
 export const programs: Record<string, ResearchProgram> = {
   [hccCxcl8Program.id]: hccCxcl8Program,

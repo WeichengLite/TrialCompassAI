@@ -1,17 +1,48 @@
 "use client";
 
-import { Minus, RotateCcw } from "lucide-react";
+import { EyeOff, Minus, RotateCcw } from "lucide-react";
 import {
   clampToAttribute,
   compareProfiles,
   isEdited,
+  isMissing,
   levelOf,
   pathwayAlignment,
   type ProfileValues,
 } from "@/lib/research/engine";
-import type { Cohort, IndexAttribute, ResearchProgram } from "@/lib/research/schema";
+import type { Attribute, Cohort, IndexAttribute, ResearchProgram } from "@/lib/research/schema";
 import { cn } from "@/lib/utils";
 import { LevelMeter } from "./level-meter";
+
+/** Value to show when a researcher marks an attribute as measured again. */
+function restoreValue(attribute: Attribute, original: ProfileValues[string]): string | number {
+  if (original !== null && original !== undefined && !(typeof original === "number" && Number.isNaN(original))) return original;
+  return attribute.kind === "categorical" ? attribute.options[0].value : Math.round((attribute.min + attribute.max) / 2);
+}
+
+function NotMeasuredToggle({
+  attribute,
+  checked,
+  onChange,
+}: {
+  attribute: Attribute;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+}) {
+  return (
+    <label className="mt-2 inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-navy-soft has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50 rounded-md">
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={(e) => onChange(e.target.checked)}
+        aria-label={`${attribute.label} not measured`}
+        className="size-4 accent-[var(--navy)]"
+      />
+      <EyeOff className="size-3.5" aria-hidden="true" />
+      Not measured
+    </label>
+  );
+}
 
 export type CohortState = Record<string, ProfileValues>;
 
@@ -31,7 +62,7 @@ export function PopulationExplorer({
   compareId: string | null;
   onSelect: (id: string) => void;
   onCompare: (id: string | null) => void;
-  onEdit: (cohortId: string, attributeId: string, value: string | number) => void;
+  onEdit: (cohortId: string, attributeId: string, value: string | number | null) => void;
   onReset: (cohortId: string) => void;
 }) {
   const selected = program.cohorts.find((c) => c.id === selectedId)!;
@@ -101,6 +132,7 @@ export function PopulationExplorer({
                         className={cn(
                           "cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium transition-colors has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50",
                           values[a.id] === o.value ? "bg-card text-navy shadow-sm" : "text-navy-soft hover:text-navy",
+                          isMissing(values[a.id]) && "opacity-60",
                         )}
                       >
                         <input
@@ -115,14 +147,22 @@ export function PopulationExplorer({
                       </label>
                     ))}
                   </div>
+                  <div>
+                    <NotMeasuredToggle
+                      attribute={a}
+                      checked={isMissing(values[a.id])}
+                      onChange={(c) => onEdit(selected.id, a.id, c ? null : restoreValue(a, original[a.id]))}
+                    />
+                  </div>
                 </fieldset>
               ) : (
                 <IndexSlider
                   key={a.id}
                   attribute={a}
                   cohortId={selected.id}
-                  value={Number(values[a.id])}
+                  value={isMissing(values[a.id]) ? null : Number(values[a.id])}
                   onChange={(v) => onEdit(selected.id, a.id, clampToAttribute(a, v))}
+                  onToggleMissing={(c) => onEdit(selected.id, a.id, c ? null : restoreValue(a, original[a.id]))}
                 />
               ),
             )}
@@ -207,7 +247,7 @@ export function PopulationExplorer({
   );
 }
 
-function ValueCell({ value, level }: { value: string; level?: "low" | "intermediate" | "high" }) {
+function ValueCell({ value, level }: { value: string; level?: "low" | "intermediate" | "high" | null }) {
   return (
     <span className="flex items-center gap-2">
       <span className="tabular-nums text-navy">{value}</span>
@@ -267,16 +307,20 @@ function CohortCard({
 function IndexSlider({
   attribute,
   cohortId,
-  value,
+  value: rawValue,
   onChange,
+  onToggleMissing,
 }: {
   attribute: IndexAttribute;
   cohortId: string;
-  value: number;
+  value: number | null;
   onChange: (value: number) => void;
+  onToggleMissing: (missing: boolean) => void;
 }) {
   const inputId = `${cohortId}-${attribute.id}`;
-  const level = levelOf(attribute, value);
+  const missing = rawValue === null;
+  const value = rawValue ?? Math.round((attribute.min + attribute.max) / 2);
+  const level = missing ? null : levelOf(attribute, value);
   const pct = (n: number) => ((n - attribute.min) / (attribute.max - attribute.min)) * 100;
   return (
     <div>
@@ -285,20 +329,25 @@ function IndexSlider({
           {attribute.label}
         </label>
         <span className="flex items-center gap-3">
-          <LevelMeter level={level} />
+          {level ? (
+            <LevelMeter level={level} />
+          ) : (
+            <span className="text-xs font-medium text-evidence-hypothesis">Not measured</span>
+          )}
           <input
             type="number"
             aria-label={`${attribute.label} value`}
             min={attribute.min}
             max={attribute.max}
-            value={value}
+            value={missing ? "" : value}
+            disabled={missing}
             onChange={(e) => onChange(Number(e.target.value))}
-            className="w-16 rounded-md border border-border bg-background px-2 py-1 text-right text-sm tabular-nums text-navy focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="w-16 disabled:opacity-40 rounded-md border border-border bg-background px-2 py-1 text-right text-sm tabular-nums text-navy focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
           />
         </span>
       </div>
       <p className="mt-0.5 text-xs leading-5 text-navy-soft">{attribute.description}</p>
-      <div className="relative mt-3">
+      <div className={cn("relative mt-3", missing && "opacity-40")}>
         <div className="pointer-events-none absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 overflow-hidden rounded-full bg-secondary" aria-hidden="true">
           <div className="absolute inset-y-0 bg-navy/10" style={{ left: `${pct(attribute.lowBelow)}%`, right: `${100 - pct(attribute.highAtOrAbove)}%` }} />
           <div className="absolute inset-y-0 left-0 bg-teal" style={{ width: `${pct(value)}%` }} />
@@ -310,8 +359,9 @@ function IndexSlider({
           max={attribute.max}
           step={1}
           value={value}
+          disabled={missing}
           onChange={(e) => onChange(Number(e.target.value))}
-          aria-valuetext={`${value}, ${level}`}
+          aria-valuetext={missing ? "Not measured" : `${value}, ${level}`}
           className="relative z-10 h-5 w-full cursor-pointer appearance-none bg-transparent [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-navy [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-navy [&::-webkit-slider-thumb]:shadow focus-visible:outline-none focus-visible:[&::-webkit-slider-thumb]:ring-3 focus-visible:[&::-webkit-slider-thumb]:ring-ring/60"
         />
       </div>
@@ -320,6 +370,7 @@ function IndexSlider({
         <span>low &lt; {attribute.lowBelow} · high ≥ {attribute.highAtOrAbove}</span>
         <span>{attribute.max}</span>
       </div>
+      <NotMeasuredToggle attribute={attribute} checked={missing} onChange={onToggleMissing} />
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeAll, describe, expect, it, vi } from "vitest";
-import { hccCxcl8Program as program } from "@/lib/research/programs";
+import { hccCxcl8Analysis as analysis, hccCxcl8Program as program } from "@/lib/research/programs";
 import { ResearchDashboard } from "./research-dashboard";
 
 beforeAll(() => {
@@ -15,15 +15,15 @@ beforeAll(() => {
 
 const setup = () => {
   const user = userEvent.setup();
-  render(<ResearchDashboard program={program} />);
+  render(<ResearchDashboard program={program} analysis={analysis} />);
   return user;
 };
 const section = (id: string) => document.getElementById(id) as HTMLElement;
 
 describe("dashboard structure", () => {
-  it("renders the five sections in order", () => {
+  it("renders the six sections in order", () => {
     setup();
-    const headings = ["Research context", "Mechanism graph", "Patient population explorer", "Population expansion", "Evidence panel"];
+    const headings = ["Research context", "Mechanism graph", "Patient population explorer", "Scientific evaluation", "Population expansion", "Evidence panel"];
     const rendered = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
     expect(rendered).toEqual(headings);
   });
