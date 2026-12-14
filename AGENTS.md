@@ -1,10 +1,12 @@
 # TrialCompass AI
 
-**Tagline:** Find the right patients before developing the wrong clinical trial.
+**Tagline:** The right target. The right patients. The right trial.
+
+**Positioning:** Mechanism-driven intelligence for precision drug development.
 
 ## Mission
 
-TrialCompass AI is an AI-powered, mechanism-driven clinical development research platform. It helps researchers identify which patient populations could benefit from a proposed therapeutic intervention, why they might benefit, and how to investigate additional populations.
+TrialCompass AI is an AI-powered, mechanism-driven clinical development research platform. It helps translational scientists and clinical development teams generate evidence-grounded hypotheses about which populations could benefit from a therapeutic intervention, why, and how to investigate additional populations.
 
 It is a **research hypothesis generation platform**. It is **not** a clinical treatment recommendation system. Never present output as medical advice, a diagnosis or a treatment suggestion.
 

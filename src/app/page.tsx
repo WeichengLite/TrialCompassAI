@@ -64,14 +64,17 @@ export default function Home() {
                 Research hypothesis generation
               </p>
               <h1 className="mt-6 text-balance text-4xl font-semibold leading-[1.08] tracking-tight text-navy sm:text-5xl lg:text-6xl">
-                Find the right patients before developing the wrong clinical
-                trial.
+                The right target. The right patients. The right trial.
               </h1>
-              <p className="mt-6 max-w-xl text-pretty text-lg leading-8 text-navy-soft">
-                TrialCompass AI is a mechanism-driven research platform that
-                helps clinical development teams work out which patient
-                populations could benefit from a proposed intervention, why
-                they might, and how to investigate more.
+              <p className="mt-5 text-xl font-medium text-teal-deep">
+                Mechanism-driven intelligence for precision drug development.
+              </p>
+              <p className="mt-4 max-w-xl text-pretty text-lg leading-8 text-navy-soft">
+                TrialCompass AI helps translational scientists and clinical
+                development teams generate evidence-grounded hypotheses about
+                which populations could benefit from a therapeutic
+                intervention, why, and how to investigate additional
+                populations.
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-4">
                 <Link
@@ -93,8 +96,8 @@ export default function Home() {
               </div>
               <p className="mt-6 flex items-start gap-2 text-sm text-navy-soft">
                 <ShieldCheck className="mt-0.5 size-4 shrink-0 text-teal-deep" />
-                For research use only. Not a clinical treatment recommendation
-                system.
+                For research use only. Not a validated clinical prediction system
+                and not a treatment recommendation system.
               </p>
             </div>
 

@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "TrialCompass AI | Find the right patients before developing the wrong clinical trial",
+  title: "TrialCompass AI | The right target. The right patients. The right trial.",
   description:
-    "Mechanism-driven clinical development research platform for generating hypotheses about which patient populations may benefit from a proposed therapeutic intervention. Research use only.",
+    "Mechanism-driven intelligence for precision drug development. Generate evidence-grounded hypotheses about which populations could benefit from a therapeutic intervention, why, and how to investigate additional populations. Research use only.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
