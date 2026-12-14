@@ -546,16 +546,19 @@
       "requireMeasured": [
         "baseline-il8",
         "il8-induction",
-        "myeloid-inflammation"
+        "myeloid-inflammation",
+        "ctnnb1"
       ],
       "rationale": "IL-8 is high at baseline or after treatment, and the myeloid inflammation signal is also high. This is the most complete chain the hypothesis predicts: a CXCL8 signal together with the myeloid compartment it is thought to act on. The question is whether adding CXCR1/2 inhibition changes outcome beyond the backbone regimen. None of the evidence shows that it does.",
       "claimIds": [
         "claim-il8-incremental-benefit",
+        "claim-induced-il8",
         "claim-myeloid-cxcr12",
         "claim-backbone-biomarkers"
       ],
       "experimentIds": [
         "exp-retro-interaction",
+        "exp-serial-il8",
         "exp-preclinical-models",
         "exp-myeloid-receptor"
       ],

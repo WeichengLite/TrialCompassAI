@@ -103,6 +103,13 @@ src/
 - Limits: strict request schema (4 KB body, claim up to 400 characters, integer ranges), `maxOutputTokens` per agent, 25 s per agent, `maxDuration = 60`, per-IP sliding window (default 5 per 10 minutes, `EVALUATE_RATE_LIMIT`), optional `EVALUATE_DEMO_TOKEN` checked against the `x-demo-token` header. The limiter is in memory, so each serverless instance keeps its own window.
 - `src/data/programs/<id>/prerecorded-ai.json` holds unedited results of real runs, one per synthetic cohort. Regenerate it by running the pipeline, not by editing text.
 
+## Phase 5 verification and review queue
+
+- Custom droids: `.factory/droids/*.md` (`scientific-evidence-reviewer`, `translational-hypothesis-reviewer`, `scientific-qa-droid`). Never write that a droid ran unless a `droid exec` transcript shows the Task call. Task is blocked below `--auto high`.
+- `src/lib/intelligence/claim-check.ts` checks free-text claims (guard rules plus clinical proof, benefit without interaction evidence, missing read as normal, dosing, unverified citation). It never says a claim is true. Every result requires human review.
+- `review-queue.ts` and `components/dashboard/review-queue.tsx` are the Local Human-Review Queue. Vercel Board is unavailable here, so keep the label "Local Human-Review Queue (Vercel Board integration unavailable in this environment)" and never imply an external board.
+- `npm run verify:scenarios` must keep passing. A missing CTNNB1 value drops the convergent rule one class.
+
 ## Development constraints
 
 - Read the relevant guide in `node_modules/next/dist/docs/` before writing Next.js code. This Next.js version differs from older releases (see the block below).
@@ -123,6 +130,7 @@ npm run build    # production build
 npm run start    # serve the production build
 npm run lint     # ESLint
 npm test         # Vitest (data guards, engine, dashboard interactions)
+npm run verify:scenarios   # Scenarios A-D and the unsupported-claim check
 ```
 
 <!-- BEGIN:nextjs-agent-rules -->

@@ -5,3 +5,5 @@ export * from "./evaluator";
 export * from "./stratification";
 export * from "./critic";
 export * from "./report";
+export * from "./claim-check";
+export * from "./review-queue";

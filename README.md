@@ -49,6 +49,12 @@ The logic is deterministic and UI-free, in `src/lib/intelligence/`:
 
 Each biomarker in the Population Explorer has a Not measured toggle. A missing value is never read as low, normal or wild-type. The output is hypothesis generation for research use only. It is not a prediction of response and not a treatment recommendation.
 
+## Phase 5: custom droids, scenario verification, local review queue
+
+- Project custom droids live in `.factory/droids/`: `scientific-evidence-reviewer`, `translational-hypothesis-reviewer` (both read-only) and `scientific-qa-droid`. Run them through the Task tool, which needs `droid exec --auto high` in this CLI version.
+- `npm run verify:scenarios` runs scenarios A to D and the unsupported-claim check and prints the observed results. The full report, including what each droid found, is `docs/verification-report.md`.
+- **Vercel Board is not available in this environment.** The connected Vercel integration exposes projects, deployments, environment variables, domains, webhooks and feature flags only. Flagged claims go to a clearly labelled Local Human-Review Queue (section 8 of the demo). It lives in page state and is not synced to any board.
+
 ## Phase 4: live AI evaluation
 
 The dashboard has an AI evaluation section. **Run AI Evaluation** calls `POST /api/evaluate`, which runs two models in sequence through the Vercel AI Gateway: a hypothesis generator and an independent scientific critic. Progress is streamed as each step completes. Every cited evidence id is verified against the curated evidence database, and a run with an unknown id fails with the invalid ids listed. The result has eight sections and always requires human review.

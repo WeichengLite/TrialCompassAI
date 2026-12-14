@@ -19,6 +19,7 @@ import { EvidencePanel } from "./evidence-panel";
 import { MechanismGraph, type GraphSelection } from "./mechanism-graph";
 import { PopulationExpansion } from "./population-expansion";
 import { PopulationExplorer, type CohortState } from "./population-explorer";
+import { ReviewQueue } from "./review-queue";
 import { ResearchContext } from "./research-context";
 import { SectionShell } from "./section-shell";
 import { SectionNav } from "./section-nav";
@@ -31,6 +32,7 @@ export const DASHBOARD_SECTIONS = [
   { id: "ai", label: "AI evaluation" },
   { id: "expansion", label: "Expansion" },
   { id: "evidence", label: "Evidence" },
+  { id: "review", label: "Review queue" },
 ] as const;
 
 export function ResearchDashboard({ program, analysis, prerecorded }: { program: ResearchProgram; analysis: ProgramAnalysis; prerecorded?: Prerecorded }) {
@@ -190,6 +192,15 @@ export function ResearchDashboard({ program, analysis, prerecorded }: { program:
           description="What is documented, what is only an association, what is hypothesis, and what is still missing."
         >
           <EvidencePanel program={program} />
+        </SectionShell>
+
+        <SectionShell
+          id="review"
+          number={8}
+          title="Human review queue"
+          description="Claims that go beyond the evidence wait here for a person. Test any claim, and add flagged ones to the queue."
+        >
+          <ReviewQueue program={program} analysis={analysis} />
         </SectionShell>
       </main>
 

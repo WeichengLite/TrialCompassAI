@@ -24,9 +24,9 @@ const setup = () => {
 const section = (id: string) => document.getElementById(id) as HTMLElement;
 
 describe("dashboard structure", () => {
-  it("renders the seven sections in order", () => {
+  it("renders the eight sections in order", () => {
     setup();
-    const headings = ["Research context", "Mechanism graph", "Patient population explorer", "Scientific evaluation", "AI evaluation", "Population expansion", "Evidence panel"];
+    const headings = ["Research context", "Mechanism graph", "Patient population explorer", "Scientific evaluation", "AI evaluation", "Population expansion", "Evidence panel", "Human review queue"];
     const rendered = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
     expect(rendered).toEqual(headings);
   });
