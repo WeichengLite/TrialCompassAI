@@ -6,7 +6,7 @@
 
 Built with Factory and Vercel AI Gateway.
 
-> **Live demo:** [Production Demo — deploying on Vercel](https://github.com/WeichengLite/TrialCompassAI) · **Research use only. All demonstration cohorts are synthetic.**
+> **Live demo:** [**Production Demo: trial-compass-ai.vercel.app**](https://trial-compass-ai.vercel.app/) · **Research use only. All demonstration cohorts are synthetic.**
 
 ![TrialCompass AI Dashboard](docs/images/dashboard-overview.png)
 
