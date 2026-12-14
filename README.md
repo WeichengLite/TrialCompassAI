@@ -55,6 +55,8 @@ Each biomarker in the Population Explorer has a Not measured toggle. A missing v
 - `npm run verify:scenarios` runs scenarios A to D and the unsupported-claim check and prints the observed results. The full report, including what each droid found, is `docs/verification-report.md`.
 - **Vercel Board is not available in this environment.** The connected Vercel integration exposes projects, deployments, environment variables, domains, webhooks and feature flags only. Flagged claims go to a clearly labelled Local Human-Review Queue (section 8 of the demo). It lives in page state and is not synced to any board.
 
+Phase 5.5 adds a Research decision brief (six items plus a Markdown download) to section 1, a new `indirect` evidence stance for related non-HCC evidence, three competing mechanisms, and regenerated prerecorded AI output (the earlier recording is kept in `docs/droid-runs/prerecorded-ai-original.json`).
+
 ## Phase 4: live AI evaluation
 
 The dashboard has an AI evaluation section. **Run AI Evaluation** calls `POST /api/evaluate`, which runs two models in sequence through the Vercel AI Gateway: a hypothesis generator and an independent scientific critic. Progress is streamed as each step completes. Every cited evidence id is verified against the curated evidence database, and a run with an unknown id fails with the invalid ids listed. The result has eight sections and always requires human review.

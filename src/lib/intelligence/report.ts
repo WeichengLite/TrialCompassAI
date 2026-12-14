@@ -91,7 +91,7 @@ export function buildCohortReport(
   const supportingEvidence: SupportingEvidenceItem[] = [];
   const seen = new Set<string>();
   for (const a of critic.claimAssessments) {
-    for (const l of [...a.supporting, ...a.qualifying]) {
+    for (const l of [...a.supporting, ...a.indirect, ...a.qualifying]) {
       const key = `${l.record.id}:${l.stance}`;
       if (seen.has(key)) continue;
       seen.add(key);

@@ -8,9 +8,14 @@ export const prerecordedSchema = z.object({
   label: z.literal(PRERECORDED_LABEL),
   recordedAt: z.string(),
   note: z.string(),
+  /** Where the earlier recording is kept, and why this one replaced it. */
+  provenance: z.string().optional(),
+  rejectedAttempts: z.array(z.object({ at: z.string(), result: z.string() })).optional(),
   cohorts: z.record(
     z.string(),
     z.object({
+      recordedAt: z.string().optional(),
+      reviewNote: z.string().optional(),
       report: aiReportSchema,
       meta: z.object({
         model: z.string(),

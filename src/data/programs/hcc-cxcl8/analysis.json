@@ -261,6 +261,28 @@
         "Unvalidated. No study in the reviewed sources tests it.",
         "No validated IL-8 thresholds exist for HCC."
       ]
+    },
+    {
+      "evidenceId": "h-il8-tumour-burden",
+      "kind": "hypothetical",
+      "studySystem": "none",
+      "design": "proposed",
+      "treatmentContext": "proposed-intervention",
+      "biologicalContext": "Competing explanation for a treatment-induced IL-8 rise.",
+      "limitations": [
+        "Unvalidated. No study in the reviewed sources tests it."
+      ]
+    },
+    {
+      "evidenceId": "h-other-cxcr2-ligands",
+      "kind": "hypothetical",
+      "studySystem": "none",
+      "design": "proposed",
+      "treatmentContext": "proposed-intervention",
+      "biologicalContext": "Competing explanation for pathway activation that CXCL8 measurement would miss.",
+      "limitations": [
+        "Unvalidated. No study in the reviewed sources tests it."
+      ]
     }
   ],
   "claims": [
@@ -281,12 +303,12 @@
         },
         {
           "evidenceId": "a-il8-pan-cancer",
-          "stance": "supports",
+          "stance": "indirect",
           "note": "Prognostic association outside HCC, on other treatments."
         },
         {
           "evidenceId": "a-il8-atezolizumab-uc-rcc",
-          "stance": "supports",
+          "stance": "indirect",
           "note": "Prognostic association for atezolizumab in urothelial and renal cancer."
         },
         {
@@ -592,7 +614,7 @@
     },
     {
       "id": "rule-baseline-single",
-      "label": "High baseline IL-8 without a myeloid signal",
+      "label": "High baseline IL-8 without a high myeloid signal",
       "class": "secondary",
       "when": [
         {
@@ -614,7 +636,7 @@
         "myeloid-inflammation",
         "il8-induction"
       ],
-      "rationale": "Baseline IL-8 is high, but the myeloid signal is not. High IL-8 alone does not show incremental benefit from CXCR1/2 inhibition: it is associated with poor outcome outside HCC and may only mark a poor-prognosis state. It is a single signal and needs a second line of support.",
+      "rationale": "Baseline IL-8 is high, but no high myeloid signal is available (it is low, intermediate or was not measured). High IL-8 alone does not show incremental benefit from CXCR1/2 inhibition: it is associated with poor outcome outside HCC and may only mark a poor-prognosis state. It is a single signal and needs a second line of support.",
       "claimIds": [
         "claim-il8-incremental-benefit",
         "claim-ctnnb1-modifier"
@@ -815,6 +837,50 @@
           "equals": "mutant"
         }
       ]
+    },
+    {
+      "id": "cm-anti-vegf-myeloid",
+      "label": "Anti-VEGF may already help myeloid-inflamed tumours",
+      "description": "Documented (association): improved outcomes with atezolizumab plus bevacizumab versus atezolizumab alone were associated with myeloid inflammation signatures, and the authors propose that anti-VEGF may synergize with anti-PD-L1 by targeting angiogenesis, Treg proliferation and myeloid cell inflammation (Zhu 2022, PMID 35739268, abstract). Hypothesis: that this benefit explains outcome in myeloid-high tumours, leaving less room for a gain from CXCR1/2 inhibition.",
+      "evidenceIds": [
+        "a-zhu-myeloid-vs-atezolizumab"
+      ],
+      "distinguishingTest": "Compare myeloid-high tumours on the backbone regimen with and without the added inhibitor, and adjust for the backbone benefit already associated with the myeloid signature.",
+      "relevantWhen": [
+        {
+          "attributeId": "myeloid-inflammation",
+          "levels": [
+            "high"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cm-tumour-burden",
+      "label": "A rising IL-8 may reflect tumour burden",
+      "description": "Hypothesis: an IL-8 rise on treatment tracks tumour burden or progression and is not a causal adaptive resistance mechanism. Only a decrease in IL-8 on treatment has been documented, in urothelial cancer, and no reviewed source shows a rise.",
+      "evidenceIds": [
+        "h-il8-tumour-burden"
+      ],
+      "distinguishingTest": "Model IL-8 change together with tumour volume and growth rate in serial samples, and test whether IL-8 adds information beyond tumour burden.",
+      "relevantWhen": [
+        {
+          "attributeId": "il8-induction",
+          "levels": [
+            "high"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cm-other-cxcr2-ligands",
+      "label": "Other CXCR2 ligands may drive the pathway",
+      "description": "Hypothesis: other ligands that act on CXCR2 activate the pathway independently of CXCL8, so a CXCL8 or IL-8 measurement can miss pathway activation, or overstate its dependence on CXCL8. No reviewed source measures other CXCR2 ligands.",
+      "evidenceIds": [
+        "h-other-cxcr2-ligands"
+      ],
+      "distinguishingTest": "Measure the other CXCR2 ligands and receptor expression in the same samples and test whether they explain outcome beyond CXCL8.",
+      "relevantWhen": []
     }
   ],
   "experiments": [
@@ -1159,11 +1225,10 @@
       "attributeId": "baseline-il8",
       "otherAttributeIds": [
         "il8-induction",
-        "myeloid-inflammation",
-        "hypoxia"
+        "myeloid-inflammation"
       ],
       "title": "High IL-8 stands alone in this profile",
-      "detail": "High IL-8 alone does not prove incremental benefit from CXCR1/2 inhibition. It is associated with poor outcome in other cancers, which also fits a general prognostic marker. No other pathway signal is high here."
+      "detail": "High IL-8 alone does not prove incremental benefit from CXCR1/2 inhibition. It is associated with poor outcome in other cancers, which also fits a general prognostic marker. No second IL-8 or myeloid signal is measured as high here. High hypoxia does not remove this caution, because the link from hypoxia to CXCL8 is only a hypothesis."
     }
   ]
 }

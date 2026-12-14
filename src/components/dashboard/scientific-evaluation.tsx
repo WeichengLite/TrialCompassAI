@@ -134,7 +134,7 @@ export function ScientificEvaluation({
                   <div className="flex flex-wrap items-center gap-1.5">
                     <KindChip kind={e.kind} />
                     <span className="rounded-md bg-secondary px-1.5 py-0.5 text-[11px] font-medium text-navy">
-                      {e.stance === "qualifies" ? "Qualifies" : "Supports"}
+                      {e.stance === "qualifies" ? "Qualifies" : e.stance === "indirect" ? "Indirect, not support" : "Supports"}
                     </span>
                     <span className="rounded-md bg-secondary px-1.5 py-0.5 text-[11px] font-medium text-navy">
                       {e.directlyInHcc ? "In HCC" : e.studySystem === "none" ? "No study" : "Not in HCC"}

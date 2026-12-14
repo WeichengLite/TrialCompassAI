@@ -126,3 +126,25 @@ To re-run a droid (`--auto high` is needed so the Task tool is allowed): `droid 
 Last run on the final tree: `npm run lint` clean; `npx tsc --noEmit` no output; `npx vitest run` 10 files, 216 tests passed; `npm run build` compiled successfully; `git ls-files | grep -i env` shows only `.env.example`; no `vck_` key string under `docs`, `src` or `.factory`.
 
 Browser check on a production build (`next start`, headless Chrome): at 1440px and 390px the page width equals the viewport (no horizontal overflow) and `agent-browser errors` reported none. I typed "Patients have a 70 per cent chance of response to CXCR1/2 inhibition." into the claim box, tested it, saw "Unvalidated · human review required" with the `response-probability` flag, and added it. The queue then held that item plus the seeded CTNNB1 item. The screenshot above shows this. The temporary server was stopped.
+
+## 6. Phase 5.5: resolved findings (2026-12-14)
+
+| # | Finding | Resolution | Test |
+|---|---|---|---|
+| A1 | p = 0.027 in `a-cappuyns-response-patterns` untraced | Checked against the full text, PMC12086051: the abstract and the Results text on Figure 7D report "p of interaction = 0.027" for the combined Immune-competent and Angiogenesis-driven subgroups, for overall survival on atezolizumab plus bevacizumab versus sorafenib (calculated with a Cox model). It does **not** concern CXCR1/2 inhibitor benefit, IL-8 or CXCL8. The value is kept, and the record caveat and the source limitations now say this. | `phase55.test.ts` A1 |
+| A2 | Stored AI sentence tied a urothelial/renal source to CXCR1/2 | The original file is kept unchanged as `docs/droid-runs/prerecorded-ai-original.json`. Both agent prompts now say that "in HCC: no" evidence is never evidence about CXCR1/2 or HCC, and that only an IL-8 decrease is documented. All four cohorts were regenerated through the live pipeline (`openai/gpt-4o-mini`, 2026-12-14 00:50 to 00:51 UTC). One attempt (wt-il8-low) was rejected by the citation check for an invented id, `d-cappuyns-response-patterns`, and is listed under `rejectedAttempts`. No text was edited. The new mut-il8-high record says the urothelial source "does not directly support CXCR1/2 inhibition in HCC", and a separate reviewer note (labelled as not model text) explains the replacement. | `phase55.test.ts` A2 |
+| A3 | Two non-HCC prognostic records linked as "supports" | New stance `indirect` (related evidence from another population, treatment or study type; never counts as support). The two records are now `indirect` for `claim-il8-incremental-benefit`. The claim's support level stays "hypothesis-only", the report and critic still show the records as non-HCC, and the UI badge reads "Indirect, not support". Existing stances cover the other categories: `supports` (direct), `context`, `contradicts`, and missing evidence (shortfalls and gaps). | `phase55.test.ts` A3 |
+| A4 | Competing mechanisms missing | Added `cm-anti-vegf-myeloid` (documented association from Zhu 2022, PMID 35739268, DOI 10.1038/s41591-022-01868-2, abstract, plus a labelled hypothesis), `cm-tumour-burden` and `cm-other-cxcr2-ligands` (hypotheses with new records `h-il8-tumour-burden` and `h-other-cxcr2-ligands`, no sources). PubMed metadata for 35739268 was checked and matches the existing Zhu source. No new citation was added. | `phase55.test.ts` A4 |
+| A5 | Hypoxia suppressed the single-marker caution; baseline-only rule wording on missing myeloid | Hypoxia no longer counts as a second signal. The caution now says High hypoxia does not remove it, and "no second IL-8 or myeloid signal is measured as high". The rule label and rationale no longer say the myeloid signal "is not" high when it was not measured. | `phase55.test.ts` A5 |
+
+**Still open:** the remaining low-severity items from section 1 (for example "outside HCC" wording for the Schalper source, a few untraceable abstract-level details, the engine accepting `""` or `Infinity`, and treatment-context labels on three hypotheses). The abstract-only limitation still applies to all four sources.
+
+### Research decision brief (B)
+
+A compact brief now sits at the end of section 1 of `/demo/hcc-cxcl8` with the six items (question, priority badge, rationale, expansion opportunity, main evidence gap, next validation study). It is built by `buildResearchBrief` from the same cohort report and updates with cohort selection, edits and Not measured. **Download Research Brief** saves a `.md` file made by the pure `formatBriefMarkdown`, with the evidence limitations, the unmeasured list, the human-review items and the "not clinical guidance" framing.
+
+![Phase 5.5 Research Decision Brief](document://deliverables/phase55-decision-brief.png)
+
+### Phase 5.5 checks
+
+`npm run lint` clean; `npx tsc --noEmit` clean; `npx vitest run` 229 tests pass (12 files); `npm run verify:scenarios` 29 pass (A primary, B secondary, C secondary, D insufficient); `npm run build` succeeds. Production build in headless Chrome: no horizontal overflow at 1440px or 390px, no page errors, six brief items rendered.

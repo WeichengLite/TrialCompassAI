@@ -134,7 +134,8 @@
     "directlyInHcc": true,
     "sourceIds": [
       "cappuyns-2025-j-hepatol"
-    ]
+    ],
+    "caveat": "The p of interaction = 0.027 compares atezolizumab plus bevacizumab with sorafenib for overall survival in the combined Immune-competent and Angiogenesis-driven molecular subgroups. It is reported in the abstract and in the Results text on Figure 7D (PMC12086051, checked 2026-12-14). It does not concern CXCR1/2, IL-8 or CXCL8."
   },
   {
     "id": "h-intervention",
@@ -221,6 +222,24 @@
     "tier": "hypothesis",
     "statement": "Tumours with low baseline IL-8 and no treatment-induced rise may have little CXCL8 signalling to inhibit, so added CXCR1/2 inhibition might add little.",
     "caveat": "Cut-offs for low and high IL-8 in HCC have not been established.",
+    "population": "Proposed, no patient data",
+    "directlyInHcc": false,
+    "sourceIds": []
+  },
+  {
+    "id": "h-il8-tumour-burden",
+    "tier": "hypothesis",
+    "statement": "A rise in IL-8 on treatment may reflect tumour burden or progression, and not a causal adaptive CXCL8-dependent response.",
+    "caveat": "Unvalidated. No reviewed source tests it.",
+    "population": "Proposed, no patient data",
+    "directlyInHcc": false,
+    "sourceIds": []
+  },
+  {
+    "id": "h-other-cxcr2-ligands",
+    "tier": "hypothesis",
+    "statement": "Other ligands that act on CXCR2 may activate the pathway independently of CXCL8, so the CXCL8 level alone may not capture pathway activation.",
+    "caveat": "Unvalidated. No reviewed source tests it.",
     "population": "Proposed, no patient data",
     "directlyInHcc": false,
     "sourceIds": []

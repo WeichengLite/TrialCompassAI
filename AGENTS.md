@@ -110,6 +110,13 @@ src/
 - `review-queue.ts` and `components/dashboard/review-queue.tsx` are the Local Human-Review Queue. Vercel Board is unavailable here, so keep the label "Local Human-Review Queue (Vercel Board integration unavailable in this environment)" and never imply an external board.
 - `npm run verify:scenarios` must keep passing. A missing CTNNB1 value drops the convergent rule one class.
 
+## Phase 5.5 rules
+
+- Stance `indirect` links related evidence from another population, treatment or study type. It never counts as support for a claim. Use `supports` only for direct evidence or a hypothesis offered in a claim's favour.
+- `brief.ts` builds the research decision brief and its Markdown export from the cohort report. Keep the "not clinical guidance" line and the evidence limitations in the export.
+- Never edit generated text in `prerecorded-ai.json`. Regenerate it through the live pipeline and keep the previous recording in `docs/droid-runs/`.
+- Prompts must keep the rule that non-HCC evidence is never evidence about CXCR1/2 or HCC.
+
 ## Development constraints
 
 - Read the relevant guide in `node_modules/next/dist/docs/` before writing Next.js code. This Next.js version differs from older releases (see the block below).

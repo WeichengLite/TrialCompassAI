@@ -95,7 +95,8 @@
     "limitations": [
       "Only the abstract was reviewed. The abstract does not mention IL-8/CXCL8, CTNNB1 or CXCR1/2.",
       "Describes primary resistance. It does not study adaptive resistance.",
-      "Correlative signatures. It does not evaluate any CXCR1/2 inhibitor."
+      "Correlative signatures. It does not evaluate any CXCR1/2 inhibitor.",
+      "The p of interaction = 0.027 is reported in the abstract and in the Results text on Figure 7D (PMC12086051, checked 2026-12-14). It concerns overall survival on atezolizumab plus bevacizumab versus sorafenib in the Immune-competent and Angiogenesis-driven subgroups. It does not involve CXCR1/2 or IL-8."
     ],
     "verification": {
       "suppliedBy": "Product owner",

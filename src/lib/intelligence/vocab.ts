@@ -54,7 +54,14 @@ export const TREATMENT_CONTEXT_LABEL: Record<TreatmentContext, string> = {
   "not-applicable": "no treatment",
 };
 
-export const STANCES = ["supports", "qualifies", "contradicts", "context"] as const;
+/**
+ * How a record bears on a claim.
+ * supports: direct evidence that meets the claim's requirement (or a hypothesis offered in its favour).
+ * indirect: related evidence from another population, treatment or kind of study. It never counts as support.
+ * qualifies: narrows or limits the claim.  contradicts: cuts against it.  context: background only.
+ * "Missing evidence" is what remains when a claim has no direct record, and is reported as a shortfall and a gap.
+ */
+export const STANCES = ["supports", "indirect", "qualifies", "contradicts", "context"] as const;
 export type Stance = (typeof STANCES)[number];
 
 export const STRATIFICATION_CLASSES = ["primary", "secondary", "exploratory", "insufficient"] as const;

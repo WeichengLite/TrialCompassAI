@@ -69,7 +69,7 @@ export function critique(
         claimId: a.claim.id,
       });
     }
-    const nonHcc = [...a.supporting, ...a.qualifying].filter((s) => !s.record.directlyInHcc && s.appraisal.studySystem !== "none");
+    const nonHcc = [...a.supporting, ...a.indirect, ...a.qualifying].filter((s) => !s.record.directlyInHcc && s.appraisal.studySystem !== "none");
     if (nonHcc.length > 0) {
       findings.push({
         id: `non-hcc-${a.claim.id}`,

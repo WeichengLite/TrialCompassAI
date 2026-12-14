@@ -142,7 +142,9 @@ describe("unsupported causal claims", () => {
   it("rates the incremental-benefit claim as indirect because support is prognostic and outside HCC", () => {
     const claim = analysis.claims.find((c) => c.id === "claim-il8-incremental-benefit")!;
     const a = assessClaim(program, analysis, claim);
-    expect(a.support).toBe("indirect");
+    expect(a.support).toBe("hypothesis-only");
+    expect(a.supporting.map((s) => s.record.id)).toEqual(["h-intervention"]);
+    expect(a.indirect.map((s) => s.record.id).sort()).toEqual(["a-il8-atezolizumab-uc-rcc", "a-il8-pan-cancer"]);
     expect(a.shortfalls.join(" ")).toMatch(/not observed in HCC/);
   });
 
@@ -155,7 +157,7 @@ describe("unsupported causal claims", () => {
     const claim = analysis.claims.find((c) => c.id === "claim-il8-incremental-benefit")!;
     const fake = structuredClone(analysis);
     fake.appraisals.find((x) => x.evidenceId === "a-il8-pan-cancer")!.treatmentContext = "proposed-intervention";
-    expect(assessClaim(program, fake, claim).support).toBe("indirect");
+    expect(assessClaim(program, fake, claim).support).not.toBe("direct");
   });
 
   it("reports no treatment-interaction evidence and raises a high-severity finding", () => {

@@ -19,6 +19,7 @@ import { EvidencePanel } from "./evidence-panel";
 import { MechanismGraph, type GraphSelection } from "./mechanism-graph";
 import { PopulationExpansion } from "./population-expansion";
 import { PopulationExplorer, type CohortState } from "./population-explorer";
+import { DecisionBrief } from "./decision-brief";
 import { ReviewQueue } from "./review-queue";
 import { ResearchContext } from "./research-context";
 import { SectionShell } from "./section-shell";
@@ -105,6 +106,7 @@ export function ResearchDashboard({ program, analysis, prerecorded }: { program:
           description="The disease, the pathway under study, the current standard of care and the intervention being considered."
         >
           <ResearchContext program={program} />
+          <DecisionBrief program={program} analysis={analysis} values={values} cohortLabel={selected.label} edited={edited} />
         </SectionShell>
 
         <SectionShell

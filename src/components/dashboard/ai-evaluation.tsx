@@ -15,7 +15,7 @@ type Mode = "live" | "prerecorded";
 type Run =
   | { status: "idle" }
   | { status: "running"; done: Set<string>; current: string }
-  | { status: "done"; mode: Mode; report: AiReport; meta: EvaluateMeta; recordedAt?: string }
+  | { status: "done"; mode: Mode; report: AiReport; meta: EvaluateMeta; recordedAt?: string; reviewNote?: string }
   | { status: "error"; error: Extract<EvaluateEvent, { type: "error" }>; httpStatus?: number; retryAfter?: number };
 
 const STEP_ORDER = EVALUATE_STEPS.map((s) => s.key as string);
@@ -109,7 +109,7 @@ export function AiEvaluation({
   function showRecorded() {
     if (!recorded || !prerecorded) return;
     controller.current?.abort();
-    setRun({ status: "done", mode: "prerecorded", report: recorded.report, meta: recorded.meta, recordedAt: prerecorded.recordedAt });
+    setRun({ status: "done", mode: "prerecorded", report: recorded.report, meta: recorded.meta, recordedAt: recorded.recordedAt ?? prerecorded.recordedAt, reviewNote: recorded.reviewNote });
   }
 
   const running = run.status === "running";
@@ -261,6 +261,12 @@ function Report({ run }: { run: Extract<Run, { status: "done" }> }) {
           {meta.model} · {(meta.timingsMs.total / 1000).toFixed(1)} s{live ? "" : ` · recorded ${run.recordedAt ?? ""}`}
         </span>
       </div>
+
+      {!live && run.reviewNote && (
+        <p className="rounded-lg border border-border bg-secondary/60 px-3 py-2 text-xs text-navy-soft" data-testid="review-note">
+          <span className="font-semibold text-navy">Review note (not model text): </span>{run.reviewNote}
+        </p>
+      )}
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Section n={1} title="Research hypothesis">

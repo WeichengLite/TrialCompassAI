@@ -29,6 +29,8 @@ export type ClaimAssessment = {
   claim: Claim;
   support: ClaimSupport;
   supporting: LinkedEvidence[];
+  /** Related evidence from another population, treatment or kind of study. Never counts as support. */
+  indirect: LinkedEvidence[];
   qualifying: LinkedEvidence[];
   contradicting: LinkedEvidence[];
   context: LinkedEvidence[];
@@ -92,6 +94,7 @@ export function assessClaim(
     if (e) linked.push({ ...e, stance: link.stance, note: link.note });
   }
   const supporting = linked.filter((l) => l.stance === "supports");
+  const indirect = linked.filter((l) => l.stance === "indirect");
   const qualifying = linked.filter((l) => l.stance === "qualifies");
   const contradicting = linked.filter((l) => l.stance === "contradicts");
   const context = linked.filter((l) => l.stance === "context");
@@ -104,15 +107,19 @@ export function assessClaim(
     support = "indirect";
   } else if (supporting.length > 0) {
     support = "hypothesis-only";
+  } else if (indirect.length > 0) {
+    support = "indirect";
   }
   if (support !== "direct") {
     for (const s of supporting) shortfalls.push(shortfall(claim, s));
-    if (supporting.length === 0) shortfalls.push("no record supports it");
+    for (const s of indirect) shortfalls.push(shortfall(claim, s) + " (indirect evidence only)");
+    if (supporting.length === 0 && indirect.length === 0) shortfalls.push("no record supports it");
+    else if (!supporting.some((s) => matchesRequirement(claim, s))) shortfalls.push("no record directly shows the effect the claim needs");
   }
   if (contradicting.length > 0 && support === "direct") support = "indirect";
 
-  const kinds = [...new Set([...supporting, ...qualifying].map((l) => l.appraisal.kind))];
-  return { claim, support, supporting, qualifying, contradicting, context, shortfalls, kinds };
+  const kinds = [...new Set([...supporting, ...indirect, ...qualifying].map((l) => l.appraisal.kind))];
+  return { claim, support, supporting, indirect, qualifying, contradicting, context, shortfalls, kinds };
 }
 
 export function assessClaims(program: ResearchProgram, analysis: ProgramAnalysis): ClaimAssessment[] {
