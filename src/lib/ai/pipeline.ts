@@ -21,8 +21,8 @@ import { EvaluationError, agent1EvidenceIds, agent2EvidenceIds, assertCitationsK
 
 export const DEFAULT_MODEL = "openai/gpt-4o-mini";
 export const DEFAULT_ANTHROPIC_MODEL = "claude-haiku-4-5-20251001";
-export const AGENT1_MAX_OUTPUT_TOKENS = 1800;
-export const AGENT2_MAX_OUTPUT_TOKENS = 1500;
+export const AGENT1_MAX_OUTPUT_TOKENS = 3000;
+export const AGENT2_MAX_OUTPUT_TOKENS = 2500;
 export const AGENT_TIMEOUT_MS = 38_000;
 
 const SAFE_MODEL_ID_RE = /^[a-z0-9][a-z0-9.-]{1,40}(?:\/[a-z0-9][a-z0-9.-]{1,60})?$/i;
