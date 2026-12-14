@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { hccCxcl8Analysis as analysis, hccCxcl8Program as program } from "@/lib/research/programs";
 import prerecordedJson from "@/data/programs/hcc-cxcl8/prerecorded-ai.json";
 import { findGuardViolationsDeep } from "@/lib/intelligence/guard";
-import { runEvaluation, resolveModel, hasGatewayAuth, DEFAULT_MODEL, type GenerateFn } from "./pipeline";
+import { runEvaluation, resolveModel, resolveOpenAiModelId, hasGatewayAuth, DEFAULT_MODEL, type GenerateFn } from "./pipeline";
 import { PRERECORDED_LABEL, prerecordedSchema } from "./prerecorded";
 import { SlidingWindowLimiter } from "./rate-limit";
 import { evaluateRequestSchema, validateProfile } from "./request";
@@ -194,11 +194,17 @@ describe("configuration", () => {
     expect(resolveModel({ AI_GATEWAY_MODEL: " " })).toBe(DEFAULT_MODEL);
     expect(resolveModel({})).toBe(DEFAULT_MODEL);
   });
-  it("detects Gateway auth from a key or the OIDC token", () => {
+  it("detects auth from OpenAI key, Gateway key, or OIDC token", () => {
     expect(hasGatewayAuth({})).toBe(false);
-    expect(hasGatewayAuth({ AI_GATEWAY_API_KEY: "" })).toBe(false);
+    expect(hasGatewayAuth({ AI_GATEWAY_API_KEY: "", OPENAI_API_KEY: "" })).toBe(false);
     expect(hasGatewayAuth({ AI_GATEWAY_API_KEY: "k" })).toBe(true);
     expect(hasGatewayAuth({ VERCEL_OIDC_TOKEN: "t" })).toBe(true);
+    expect(hasGatewayAuth({ OPENAI_API_KEY: "sk-test" })).toBe(true);
+  });
+  it("normalizes OpenAI model ids for direct provider fallback", () => {
+    expect(resolveOpenAiModelId("openai/gpt-4o-mini")).toBe("gpt-4o-mini");
+    expect(resolveOpenAiModelId("gpt-4.1-mini")).toBe("gpt-4.1-mini");
+    expect(resolveOpenAiModelId("anthropic/claude-haiku-4.5")).toBe("gpt-4o-mini");
   });
 });
 

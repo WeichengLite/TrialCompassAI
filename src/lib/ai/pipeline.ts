@@ -1,3 +1,4 @@
+import { createOpenAI } from "@ai-sdk/openai";
 import { generateText, Output } from "ai";
 import type { z } from "zod";
 import type { ProgramAnalysis } from "@/lib/intelligence/schema";
@@ -26,8 +27,13 @@ export function resolveModel(env: Record<string, string | undefined> = process.e
   return env.AI_GATEWAY_MODEL?.trim() || DEFAULT_MODEL;
 }
 
+export function resolveOpenAiModelId(model: string): string {
+  if (model.startsWith("openai/")) return model.slice("openai/".length);
+  return model.includes("/") ? "gpt-4o-mini" : model;
+}
+
 export function hasGatewayAuth(env: Record<string, string | undefined> = process.env): boolean {
-  return Boolean(env.AI_GATEWAY_API_KEY?.trim() || env.VERCEL_OIDC_TOKEN?.trim());
+  return Boolean(env.OPENAI_API_KEY?.trim() || env.AI_GATEWAY_API_KEY?.trim() || env.VERCEL_OIDC_TOKEN?.trim());
 }
 
 export type GenerateFn = <T>(args: {
@@ -39,10 +45,12 @@ export type GenerateFn = <T>(args: {
   signal: AbortSignal;
 }) => Promise<{ output: T; totalTokens?: number }>;
 
-/** Calls the Vercel AI Gateway. Auth comes from AI_GATEWAY_API_KEY or the Vercel OIDC token, read by the SDK. */
+/** Calls OpenAI directly when OPENAI_API_KEY is configured, otherwise calls Vercel AI Gateway via AI_GATEWAY_API_KEY or Vercel OIDC. */
 export const gatewayGenerate: GenerateFn = async ({ model, system, prompt, schema, maxOutputTokens, signal }) => {
+  const openaiKey = process.env.OPENAI_API_KEY?.trim();
+  const targetModel = openaiKey ? createOpenAI({ apiKey: openaiKey })(resolveOpenAiModelId(model)) : model;
   const result = await generateText({
-    model,
+    model: targetModel,
     system,
     prompt,
     output: Output.object({ schema }),

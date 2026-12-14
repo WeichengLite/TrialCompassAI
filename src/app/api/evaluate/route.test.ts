@@ -13,6 +13,7 @@ const valid = { cohortId: "wt-il8-high", values };
 beforeEach(() => {
   __limiter.reset();
   vi.stubEnv("AI_GATEWAY_API_KEY", "");
+  vi.stubEnv("OPENAI_API_KEY", "");
   vi.stubEnv("VERCEL_OIDC_TOKEN", "");
   vi.stubEnv("EVALUATE_DEMO_TOKEN", "");
 });
