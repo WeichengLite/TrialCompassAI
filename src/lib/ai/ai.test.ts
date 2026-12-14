@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { hccCxcl8Analysis as analysis, hccCxcl8Program as program } from "@/lib/research/programs";
 import prerecordedJson from "@/data/programs/hcc-cxcl8/prerecorded-ai.json";
 import { findGuardViolationsDeep } from "@/lib/intelligence/guard";
-import { runEvaluation, resolveModel, resolveOpenAiModelId, hasGatewayAuth, DEFAULT_MODEL, type GenerateFn } from "./pipeline";
+import { runEvaluation, resolveModel, resolveAnthropicModelId, resolveOpenAiModelId, hasGatewayAuth, DEFAULT_MODEL, DEFAULT_ANTHROPIC_MODEL, type GenerateFn } from "./pipeline";
 import { PRERECORDED_LABEL, prerecordedSchema } from "./prerecorded";
 import { SlidingWindowLimiter } from "./rate-limit";
 import { evaluateRequestSchema, validateProfile } from "./request";
@@ -193,13 +193,20 @@ describe("configuration", () => {
     expect(resolveModel({ AI_GATEWAY_MODEL: "anthropic/claude-sonnet-4.5" })).toBe("anthropic/claude-sonnet-4.5");
     expect(resolveModel({ AI_GATEWAY_MODEL: " " })).toBe(DEFAULT_MODEL);
     expect(resolveModel({})).toBe(DEFAULT_MODEL);
+    expect(resolveModel({ ANTHROPIC_API_KEY: "sk-ant-test" })).toBe(`anthropic/${DEFAULT_ANTHROPIC_MODEL}`);
   });
-  it("detects auth from OpenAI key, Gateway key, or OIDC token", () => {
+  it("detects auth from Anthropic key, OpenAI key, Gateway key, or OIDC token", () => {
     expect(hasGatewayAuth({})).toBe(false);
-    expect(hasGatewayAuth({ AI_GATEWAY_API_KEY: "", OPENAI_API_KEY: "" })).toBe(false);
+    expect(hasGatewayAuth({ AI_GATEWAY_API_KEY: "", OPENAI_API_KEY: "", ANTHROPIC_API_KEY: "" })).toBe(false);
     expect(hasGatewayAuth({ AI_GATEWAY_API_KEY: "k" })).toBe(true);
     expect(hasGatewayAuth({ VERCEL_OIDC_TOKEN: "t" })).toBe(true);
     expect(hasGatewayAuth({ OPENAI_API_KEY: "sk-test" })).toBe(true);
+    expect(hasGatewayAuth({ ANTHROPIC_API_KEY: "sk-ant-test" })).toBe(true);
+  });
+  it("normalizes Anthropic model ids for direct Claude fallback", () => {
+    expect(resolveAnthropicModelId("anthropic/claude-haiku-4.5")).toBe(DEFAULT_ANTHROPIC_MODEL);
+    expect(resolveAnthropicModelId("claude-haiku-4-5-20251001")).toBe("claude-haiku-4-5-20251001");
+    expect(resolveAnthropicModelId("openai/gpt-4o-mini")).toBe(DEFAULT_ANTHROPIC_MODEL);
   });
   it("normalizes OpenAI model ids for direct provider fallback", () => {
     expect(resolveOpenAiModelId("openai/gpt-4o-mini")).toBe("gpt-4o-mini");

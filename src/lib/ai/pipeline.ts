@@ -1,3 +1,4 @@
+import { createAnthropic } from "@ai-sdk/anthropic";
 import { createOpenAI } from "@ai-sdk/openai";
 import { generateText, Output } from "ai";
 import type { z } from "zod";
@@ -19,12 +20,16 @@ import {
 import { EvaluationError, agent1EvidenceIds, agent2EvidenceIds, assertCitationsKnown, buildReport } from "./verify";
 
 export const DEFAULT_MODEL = "openai/gpt-4o-mini";
+export const DEFAULT_ANTHROPIC_MODEL = "claude-haiku-4-5-20251001";
 export const AGENT1_MAX_OUTPUT_TOKENS = 2500;
 export const AGENT2_MAX_OUTPUT_TOKENS = 2000;
 export const AGENT_TIMEOUT_MS = 25_000;
 
-export function resolveModel(env: Record<string, string | undefined> = process.env): string {
-  return env.AI_GATEWAY_MODEL?.trim() || DEFAULT_MODEL;
+export function resolveAnthropicModelId(model: string): string {
+  const bare = model.startsWith("anthropic/") ? model.slice("anthropic/".length) : model;
+  if (bare === "claude-haiku-4.5" || bare === "claude-4.5-haiku") return DEFAULT_ANTHROPIC_MODEL;
+  if (bare.startsWith("claude-")) return bare;
+  return DEFAULT_ANTHROPIC_MODEL;
 }
 
 export function resolveOpenAiModelId(model: string): string {
@@ -32,8 +37,20 @@ export function resolveOpenAiModelId(model: string): string {
   return model.includes("/") ? "gpt-4o-mini" : model;
 }
 
+export function resolveModel(env: Record<string, string | undefined> = process.env): string {
+  const configured = env.AI_GATEWAY_MODEL?.trim();
+  if (configured) return configured;
+  if (env.ANTHROPIC_API_KEY?.trim()) return `anthropic/${DEFAULT_ANTHROPIC_MODEL}`;
+  return DEFAULT_MODEL;
+}
+
 export function hasGatewayAuth(env: Record<string, string | undefined> = process.env): boolean {
-  return Boolean(env.OPENAI_API_KEY?.trim() || env.AI_GATEWAY_API_KEY?.trim() || env.VERCEL_OIDC_TOKEN?.trim());
+  return Boolean(
+    env.ANTHROPIC_API_KEY?.trim() ||
+      env.OPENAI_API_KEY?.trim() ||
+      env.AI_GATEWAY_API_KEY?.trim() ||
+      env.VERCEL_OIDC_TOKEN?.trim(),
+  );
 }
 
 export type GenerateFn = <T>(args: {
@@ -45,10 +62,15 @@ export type GenerateFn = <T>(args: {
   signal: AbortSignal;
 }) => Promise<{ output: T; totalTokens?: number }>;
 
-/** Calls OpenAI directly when OPENAI_API_KEY is configured, otherwise calls Vercel AI Gateway via AI_GATEWAY_API_KEY or Vercel OIDC. */
+/** Uses Anthropic when ANTHROPIC_API_KEY is set, OpenAI when OPENAI_API_KEY is set, otherwise Vercel AI Gateway via AI_GATEWAY_API_KEY or OIDC. */
 export const gatewayGenerate: GenerateFn = async ({ model, system, prompt, schema, maxOutputTokens, signal }) => {
+  const anthropicKey = process.env.ANTHROPIC_API_KEY?.trim();
   const openaiKey = process.env.OPENAI_API_KEY?.trim();
-  const targetModel = openaiKey ? createOpenAI({ apiKey: openaiKey })(resolveOpenAiModelId(model)) : model;
+  const targetModel = anthropicKey
+    ? createAnthropic({ apiKey: anthropicKey })(resolveAnthropicModelId(model))
+    : openaiKey
+      ? createOpenAI({ apiKey: openaiKey })(resolveOpenAiModelId(model))
+      : model;
   const result = await generateText({
     model: targetModel,
     system,
