@@ -194,6 +194,8 @@ describe("configuration", () => {
     expect(resolveModel({ AI_GATEWAY_MODEL: " " })).toBe(DEFAULT_MODEL);
     expect(resolveModel({})).toBe(DEFAULT_MODEL);
     expect(resolveModel({ ANTHROPIC_API_KEY: "sk-ant-test" })).toBe(`anthropic/${DEFAULT_ANTHROPIC_MODEL}`);
+    expect(resolveModel({ AI_GATEWAY_MODEL: "vck_leakedkey123" })).toBe(DEFAULT_MODEL);
+    expect(resolveModel({ AI_GATEWAY_MODEL: "sk-ant-leaked", ANTHROPIC_API_KEY: "sk-ant-test" })).toBe(`anthropic/${DEFAULT_ANTHROPIC_MODEL}`);
   });
   it("detects auth from Anthropic key, OpenAI key, Gateway key, or OIDC token", () => {
     expect(hasGatewayAuth({})).toBe(false);

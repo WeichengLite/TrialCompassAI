@@ -21,9 +21,16 @@ import { EvaluationError, agent1EvidenceIds, agent2EvidenceIds, assertCitationsK
 
 export const DEFAULT_MODEL = "openai/gpt-4o-mini";
 export const DEFAULT_ANTHROPIC_MODEL = "claude-haiku-4-5-20251001";
-export const AGENT1_MAX_OUTPUT_TOKENS = 2500;
-export const AGENT2_MAX_OUTPUT_TOKENS = 2000;
-export const AGENT_TIMEOUT_MS = 25_000;
+export const AGENT1_MAX_OUTPUT_TOKENS = 1800;
+export const AGENT2_MAX_OUTPUT_TOKENS = 1500;
+export const AGENT_TIMEOUT_MS = 38_000;
+
+const SAFE_MODEL_ID_RE = /^[a-z0-9][a-z0-9.-]{1,40}(?:\/[a-z0-9][a-z0-9.-]{1,60})?$/i;
+const SECRET_PREFIX_RE = /^(?:vck_|sk-|wrkspc_|ghp_|ghu_|gho_|fk-|bearer\s)/i;
+
+export function isValidModelId(value: string): boolean {
+  return Boolean(value) && !SECRET_PREFIX_RE.test(value) && SAFE_MODEL_ID_RE.test(value);
+}
 
 export function resolveAnthropicModelId(model: string): string {
   const bare = model.startsWith("anthropic/") ? model.slice("anthropic/".length) : model;
@@ -39,7 +46,10 @@ export function resolveOpenAiModelId(model: string): string {
 
 export function resolveModel(env: Record<string, string | undefined> = process.env): string {
   const configured = env.AI_GATEWAY_MODEL?.trim();
-  if (configured) return configured;
+  if (configured && isValidModelId(configured)) {
+    if (env.ANTHROPIC_API_KEY?.trim()) return `anthropic/${resolveAnthropicModelId(configured)}`;
+    return configured;
+  }
   if (env.ANTHROPIC_API_KEY?.trim()) return `anthropic/${DEFAULT_ANTHROPIC_MODEL}`;
   return DEFAULT_MODEL;
 }
@@ -78,7 +88,7 @@ export const gatewayGenerate: GenerateFn = async ({ model, system, prompt, schem
     output: Output.object({ schema }),
     maxOutputTokens,
     abortSignal: signal,
-    maxRetries: 1,
+    maxRetries: 0,
     temperature: 0.2,
   });
   return { output: result.output as never, totalTokens: result.usage?.totalTokens };
@@ -94,10 +104,11 @@ function describeError(err: unknown): { code: string; message: string } {
     return { code: "invalid-model-output", message: "The model returned output that did not match the required structure." };
   }
   if (e?.statusCode === 401 || e?.statusCode === 403) {
-    return { code: "gateway-auth", message: "The AI Gateway rejected the credentials." };
+    return { code: "gateway-auth", message: "The AI provider rejected the credentials." };
   }
-  if (e?.statusCode === 429) return { code: "gateway-rate-limit", message: "The AI Gateway rate limit was reached." };
-  return { code: "upstream-error", message: "The AI Gateway request failed: " + (e?.message ?? "unknown error").slice(0, 300) };
+  if (e?.statusCode === 429) return { code: "gateway-rate-limit", message: "The AI provider rate limit was reached." };
+  const safeMsg = (e?.message ?? "unknown error").replace(/(?:vck_|sk-[a-z0-9_-]*|wrkspc_)[A-Za-z0-9_-]*/gi, "[redacted]").slice(0, 300);
+  return { code: "upstream-error", message: "The AI model request failed: " + safeMsg };
 }
 
 /**
