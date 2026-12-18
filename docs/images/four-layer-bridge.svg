@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-labelledby="bridge-title bridge-desc">
+  <title id="bridge-title">4-Layer Translational Architecture</title>
+  <desc id="bridge-desc">Four connected layers: Deep Mechanism, Blood Surrogate Atlas, Evidence and Cohorts, and Next-Best-Test and AI Critique.</desc>
+
+  <rect x="2" y="2" width="1196" height="256" rx="20" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="1.5" />
+
+  <text x="40" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" fill="#0F766E">
+    4-LAYER TRANSLATIONAL BRIDGE
+  </text>
+
+  <!-- Connector line -->
+  <line x1="160" y1="145" x2="1040" y2="145" stroke="#99F6E4" stroke-width="4" />
+
+  <!-- Layer 1 -->
+  <g transform="translate(36, 58)">
+    <rect x="0" y="0" width="256" height="174" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+    <rect x="18" y="18" width="54" height="22" rx="11" fill="#F0FDFA" />
+    <text x="45" y="33" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F766E">
+      LAYER 01
+    </text>
+    <text x="18" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1E293B">
+      Deep Mechanism
+    </text>
+    <text x="18" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#475569">
+      VEGF → Hypoxia → CXCL8
+    </text>
+    <text x="18" y="108" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#475569">
+      → CXCR1/2 → Myeloid escape
+    </text>
+    <rect x="18" y="128" width="220" height="28" rx="8" fill="#FEF3C7" />
+    <text x="128" y="146" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#B45309">
+      Direct Wet-Lab Validator on nodes
+    </text>
+  </g>
+
+  <!-- Arrow 1->2 -->
+  <polygon points="300,145 316,137 316,153" fill="#0F766E" transform="rotate(180 308 145)" />
+
+  <!-- Layer 2 -->
+  <g transform="translate(324, 58)">
+    <rect x="0" y="0" width="256" height="174" rx="16" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5" />
+    <rect x="18" y="18" width="54" height="22" rx="11" fill="#F0FDFA" />
+    <text x="45" y="33" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F766E">
+      LAYER 02
+    </text>
+    <text x="18" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1E293B">
+      Blood Surrogate Atlas
+    </text>
+    <text x="18" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#475569">
+      Tier 0 EMR · Tier 1 Serum IL-8
+    </text>
+    <text x="18" y="108" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#475569">
+      Tier 2 ctDNA · Tier 3 Tissue
+    </text>
+    <rect x="18" y="128" width="220" height="28" rx="8" fill="#F0FDFA" />
+    <text x="128" y="146" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F766E">
+      Blood-first before biopsy
+    </text>
+  </g>
+
+  <!-- Arrow 2->3 -->
+  <polygon points="588,145 604,137 604,153" fill="#0F766E" transform="rotate(180 596 145)" />
+
+  <!-- Layer 3 -->
+  <g transform="translate(612, 58)">
+    <rect x="0" y="0" width="256" height="174" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+    <rect x="18" y="18" width="54" height="22" rx="11" fill="#F1F5F9" />
+    <text x="45" y="33" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1E293B">
+      LAYER 03
+    </text>
+    <text x="18" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1E293B">
+      Evidence &amp; Cohorts
+    </text>
+    <text x="18" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#475569">
+      Verified PubMed / Crossref refs
+    </text>
+    <text x="18" y="108" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#475569">
+      6 trial records · Synthetic cohorts
+    </text>
+    <rect x="18" y="128" width="220" height="28" rx="8" fill="#F1F5F9" />
+    <text x="128" y="146" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">
+      Missing (null) is never negative
+    </text>
+  </g>
+
+  <!-- Arrow 3->4 -->
+  <polygon points="876,145 892,137 892,153" fill="#0F766E" transform="rotate(180 884 145)" />
+
+  <!-- Layer 4 -->
+  <g transform="translate(900, 58)">
+    <rect x="0" y="0" width="264" height="174" rx="16" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5" />
+    <rect x="18" y="18" width="54" height="22" rx="11" fill="#F0FDFA" />
+    <text x="45" y="33" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F766E">
+      LAYER 04
+    </text>
+    <text x="18" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1E293B">
+      Next-Best-Test &amp; AI
+    </text>
+    <text x="18" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#475569">
+      Deterministic priority classes
+    </text>
+    <text x="18" y="108" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#475569">
+      2-Agent AI + Citation verifier
+    </text>
+    <rect x="18" y="128" width="228" height="28" rx="8" fill="#F0FDFA" />
+    <text x="132" y="146" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F766E">
+      Value-of-Information ranker
+    </text>
+  </g>
+</svg>

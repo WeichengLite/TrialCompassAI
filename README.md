@@ -1,172 +1,74 @@
-# TrialCompass AI
+![TrialCompass AI — From tumour mechanism to blood-first biomarker guidance](docs/images/hero-banner.svg)
 
-### The right target. The right patients. The right trial.
+<p align="center">
+  <a href="https://trial-compass-ai.vercel.app/"><strong>Live App</strong></a> ·
+  <a href="https://trial-compass-ai.vercel.app/demo/hcc-cxcl8?mode=guide">Patient &amp; Clinician Guide</a> ·
+  <a href="https://trial-compass-ai.vercel.app/demo/hcc-cxcl8?mode=workbench">Researcher Workbench</a> ·
+  <a href="https://trial-compass-ai.vercel.app/demo/hcc-cxcl8/v1">Classic v1</a>
+</p>
 
-**Mechanism-driven intelligence for precision drug development.**
-
-Built with Factory and Vercel AI Gateway.
-
-> **Live demo:** [**Production Demo: trial-compass-ai.vercel.app**](https://trial-compass-ai.vercel.app/) · **Research use only. All demonstration cohorts are synthetic.**
-
-![TrialCompass AI Dashboard](docs/images/dashboard-overview.png)
+> **Educational & Research Tool Only** — Not medical advice, not diagnostic, and not FDA-cleared. All patient cohorts are synthetic, and biomarker cutoffs are illustrative research placeholders.
 
 ---
 
-## Why TrialCompass?
+## Two Audiences, One Evidence Engine
 
-Discovering a promising therapeutic target is only the beginning of drug development.
+| Mode | Built for | What you get in 60 seconds |
+|---|---|---|
+| [**Patient & Clinician Guide**](https://trial-compass-ai.vercel.app/demo/hcc-cxcl8?mode=guide) | Patients, families & care teams | Enter routine blood labs you already have, see plain-language signal coverage & confounders, find the lowest-burden **Next-Best-Test**, and print a **1-page Care-Team Discussion Card**. |
+| [**Researcher Workbench**](https://trial-compass-ai.vercel.app/demo/hcc-cxcl8?mode=workbench) | Translational scientists & trial teams | Explore a 4-stage pipeline: interactive mechanism diagram with **Direct Wet-Lab Experiment Validators**, **Blood Surrogate Atlas**, synthetic cohorts & evidence audit drawers, and **Deterministic + 2-Agent AI** critique. |
 
-One of the most consequential questions remains: **Which patients are most likely to benefit from targeting this biological mechanism, and why?**
+---
 
-Today, answering this question requires scientists to manually connect molecular mechanisms, genomic characteristics, clinical evidence, treatment history and disease heterogeneity.
+## How It Works
 
-TrialCompass AI aims to transform this fragmented process into an interactive, evidence-grounded research workflow.
+![4-Layer Translational Bridge: Deep Mechanism, Blood Surrogate Atlas, Evidence and Cohorts, Next-Best-Test and AI](docs/images/four-layer-bridge.svg)
 
-Rather than treating biomarkers as isolated measurements, TrialCompass evaluates them within their biological and therapeutic contexts to generate testable clinical development hypotheses.
+Our initial demonstration studies whether **CXCL8 (IL-8)–CXCR1/2** signalling could explain adaptive escape from **atezolizumab + bevacizumab** in advanced hepatocellular carcinoma (HCC). Instead of burying users in long walls of prose, TrialCompass AI links every pathway hypothesis to accessible blood surrogates, falsifiable bench assays, and real trial registry context (`IMbrave150`, `GO30140`, `NCT04050462`, `NCT04123379`, `ISRCTN12669009`, `NCT03473925`).
 
-## What TrialCompass does
+---
 
-TrialCompass helps translational researchers and clinical development teams answer five questions:
+## Blood-First Surrogate Atlas
 
-- **Who?** Which patient populations should we prioritize for investigation?
-- **Why?** What biological mechanisms could explain therapeutic benefit?
-- **How confident are we?** What does the evidence actually establish?
-- **What next?** Which experiments or clinical studies could resolve uncertainty?
-- **Who else?** How might we extend therapeutic opportunities to additional populations?
+![Blood-First Surrogate Hierarchy: Tier 0 Routine EMR Blood to Tier 3 Tissue Omics](docs/images/surrogate-funnel.svg)
 
-## Explore the demo: overcoming adaptive resistance in liver cancer
+When biomarkers are missing, the deterministic **Value-of-Information ("Next-Best-Test")** engine scores what is already known and recommends the lowest-cost, least-invasive blood assay that most clarifies signal readiness before escalating to a liver biopsy.
 
-Our initial use case investigates the CXCL8–CXCR1/2 signaling axis in advanced hepatocellular carcinoma (HCC).
+---
 
-Atezolizumab plus bevacizumab is an established treatment option for advanced HCC. However, treatment resistance remains a major challenge.
+## Scientific Guardrails
 
-TrialCompass explores the hypothesis that treatment-associated hypoxia and inflammatory signaling may activate compensatory CXCL8 pathways in certain tumors.
+- **Evidence is never blended:** Every statement carries one badge — `Documented`, `Association`, or `Hypothesis`.
+- **Missing is never negative:** Unmeasured biomarkers (`null`) never default to low, normal, or wild-type.
+- **Zero fabricated outcomes:** No invented citations, p-values, or treatment-response percentages — enforced by **251 automated tests** and **29 scientific scenario checks**.
+- **Works with zero API keys:** Deterministic stratification + prerecorded AI runs work out of the box, with optional live 2-agent AI critique via Vercel AI Gateway, OpenAI, or Anthropic.
 
-By integrating CTNNB1 genotype, baseline IL-8, treatment-induced IL-8 changes, hypoxia and myeloid inflammation, TrialCompass generates research hypotheses about populations in which additional CXCR1/2 inhibition could be investigated.
+---
 
-The platform also identifies potentially overlooked populations, competing biological mechanisms and the evidence required to validate these hypotheses.
+## Quick Start
 
-**All demonstration cohorts are synthetic. Therapeutic benefit has not been clinically established.**
-
-## Core capabilities
-
-| Capability | Description |
-|---|---|
-| Mechanism Explorer | Interactive visualization of biological pathways and therapeutic resistance mechanisms |
-| Population Explorer | Compare and modify synthetic patient populations |
-| Scientific Intelligence Engine | Transparent, deterministic, mechanism-based research prioritization |
-| AI Hypothesis Generator | Generate structured research hypotheses using Vercel AI Gateway |
-| Scientific Critic | Challenge unsupported claims and identify alternative explanations |
-| Population Expansion | Investigate opportunities beyond the initial target population |
-| Evidence Audit | Distinguish documented findings, associations, hypotheses and evidence gaps |
-| Human Review | Escalate unsupported scientific conclusions for expert assessment |
-| Research Decision Brief | Six-item summary (who, why, confidence, next steps, expansion, human review) that updates with the selected cohort |
-| Markdown export | Download the brief as a `.md` file with evidence limitations and a "not clinical guidance" statement |
-
-## Architecture
-
-TrialCompass combines three complementary intelligence layers:
-
-```mermaid
-flowchart LR
-  A["1. Deterministic mechanistic engine<br/>curated evidence, stratification rules,<br/>scientific critic (no model calls)"] --> B["2. Two-agent AI pipeline<br/>Vercel AI Gateway: generator then critic<br/>citation-ID verification + language guardrails"]
-  B --> C["3. Factory Droids and human review<br/>evidence reviewer, translational reviewer,<br/>QA droid, review queue"]
+```bash
+git clone https://github.com/WeichengLite/TrialCompassAI.git
+cd TrialCompassAI
+npm install   # requires Node.js >= 22.12
+npm run dev
 ```
 
-**1. Mechanistic reasoning.** A structured biological knowledge model and deterministic stratification engine provide transparent, reproducible research prioritization.
+Open `http://localhost:3000`. To enable live server-side AI runs, copy `.env.example` to `.env.local` and set your provider key.
 
-**2. Generative AI.** Two sequential AI agents generate and independently critique research hypotheses using Vercel AI Gateway. Every cited evidence ID is checked against the curated database; invented IDs reject the run.
+---
 
-**3. Scientific verification.** Evidence-ID validation, scientific guardrails, specialized Factory Droids and human-review workflows identify uncertainty and unsupported conclusions.
+<details>
+<summary><strong>Under the Hood, Extending &amp; Engineering Docs</strong></summary>
 
-The result is a hybrid intelligence system designed to generate hypotheses without confusing them with validated clinical knowledge.
+- **Stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, shadcn/ui, Zod, Vercel AI SDK, Vitest.
+- **Disease-agnostic JSON data:** All biology, surrogates, trials, and wet-lab experiments live under `src/data/programs/hcc-cxcl8/` (`program.json`, `surrogates.json`, `experiments.json`, `evidence.json`, `gaps.json`, `sources.json`, `analysis.json`) and validate strictly on load via `src/lib/research/programs.ts`.
+- **Checks:** `npm test` (251 tests) · `npm run verify:scenarios` (29 scenario & guardrail checks) · `npm run typecheck` · `npm run lint` · `npm run build`.
+- **v1 Snapshot:** Tag [`v1.0.0`](https://github.com/WeichengLite/TrialCompassAI/releases/tag/v1.0.0) & branch [`v1`](https://github.com/WeichengLite/TrialCompassAI/tree/v1) preserve the original Factory × Vercel Hackathon release (also reachable at `/demo/hcc-cxcl8/v1`).
+- **Verification & History:** [Factory Droids](.factory/droids/) · [Verification Report](docs/verification-report.md) · [Development History](docs/development-history.md).
 
-## Built with Factory
+</details>
 
-Factory was used not only to develop TrialCompass but also to execute specialized scientific verification workflows.
+---
 
-Three custom Droids were created and executed:
-
-- Scientific Evidence Reviewer
-- Translational Hypothesis Reviewer
-- Scientific QA Droid
-
-These agents identified actual scientific reasoning and software issues, including incorrect handling of missing biomarkers and unsupported clinical claims.
-
-The findings informed implementation improvements and regression testing.
-
-Review the [Factory Droids](.factory/droids/), [verification report](docs/verification-report.md) and [execution transcripts](docs/droid-runs/) for reproducibility.
-
-Current verified state: 229 automated tests pass, including 29 scientific scenario checks (`npm run verify:scenarios`). The full engineering chronology is in [docs/development-history.md](docs/development-history.md).
-
-## Built with Vercel
-
-- Next.js and TypeScript application architecture
-- Vercel AI SDK for structured AI evaluations
-- Vercel AI Gateway for model access
-- Vercel infrastructure for application deployment
-- Zod for schema validation
-- Tailwind CSS and shadcn/ui for the interactive research interface
-
-## Getting started
-
-Clone the repository:
-
-`git clone https://github.com/WeichengLite/TrialCompassAI.git`
-
-`cd TrialCompassAI`
-
-`npm install`
-
-`npm run dev`
-
-Open `http://localhost:3000` and launch the HCC/CXCL8 demonstration.
-
-For live AI evaluation, configure the server-side environment variables described in `.env.example`.
-
-Public visitors can explore deterministic evaluations and explicitly labeled prerecorded AI outputs without requiring access to private credentials.
-
-## Scientific principles
-
-TrialCompass is designed around several fundamental principles:
-
-- Mechanistic plausibility is not proof of therapeutic efficacy.
-- Prognostic biomarkers are not necessarily predictive biomarkers.
-- Missing measurements are not negative findings.
-- Biological context matters.
-- Scientific uncertainty should be exposed rather than hidden.
-- Human scientific oversight remains essential.
-
-## Our vision
-
-Today's demonstration focuses on one therapeutic pathway in liver cancer.
-
-Our longer-term vision is a generalizable intelligence platform that connects:
-
-**Therapeutic target → Biological mechanism → Patient stratification → Validation strategy → Clinical development**
-
-Future development will incorporate broader evidence retrieval, quantitative biological models, longitudinal biomarkers, multi-omics datasets and validated treatment-effect modeling.
-
-Ultimately, TrialCompass aims to help drug discovery and clinical development teams make better-informed decisions earlier, design more informative clinical trials and extend therapeutic opportunities to more patients.
-
-## Limitations and responsible use
-
-TrialCompass is an early-stage research prototype, not a clinically validated decision-support system.
-
-The current release supports one curated disease program and a limited public evidence corpus. All example populations are synthetic. Research-priority classifications are expert-defined hypotheses, not estimated treatment-response probabilities.
-
-Citation integrity checks and AI critique do not guarantee scientific correctness. The human-review queue is local and nonpersistent. Vercel Board integration was unavailable in the hackathon environment.
-
-TrialCompass must not be used to determine individual patient treatment or clinical eligibility.
-
-## About the creator
-
-Created by Weicheng Li, PhD, a multidisciplinary scientist working at the intersection of quantitative biophysics, chemical biology, translational oncology and artificial intelligence.
-
-TrialCompass originated from a real scientific challenge: bridging mechanistic discoveries and patient-specific therapeutic development.
-
-Built for the Factory × Vercel Hackathon.
-
-## License
-
-MIT License.
+**Created by Weicheng Li, PhD** · Built with Factory & Vercel · **MIT License**
