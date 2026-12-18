@@ -63,7 +63,13 @@ describe("TrialCompass AI v2 dual-audience navigation", () => {
 describe("Mode A: Patient & Clinician 3-step guide", () => {
   it("walks through blood-first lab entry, signal overview + Next-Best-Test, and printable discussion card", async () => {
     const user = setup("guide");
+    const safety = screen.getByTestId("patient-safety-notice");
+    expect(within(safety).getByText(/Not FDA-Cleared/i)).toBeInTheDocument();
+    expect(within(safety).getByText(/Do not change treatment on your own/i)).toBeInTheDocument();
+    expect(within(safety).getByText(/Urgent symptoms/i)).toBeInTheDocument();
+
     expect(screen.getByTestId("guide-step-1")).toBeInTheDocument();
+    expect(within(screen.getByTestId("patient-privacy-notice")).getByText(/never saved, uploaded, or sent/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /Load synthetic blood example/ }));
     expect(screen.getByText(/Partial signal coverage \(3 of 5 measured\)/)).toBeInTheDocument();
@@ -76,6 +82,7 @@ describe("Mode A: Patient & Clinician 3-step guide", () => {
 
     await user.click(screen.getByRole("button", { name: /Prepare Care-Team Discussion Card/ }));
     const step3 = screen.getByTestId("guide-step-3");
+    expect(within(step3).getByTestId("print-safety-disclaimer")).toBeInTheDocument();
     expect(within(step3).getByText(/Suggested Questions for Your Care Team/)).toBeInTheDocument();
 
     await user.click(within(step3).getByRole("button", { name: /Explore the underlying science/ }));
