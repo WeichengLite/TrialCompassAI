@@ -68,7 +68,7 @@
   --evidence-association: oklch(0.52 0.1 257);
   --evidence-hypothesis: oklch(0.58 0.13 70);
 
-  --background: oklch(0.985 0.003 250);
+  --background: oklch(0.988 0.003 245);
   --foreground: var(--navy);
   --card: oklch(1 0 0);
   --card-foreground: var(--navy);
@@ -145,5 +145,23 @@
   }
   html {
     @apply font-sans;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  header,
+  nav,
+  footer,
+  .print\:hidden {
+    display: none !important;
+  }
+  .print-card {
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
   }
 }

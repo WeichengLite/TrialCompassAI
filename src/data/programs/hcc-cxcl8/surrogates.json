@@ -1,0 +1,569 @@
+{
+  "schemaVersion": 1,
+  "programId": "hcc-cxcl8",
+  "surrogates": [
+    {
+      "id": "nlr-blood",
+      "name": "Neutrophil-to-Lymphocyte Ratio (NLR)",
+      "shortName": "Blood NLR",
+      "tier": 0,
+      "mapsToAttributeIds": ["myeloid-inflammation"],
+      "mapsToNodeIds": ["myeloid-angiogenesis"],
+      "assayType": "Routine Complete Blood Count (CBC) with differential",
+      "sampleSource": "Peripheral venous whole blood (EDTA)",
+      "sampleCategory": "blood-routine",
+      "costTier": 1,
+      "invasiveness": 1,
+      "turnaround": "Same day (1–2 hours)",
+      "longitudinalCapable": true,
+      "plainLanguageSummary": "A routine blood ratio comparing neutrophil white blood cells to lymphocytes. Higher values can reflect systemic myeloid inflammation, though infections or steroids also raise it.",
+      "mechanisticLink": "Systemic neutrophilia relative to circulating lymphocytes is explored as an accessible blood proxy for intratumoral myeloid inflammation and CXCR1/2-responsive neutrophil mobilisation.",
+      "confounders": [
+        "Acute bacterial infection, cholangitis, or fever unrelated to tumour signalling.",
+        "Systemic corticosteroid exposure or recent granulocyte growth factor use.",
+        "Decompensated cirrhosis or portal hypertension hypersplenism affecting baseline cell counts."
+      ],
+      "clinicalCutoffsNote": "Illustrative research proxy only (e.g., NLR >= 3 or >= 5 in exploratory solid-tumour series); no HCC-validated cut-off for CXCR1/2 pathway selection is established.",
+      "dynamicMonitoringRule": "Track baseline CBC before Cycle 1 and prior to each infusion; an upward shift without infection flags rising systemic myeloid activity for research correlation.",
+      "evidenceTier": "hypothesis",
+      "evidenceIds": ["a-zhu-myeloid-vs-atezolizumab", "a-cappuyns-myeloid-resistance"],
+      "unverifiedPlaceholder": true,
+      "guideInput": {
+        "attributeId": "myeloid-inflammation",
+        "prompt": "Routine blood count — Neutrophil-to-Lymphocyte Ratio (NLR) or myeloid inflammation status",
+        "unitLabel": "Tier 0 · Routine CBC",
+        "options": [
+          {
+            "label": "Not tested / Skip",
+            "description": "Leave unmeasured — never assumed low or normal.",
+            "value": null
+          },
+          {
+            "label": "Low / Quiet (< 2.5)",
+            "description": "Illustrative quiet range without systemic neutrophilia.",
+            "value": 20
+          },
+          {
+            "label": "Borderline (2.5–4.0)",
+            "description": "Illustrative intermediate systemic inflammatory range.",
+            "value": 45
+          },
+          {
+            "label": "Elevated (> 4.0)",
+            "description": "Illustrative elevated myeloid/neutrophil ratio.",
+            "value": 72
+          }
+        ]
+      }
+    },
+    {
+      "id": "albi-score",
+      "name": "ALBI Grade / Score (Albumin + Bilirubin)",
+      "shortName": "ALBI Score",
+      "tier": 0,
+      "mapsToAttributeIds": ["hypoxia"],
+      "mapsToNodeIds": ["hypoxia-stress"],
+      "assayType": "Routine liver metabolic panel (serum albumin and total bilirubin)",
+      "sampleSource": "Peripheral serum / plasma (routine chemistry)",
+      "sampleCategory": "blood-routine",
+      "costTier": 1,
+      "invasiveness": 1,
+      "turnaround": "Same day (1–3 hours)",
+      "longitudinalCapable": true,
+      "plainLanguageSummary": "A standard liver function calculation from routine albumin and bilirubin blood tests. It reflects liver reserve and vascular stress, not tumour hypoxia directly.",
+      "mechanisticLink": "Worsening liver reserve and vascular remodelling under anti-VEGF therapy provide clinical context for hepatic tissue stress, though ALBI is not a direct measure of tumour hypoxia.",
+      "confounders": [
+        "Underlying chronic liver disease severity, ascites, or biliary obstruction.",
+        "Nutritional hypoalbuminemia unrelated to tumour oxygenation."
+      ],
+      "clinicalCutoffsNote": "Standard hepatology ALBI grades 1–3 exist for liver function; mapping ALBI changes to tumour hypoxia stress is an unverified illustrative placeholder.",
+      "dynamicMonitoringRule": "Record alongside routine liver panels before each treatment cycle to separate hepatic decompensation from suspected on-treatment pathway shifts.",
+      "evidenceTier": "hypothesis",
+      "evidenceIds": ["h-vegf-hypoxia"],
+      "unverifiedPlaceholder": true
+    },
+    {
+      "id": "afp-trajectory",
+      "name": "Baseline Serum AFP & Early AFP Trajectory",
+      "shortName": "Serum AFP",
+      "tier": 0,
+      "mapsToAttributeIds": ["baseline-il8"],
+      "mapsToNodeIds": ["adaptive-resistance"],
+      "assayType": "Routine serum Alpha-Fetoprotein (AFP) immunoassay",
+      "sampleSource": "Peripheral serum (routine oncology blood draw)",
+      "sampleCategory": "blood-routine",
+      "costTier": 1,
+      "invasiveness": 1,
+      "turnaround": "Same day to 1 day",
+      "longitudinalCapable": true,
+      "plainLanguageSummary": "A standard liver cancer blood marker measured routinely at diagnosis and during therapy. Rising AFP is associated with oncofetal tumour biology, though not everyone with HCC makes AFP.",
+      "mechanisticLink": "Zhu et al. documented reduced benefit with atezolizumab plus bevacizumab alongside oncofetal gene expression including AFP and GPC3. Serum AFP is not a direct substitute for IL-8.",
+      "confounders": [
+        "Roughly 30–40% of HCC tumours are AFP-non-producing even when active.",
+        "Active hepatitis flare or liver regeneration can mildly elevate AFP."
+      ],
+      "clinicalCutoffsNote": "Illustrative research context only; standard oncology AFP thresholds (e.g., 200 or 400 ng/mL) do not measure CXCL8 activity.",
+      "dynamicMonitoringRule": "Compare baseline AFP with Week 3–6 on-treatment AFP alongside imaging and cytokine research draws.",
+      "evidenceTier": "association",
+      "evidenceIds": ["a-zhu-treg-oncofetal"],
+      "unverifiedPlaceholder": true
+    },
+    {
+      "id": "crp-blood",
+      "name": "C-Reactive Protein (CRP)",
+      "shortName": "Serum CRP",
+      "tier": 0,
+      "mapsToAttributeIds": ["myeloid-inflammation"],
+      "mapsToNodeIds": ["cxcl8-induction"],
+      "assayType": "Routine immunoturbidimetric / high-sensitivity serum assay",
+      "sampleSource": "Peripheral serum / plasma",
+      "sampleCategory": "blood-routine",
+      "costTier": 1,
+      "invasiveness": 1,
+      "turnaround": "Same day",
+      "longitudinalCapable": true,
+      "plainLanguageSummary": "A general inflammation blood test ordered routinely in clinics. High CRP signals systemic inflammation, which can accompany cytokine activity or unrelated infection.",
+      "mechanisticLink": "Acute-phase hepatic CRP synthesis tracks systemic inflammatory cytokines (IL-6/IL-8 axis) and serves as an inexpensive contextual inflammation screen.",
+      "confounders": [
+        "Non-specific elevation from infection, tissue injury, or autoimmune flares.",
+        "Cirrhosis-related baseline hepatic synthetic impairment can blunt CRP rise."
+      ],
+      "clinicalCutoffsNote": "Illustrative research inflammation marker only; lacks specificity for CXCL8–CXCR1/2 pathway activation.",
+      "dynamicMonitoringRule": "Interpret together with CBC/NLR and clinical infection screening prior to attributing inflammatory signal to tumour biology.",
+      "evidenceTier": "hypothesis",
+      "evidenceIds": ["a-il8-pan-cancer"],
+      "unverifiedPlaceholder": true
+    },
+    {
+      "id": "serum-il8-baseline",
+      "name": "Baseline Serum / Plasma IL-8 (CXCL8)",
+      "shortName": "Baseline Serum IL-8",
+      "tier": 1,
+      "mapsToAttributeIds": ["baseline-il8"],
+      "mapsToNodeIds": ["cxcl8-induction"],
+      "assayType": "Quantitative ELISA or electrochemiluminescence immunoassay (ECLIA)",
+      "sampleSource": "Peripheral venous serum or EDTA plasma",
+      "sampleCategory": "blood-targeted",
+      "costTier": 2,
+      "invasiveness": 1,
+      "turnaround": "1–3 days",
+      "longitudinalCapable": true,
+      "plainLanguageSummary": "A targeted blood test measuring circulating IL-8 protein before treatment starts. In other cancers, high IL-8 has been linked to lower checkpoint-inhibitor benefit, though HCC thresholds are still under study.",
+      "mechanisticLink": "Directly quantifies circulating CXCL8 ligand prior to therapy. High baseline IL-8 is associated with poorer checkpoint-inhibitor outcomes in non-HCC cohorts, motivating prospective HCC testing.",
+      "confounders": [
+        "Delayed blood centrifugation or sample hemolysis can artificially release neutrophil-stored IL-8.",
+        "Active systemic infection, sepsis, or severe alcoholic hepatitis elevates circulating IL-8.",
+        "Validated HCC-specific pg/mL cut-offs have not yet been established."
+      ],
+      "clinicalCutoffsNote": "Illustrative research thresholds only (e.g., 15–23 pg/mL reference ranges explored in non-HCC studies; Yuen et al. / Schalper et al.). Pending HCC validation.",
+      "dynamicMonitoringRule": "Collect standardised pre-treatment plasma/serum (processed within 2 hours) as the anchor for serial on-treatment delta comparisons.",
+      "evidenceTier": "association",
+      "evidenceIds": ["a-il8-pan-cancer", "a-il8-atezolizumab-uc-rcc"],
+      "unverifiedPlaceholder": true,
+      "guideInput": {
+        "attributeId": "baseline-il8",
+        "prompt": "Targeted blood draw — Baseline Serum / Plasma IL-8 (CXCL8)",
+        "unitLabel": "Tier 1 · Serum/Plasma ELISA",
+        "options": [
+          {
+            "label": "Not tested / Skip",
+            "description": "Routine care often does not include IL-8 yet — leave unmeasured.",
+            "value": null
+          },
+          {
+            "label": "Low (< 15 pg/mL, illustrative)",
+            "description": "Illustrative low baseline circulating IL-8.",
+            "value": 15
+          },
+          {
+            "label": "Intermediate (15–30 pg/mL, illustrative)",
+            "description": "Illustrative borderline circulating IL-8.",
+            "value": 45
+          },
+          {
+            "label": "Elevated (>= 30 pg/mL, illustrative)",
+            "description": "Illustrative elevated baseline circulating IL-8.",
+            "value": 78
+          }
+        ]
+      }
+    },
+    {
+      "id": "serum-il8-delta",
+      "name": "Early On-Treatment Serum IL-8 Delta (Serial Draw)",
+      "shortName": "On-Treatment IL-8 Delta",
+      "tier": 1,
+      "mapsToAttributeIds": ["il8-induction"],
+      "mapsToNodeIds": ["cxcl8-induction"],
+      "assayType": "Paired baseline vs. Week 3–6 plasma/serum CXCL8 immunoassay",
+      "sampleSource": "Serial peripheral venous blood draws",
+      "sampleCategory": "blood-targeted",
+      "costTier": 2,
+      "invasiveness": 1,
+      "turnaround": "1–3 days per timepoint",
+      "longitudinalCapable": true,
+      "plainLanguageSummary": "Compares a blood IL-8 measurement taken a few weeks after starting therapy against the pre-treatment baseline to spot adaptive pathway changes without a repeat tumour biopsy.",
+      "mechanisticLink": "Captures dynamic treatment-induced CXCL8 elevation after VEGF blockade begins. Note that the reviewed non-HCC study (Yuen et al.) reported improved survival when IL-8 decreased on atezolizumab.",
+      "confounders": [
+        "Increasing tumour burden alone can raise circulating IL-8 without proving adaptive driver causality.",
+        "Inter-assay batch variation if baseline and on-treatment samples are not run consistently.",
+        "Optimal sampling window (e.g. Cycle 2 Day 1 vs. Cycle 3) is unverified in HCC."
+      ],
+      "clinicalCutoffsNote": "Illustrative longitudinal delta placeholder (e.g., >= 25% or >= 50% rise from baseline); requires prospective HCC kinetic calibration.",
+      "dynamicMonitoringRule": "Pair Cycle 1 Day 1 baseline with Cycle 2 Day 1 (Week 3) and Cycle 3 Day 1 (Week 6) blood draws prior to first restaging imaging.",
+      "evidenceTier": "hypothesis",
+      "evidenceIds": ["a-il8-on-treatment-uc", "h-induced-il8", "h-il8-tumour-burden"],
+      "unverifiedPlaceholder": true,
+      "guideInput": {
+        "attributeId": "il8-induction",
+        "prompt": "Serial blood draw — Early On-Treatment IL-8 Change (if already on therapy)",
+        "unitLabel": "Tier 1 · Serial Blood Delta",
+        "options": [
+          {
+            "label": "Not tested / Not yet started",
+            "description": "No serial on-treatment IL-8 measurement available.",
+            "value": null
+          },
+          {
+            "label": "Stable or Decreased",
+            "description": "Illustrative flat or falling on-treatment IL-8 trajectory.",
+            "value": 15
+          },
+          {
+            "label": "Modest Rise (+15–35%, illustrative)",
+            "description": "Illustrative intermediate on-treatment change.",
+            "value": 45
+          },
+          {
+            "label": "Marked Rise (> +35%, illustrative)",
+            "description": "Illustrative treatment-induced IL-8 rise hypothesis.",
+            "value": 82
+          }
+        ]
+      }
+    },
+    {
+      "id": "plasma-vegfa",
+      "name": "Plasma VEGF-A & Soluble Angiogenic Markers",
+      "shortName": "Plasma VEGF-A",
+      "tier": 1,
+      "mapsToAttributeIds": ["hypoxia"],
+      "mapsToNodeIds": ["vegf-blockade", "hypoxia-stress"],
+      "assayType": "Targeted multiplex plasma cytokine / angiogenic panel",
+      "sampleSource": "Peripheral venous platelet-poor plasma",
+      "sampleCategory": "blood-targeted",
+      "costTier": 2,
+      "invasiveness": 1,
+      "turnaround": "2–4 days",
+      "longitudinalCapable": true,
+      "plainLanguageSummary": "Measures blood vessel growth signals in plasma. It is used in research to study how anti-VEGF therapy affects tumour blood supply and oxygen stress.",
+      "mechanisticLink": "Explores upstream angiogenic rebound or hypoxic stress following bevacizumab VEGF blockade; platelet activation can confound free VEGF-A unless platelet-poor plasma is used.",
+      "confounders": [
+        "Bevacizumab-bound vs. free VEGF-A interference depending on assay antibody epitopes.",
+        "Platelet degranulation in serum releases stored VEGF; platelet-poor plasma is required."
+      ],
+      "clinicalCutoffsNote": "Illustrative research biomarker placeholder; not an established clinical hypoxia surrogate in HCC.",
+      "dynamicMonitoringRule": "Measure in platelet-poor plasma at baseline and Week 3 alongside IL-8 to test whether angiogenic stress precedes IL-8 induction.",
+      "evidenceTier": "hypothesis",
+      "evidenceIds": ["d-bev-anti-vegf", "h-vegf-hypoxia"],
+      "unverifiedPlaceholder": true,
+      "guideInput": {
+        "attributeId": "hypoxia",
+        "prompt": "Optional blood/stress signal — Hypoxia or angiogenic stress marker (if measured)",
+        "unitLabel": "Tier 1/3 · Stress Proxy",
+        "options": [
+          {
+            "label": "Not tested / Skip",
+            "description": "Usually only measured in research panels or tissue studies.",
+            "value": null
+          },
+          {
+            "label": "Low stress signal",
+            "description": "Illustrative low hypoxia/angiogenic stress index.",
+            "value": 20
+          },
+          {
+            "label": "Intermediate stress signal",
+            "description": "Illustrative moderate stress index.",
+            "value": 48
+          },
+          {
+            "label": "Elevated stress signal",
+            "description": "Illustrative high hypoxia/angiogenic stress index.",
+            "value": 74
+          }
+        ]
+      }
+    },
+    {
+      "id": "ctdna-ctnnb1",
+      "name": "Plasma ctDNA Tumor Fraction & CTNNB1 cfDNA Panel",
+      "shortName": "ctDNA (CTNNB1)",
+      "tier": 2,
+      "mapsToAttributeIds": ["ctnnb1"],
+      "mapsToNodeIds": ["adaptive-resistance"],
+      "assayType": "Targeted cell-free circulating tumour DNA (ctDNA) NGS liquid biopsy",
+      "sampleSource": "Peripheral blood (cfDNA stabilization tubes)",
+      "sampleCategory": "liquid-biopsy",
+      "costTier": 3,
+      "invasiveness": 2,
+      "turnaround": "7–10 days",
+      "longitudinalCapable": true,
+      "plainLanguageSummary": "A specialised blood test ('liquid biopsy') that looks for small DNA fragments shed by tumour cells, including CTNNB1 gene status, without needing a needle biopsy of the liver.",
+      "mechanisticLink": "Assesses tumour CTNNB1 mutation status non-invasively and tracks overall ctDNA shedding kinetics; CTNNB1 modifier direction in the CXCL8–CXCR1/2 hypothesis remains unknown.",
+      "confounders": [
+        "Low-shedding HCC tumours can yield false-negative ctDNA results when tumour fraction is below assay limit of detection.",
+        "Clonal hematopoiesis (CHIP) controls are needed for broad panels, though exon 3 CTNNB1 hotspots are typically tumour-specific."
+      ],
+      "clinicalCutoffsNote": "Illustrative liquid-biopsy genotyping tier; binary variant call depends on plasma ctDNA tumour fraction adequacy.",
+      "dynamicMonitoringRule": "Can detect CTNNB1 at baseline and monitor serial ctDNA molecular response alongside imaging.",
+      "evidenceTier": "hypothesis",
+      "evidenceIds": ["h-ctnnb1-context"],
+      "unverifiedPlaceholder": true,
+      "guideInput": {
+        "attributeId": "ctnnb1",
+        "prompt": "Liquid biopsy or tumour genetic test — CTNNB1 gene status (if tested)",
+        "unitLabel": "Tier 2/3 · ctDNA or Tissue NGS",
+        "options": [
+          {
+            "label": "Not tested / Unknown",
+            "description": "CTNNB1 status is unknown — never treated as wild-type.",
+            "value": null
+          },
+          {
+            "label": "CTNNB1 Wild-type (no mutation found)",
+            "description": "No activating CTNNB1 exon 3 variant detected (when tumour DNA fraction is adequate).",
+            "value": "wild-type"
+          },
+          {
+            "label": "CTNNB1 Mutant",
+            "description": "Activating CTNNB1 variant detected — kept in research scope with modifier review.",
+            "value": "mutant"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pmn-mdsc-flow",
+      "name": "Peripheral PMN-MDSC & CD14+ Monocyte Frequency",
+      "shortName": "Blood Myeloid Flow",
+      "tier": 2,
+      "mapsToAttributeIds": ["myeloid-inflammation"],
+      "mapsToNodeIds": ["cxcr12-signalling", "myeloid-angiogenesis"],
+      "assayType": "Multiparameter peripheral blood flow cytometry (PMN-MDSC / CD14+ / CXCR2+)",
+      "sampleSource": "Fresh peripheral venous whole blood / PBMCs",
+      "sampleCategory": "liquid-biopsy",
+      "costTier": 3,
+      "invasiveness": 2,
+      "turnaround": "5–7 days",
+      "longitudinalCapable": true,
+      "plainLanguageSummary": "A specialised immune-cell blood test measuring circulating myeloid suppressor cells that may carry CXCR1/2 receptors.",
+      "mechanisticLink": "Bridges circulating IL-8 to cellular effectors by quantifying peripheral CD14+ monocytes and PMN-MDSCs (and surface CXCR1/2 expression), aligned with Cappuyns et al. myeloid resistance observations.",
+      "confounders": [
+        "Requires rapid processing of fresh blood or validated cryopreservation; granulocytic MDSCs are sensitive to freeze-thaw loss.",
+        "Gating definitions vary across laboratories without harmonised panel standards."
+      ],
+      "clinicalCutoffsNote": "Illustrative research immunophenotyping assay; no clinical threshold established.",
+      "dynamicMonitoringRule": "Sample at baseline and Week 3–6 to test whether rising IL-8 precedes peripheral CXCR2+ myeloid expansion.",
+      "evidenceTier": "association",
+      "evidenceIds": ["d-il8-myeloid-source", "a-cappuyns-myeloid-resistance"],
+      "unverifiedPlaceholder": true
+    },
+    {
+      "id": "tissue-cxcl8-cxcr2",
+      "name": "Tumor CXCL8 / CXCR1 / CXCR2 RNA-seq or Multiplex IHC",
+      "shortName": "Tumor CXCL8/CXCR2",
+      "tier": 3,
+      "mapsToAttributeIds": ["baseline-il8"],
+      "mapsToNodeIds": ["cxcl8-induction", "cxcr12-signalling"],
+      "assayType": "Bulk/spatial RNA-seq or multiplex immunohistochemistry on tumour tissue",
+      "sampleSource": "Formalin-fixed paraffin-embedded (FFPE) or fresh core liver biopsy",
+      "sampleCategory": "tissue-omics",
+      "costTier": 4,
+      "invasiveness": 4,
+      "turnaround": "2–4 weeks",
+      "longitudinalCapable": false,
+      "plainLanguageSummary": "A liver tumour biopsy test directly measuring CXCL8 and its CXCR1/2 receptors inside the tumour microenvironment. Reserved for cases where less-invasive blood tests leave key uncertainty.",
+      "mechanisticLink": "Directly tests whether CXCR1 and CXCR2 receptors are present and transcriptionally active on intratumoral myeloid or tumour cells in HCC—a gap not covered by blood IL-8 alone.",
+      "confounders": [
+        "Intratumoral spatial heterogeneity across multifocal HCC lesions.",
+        "Biopsy bleeding risk and clinical feasibility in cirrhotic liver patients."
+      ],
+      "clinicalCutoffsNote": "Illustrative tissue omics tier; cut-offs for receptor positivity in HCC are unverified.",
+      "dynamicMonitoringRule": "Baseline archival tissue when available; paired on-treatment biopsy only in dedicated translational protocols.",
+      "evidenceTier": "hypothesis",
+      "evidenceIds": ["h-cxcr12-signalling", "d-il8-myeloid-source"],
+      "unverifiedPlaceholder": true
+    },
+    {
+      "id": "tissue-hypoxia-sig",
+      "name": "Tumor HIF-1α / Hypoxia Gene Signature (Paired Biopsy)",
+      "shortName": "Tissue Hypoxia Sig",
+      "tier": 3,
+      "mapsToAttributeIds": ["hypoxia"],
+      "mapsToNodeIds": ["hypoxia-stress"],
+      "assayType": "Tumour RNA-seq hypoxia gene signature or HIF-1α / CAIX IHC",
+      "sampleSource": "FFPE or fresh tumour biopsy",
+      "sampleCategory": "tissue-omics",
+      "costTier": 4,
+      "invasiveness": 4,
+      "turnaround": "2–4 weeks",
+      "longitudinalCapable": false,
+      "plainLanguageSummary": "A tissue biopsy analysis looking for molecular signs of low oxygen inside the tumour.",
+      "mechanisticLink": "Tests the upstream hypothesis that VEGF blockade induces intratumoral hypoxia prior to CXCL8 upregulation.",
+      "confounders": [
+        "Warm ischemia during biopsy handling can alter hypoxia transcript levels.",
+        "Single-region biopsy may miss regional vascular heterogeneity."
+      ],
+      "clinicalCutoffsNote": "Illustrative research signature placeholder; no validated HCC hypoxia cut-off.",
+      "dynamicMonitoringRule": "Requires pre- and post-treatment tissue comparison in translational cohorts rather than routine serial monitoring.",
+      "evidenceTier": "hypothesis",
+      "evidenceIds": ["h-vegf-hypoxia", "h-hypoxia-cxcl8"],
+      "unverifiedPlaceholder": true
+    },
+    {
+      "id": "tissue-ctnnb1-ngs",
+      "name": "Tumor Tissue CTNNB1 / WNT DNA NGS",
+      "shortName": "Tissue CTNNB1 NGS",
+      "tier": 3,
+      "mapsToAttributeIds": ["ctnnb1"],
+      "mapsToNodeIds": ["cxcl8-induction"],
+      "assayType": "Targeted DNA next-generation sequencing (NGS) panel on tumour tissue",
+      "sampleSource": "FFPE tumour biopsy or surgical resection specimen",
+      "sampleCategory": "tissue-omics",
+      "costTier": 4,
+      "invasiveness": 4,
+      "turnaround": "2–3 weeks",
+      "longitudinalCapable": false,
+      "plainLanguageSummary": "Genetic sequencing of a liver biopsy sample to check CTNNB1 mutation status when archival tissue exists or blood ctDNA is inconclusive.",
+      "mechanisticLink": "Gold-standard tissue genotyping for CTNNB1 activating mutations when archival tissue is available or ctDNA tumour fraction is low.",
+      "confounders": [
+        "Archival tissue prior to prior lines of therapy may not reflect subclonal changes.",
+        "Requires sufficient tumour cellularity (>20% preferred)."
+      ],
+      "clinicalCutoffsNote": "Standard clinical NGS call (wild-type vs. mutant); biological interaction with CXCL8 remains an unverified hypothesis.",
+      "dynamicMonitoringRule": "Typically assessed once on baseline archival tissue; use ctDNA (Tier 2) if non-invasive testing is preferred.",
+      "evidenceTier": "hypothesis",
+      "evidenceIds": ["h-ctnnb1-context"],
+      "unverifiedPlaceholder": true
+    },
+    {
+      "id": "tissue-cd8-spatial",
+      "name": "Intratumoral CD8+ T-Cell & Spatial Myeloid Exclusion",
+      "shortName": "Tissue CD8 Spatial",
+      "tier": 3,
+      "mapsToAttributeIds": ["myeloid-inflammation"],
+      "mapsToNodeIds": ["myeloid-angiogenesis", "adaptive-resistance"],
+      "assayType": "Multiplex immunofluorescence / spatial transcriptomics or RNA-seq T-effector score",
+      "sampleSource": "FFPE tumour biopsy",
+      "sampleCategory": "tissue-omics",
+      "costTier": 4,
+      "invasiveness": 4,
+      "turnaround": "3–4 weeks",
+      "longitudinalCapable": false,
+      "plainLanguageSummary": "Microscopic tissue profiling examining whether immune-killing CD8+ T cells are present or blocked by myeloid cells inside the tumour.",
+      "mechanisticLink": "Captures the immune-contexture distinction reported by Zhu et al. and Cappuyns et al. (CD8+ T-effector / CXCL10+ macrophages vs. TREM2+ / CD14+ myeloid resistance).",
+      "confounders": [
+        "Requires adequate core biopsy tissue beyond diagnostic pathology needs.",
+        "Different myeloid signatures (Zhu vs. Cappuyns) are not yet harmonised."
+      ],
+      "clinicalCutoffsNote": "Illustrative research spatial signature; not a clinical selection assay.",
+      "dynamicMonitoringRule": "Baseline archival evaluation or dedicated paired-biopsy translational substudy.",
+      "evidenceTier": "association",
+      "evidenceIds": ["a-zhu-preexisting-immunity", "a-cappuyns-response-patterns"],
+      "unverifiedPlaceholder": true
+    }
+  ],
+  "trialContext": [
+    {
+      "id": "trial-imbrave150",
+      "registryId": "NCT03434379",
+      "name": "IMbrave150: Atezolizumab + Bevacizumab vs. Sorafenib in Unresectable HCC",
+      "phase": "Phase 3",
+      "regimen": "Atezolizumab (anti-PD-L1) + Bevacizumab (anti-VEGF)",
+      "population": "Patients with unresectable/advanced HCC without prior systemic therapy",
+      "targetAxis": "PD-L1 + VEGF blockade (current standard-of-care backbone)",
+      "relevanceToProgram": "Source trial for Zhu et al. (2022) molecular analyses establishing standard of care and pre-existing immunity / myeloid correlates.",
+      "limitations": "Evaluates atezolizumab + bevacizumab vs. sorafenib; does not test any CXCR1/2 inhibitor or report IL-8 stratification in the reviewed abstract.",
+      "evidenceTier": "documented",
+      "evidenceIds": ["d-zhu-design", "d-standard-of-care"],
+      "registryUrl": "https://clinicaltrials.gov/study/NCT03434379",
+      "externalRegistryContext": false
+    },
+    {
+      "id": "trial-go30140",
+      "registryId": "NCT02715531",
+      "name": "GO30140: Atezolizumab + Bevacizumab in Advanced Solid Tumors / HCC",
+      "phase": "Phase 1b",
+      "regimen": "Atezolizumab + Bevacizumab vs. Atezolizumab monotherapy",
+      "population": "Unresectable HCC cohort with paired biopsies",
+      "targetAxis": "PD-L1 + VEGF blockade",
+      "relevanceToProgram": "Paired pre- and post-treatment HCC biopsy cohort analysed in Zhu et al. (2022), where myeloid inflammation signatures tracked combination vs. monotherapy outcomes.",
+      "limitations": "Does not evaluate CXCR1/2 inhibition; myeloid comparison is against atezolizumab alone.",
+      "evidenceTier": "documented",
+      "evidenceIds": ["d-zhu-design", "a-zhu-myeloid-vs-atezolizumab"],
+      "registryUrl": "https://clinicaltrials.gov/study/NCT02715531",
+      "externalRegistryContext": false
+    },
+    {
+      "id": "trial-bms986253-hcc",
+      "registryId": "NCT04050462",
+      "name": "Nivolumab + BMS-986253 (Anti-IL-8) or Cabiralizumab in Advanced HCC",
+      "phase": "Phase 2",
+      "regimen": "Nivolumab (anti-PD-1) + BMS-986253 (anti-IL-8 monoclonal antibody)",
+      "population": "Patients with advanced hepatocellular carcinoma",
+      "targetAxis": "Direct IL-8 (CXCL8) ligand neutralisation + PD-1 blockade",
+      "relevanceToProgram": "External ClinicalTrials.gov precedent testing IL-8 pathway blockade alongside immune checkpoint inhibition directly in advanced HCC.",
+      "limitations": "External registry context only (not among the 4 primary reviewed abstracts). Tests anti-IL-8 + nivolumab rather than small-molecule CXCR1/2 inhibition + atezolizumab/bevacizumab.",
+      "evidenceTier": "hypothesis",
+      "evidenceIds": ["h-intervention"],
+      "registryUrl": "https://clinicaltrials.gov/study/NCT04050462",
+      "externalRegistryContext": true
+    },
+    {
+      "id": "trial-neoadj-il8-hcc",
+      "registryId": "NCT04123379",
+      "name": "Neoadjuvant Nivolumab + Anti-IL-8 (BMS-986253) in Resectable HCC or NSCLC",
+      "phase": "Phase 2",
+      "regimen": "Nivolumab + BMS-986253 (neoadjuvant setting)",
+      "population": "Resectable hepatocellular carcinoma or non-small cell lung cancer",
+      "targetAxis": "IL-8 ligand neutralisation + PD-1 blockade",
+      "relevanceToProgram": "External registry study incorporating pre- and post-treatment tissue sampling with anti-IL-8 therapy in HCC.",
+      "limitations": "External registry context only; neoadjuvant resectable setting rather than advanced unresectable HCC on atezolizumab + bevacizumab.",
+      "evidenceTier": "hypothesis",
+      "evidenceIds": ["h-intervention"],
+      "registryUrl": "https://clinicaltrials.gov/study/NCT04123379",
+      "externalRegistryContext": true
+    },
+    {
+      "id": "trial-cubic-azd5069",
+      "registryId": "ISRCTN12669009",
+      "name": "CUBIC: AZD5069 (CXCR2 Antagonist) + Durvalumab in Advanced HCC",
+      "phase": "Phase 1/2",
+      "regimen": "AZD5069 (oral CXCR2 antagonist) + Durvalumab (anti-PD-L1)",
+      "population": "Patients with advanced hepatocellular carcinoma",
+      "targetAxis": "CXCR2 receptor blockade + PD-L1 blockade",
+      "relevanceToProgram": "External registry precedent directly combining a CXCR2 antagonist with anti-PD-L1 in advanced HCC to target myeloid/neutrophil infiltration.",
+      "limitations": "External registry context only; combines CXCR2 inhibition with durvalumab (no anti-VEGF bevacizumab backbone), and trial outcomes were not reviewed in this workspace.",
+      "evidenceTier": "hypothesis",
+      "evidenceIds": ["h-intervention"],
+      "registryUrl": "https://www.isrctn.com/ISRCTN12669009",
+      "externalRegistryContext": true
+    },
+    {
+      "id": "trial-navarixin-solid",
+      "registryId": "NCT03473925",
+      "name": "Navarixin (MK-7123) + Pembrolizumab in Select Solid Tumors",
+      "phase": "Phase 2",
+      "regimen": "Navarixin (CXCR1/2 antagonist) + Pembrolizumab (anti-PD-1)",
+      "population": "NSCLC, CRPC, and MSS colorectal cancer (non-HCC)",
+      "targetAxis": "Dual CXCR1/2 antagonism + PD-1 blockade",
+      "relevanceToProgram": "Important cautionary external precedent: demonstrates that adding CXCR1/2 antagonism to checkpoint blockade without HCC-specific or VEGF-context selection closed early for insufficient activity in non-HCC cohorts.",
+      "limitations": "External registry context only; non-HCC tumours without bevacizumab, underscoring why biomarker-guided translational testing is necessary before trial expansion.",
+      "evidenceTier": "hypothesis",
+      "evidenceIds": ["h-intervention"],
+      "registryUrl": "https://clinicaltrials.gov/study/NCT03473925",
+      "externalRegistryContext": true
+    }
+  ]
+}

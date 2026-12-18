@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 1,
+  "programId": "hcc-cxcl8",
+  "experiments": [
+    {
+      "id": "exp-node-vegf-blockade",
+      "targetKind": "node",
+      "targetId": "vegf-blockade",
+      "title": "Paired Pre/Post-Bevacizumab Vascular Normalisation & Stress Audit",
+      "coreHypothesis": "VEGF blockade in HCC triggers measurable endothelial pruning and early circulating angiogenic stress markers within the first 3 weeks of therapy.",
+      "falsificationCriterion": "Hypothesis is falsified if paired baseline vs. Week 3 HCC plasma/biopsy samples show no shift in VEGF-A / soluble VEGFR2 or microvascular hypoxia markers relative to untreated controls.",
+      "recommendedAssay": "Retrospective paired plasma multiplex ELISA (VEGF-A, PlGF, sVEGFR2) + archival GO30140 paired RNA-seq re-analysis",
+      "costTier": 1,
+      "timeline": "2–4 weeks (existing biobank samples)",
+      "modelSystem": "Stored human HCC plasma / paired biopsy transcriptome cohorts (GO30140-style) or syngeneic murine HCC",
+      "perturbationArms": [
+        "Anti-VEGF (bevacizumab / B20-4.1.1) + anti-PD-L1",
+        "Anti-PD-L1 monotherapy comparator"
+      ],
+      "controls": [
+        "Pre-treatment matched baseline plasma/biopsy",
+        "Isotype IgG control arm in preclinical HCC"
+      ],
+      "primaryReadout": "Fold-change in plasma angiogenic factors and tissue microvascular density (CD31) at Week 3",
+      "bloodSurrogateBridge": {
+        "linkedSurrogateIds": ["plasma-vegfa", "albi-score"],
+        "expectedReadout": "Early plasma VEGF-A rebound coupled with stable ALBI reserve separates vascular drug engagement from liver decompensation.",
+        "bridgeTest": "Correlate Week 3 plasma VEGF-A / PlGF fold-change against tissue CD31 pruning in paired human or murine HCC specimens."
+      },
+      "evidenceTier": "documented",
+      "evidenceIds": ["d-bev-anti-vegf", "d-zhu-design"],
+      "unverifiedPlaceholder": true
+    },
+    {
+      "id": "exp-node-hypoxia-stress",
+      "targetKind": "node",
+      "targetId": "hypoxia-stress",
+      "title": "Hypoxia vs. Normoxia HCC Organoid & Cell-Line Stress Assay",
+      "coreHypothesis": "Hypoxic stress (1% O2) activates HIF-1α signalling and transcriptionally upregulates CXCL8 in HCC tumour and myeloid co-cultures.",
+      "falsificationCriterion": "Hypothesis is falsified if 1% O2 or CoCl2 chemical hypoxia fails to raise HIF-1α targets (CA9, VEGFA) or CXCL8 transcript/protein above normoxic baseline.",
+      "recommendedAssay": "24–48h 1% O2 vs. 21% O2 HCC cell/organoid culture with qPCR + conditioned-media IL-8 ELISA",
+      "costTier": 1,
+      "timeline": "1–2 weeks",
+      "modelSystem": "Human HCC cell lines (e.g., Hep3B, Huh7, SNU-449) and patient-derived HCC organoids ± monocyte co-culture",
+      "perturbationArms": [
+        "Normoxia (21% O2) baseline",
+        "Hypoxia (1% O2) 24h & 48h",
+        "Hypoxia (1% O2) + HIF-1α siRNA/inhibitor rescue"
+      ],
+      "controls": [
+        "Normoxia vehicle control",
+        "Positive HIF-1α target gene readout (VEGFA, CA9)"
+      ],
+      "primaryReadout": "Conditioned-media IL-8 (pg/mL per 10^5 cells) and intracellular CXCL8 / CA9 mRNA fold-change",
+      "bloodSurrogateBridge": {
+        "linkedSurrogateIds": ["serum-il8-baseline", "plasma-vegfa"],
+        "expectedReadout": "Secreted supernatant IL-8 tracks intracellular hypoxia score, supporting plasma IL-8 as a downstream stress readout.",
+        "bridgeTest": "Test Pearson/Spearman correlation between tumour hypoxia gene score and matched plasma IL-8 in biobanked HCC samples."
+      },
+      "evidenceTier": "hypothesis",
+      "evidenceIds": ["h-vegf-hypoxia", "h-hypoxia-cxcl8"],
+      "unverifiedPlaceholder": true
+    },
+    {
+      "id": "exp-node-cxcl8-induction",
+      "targetKind": "node",
+      "targetId": "cxcl8-induction",
+      "title": "Matched Plasma IL-8 vs. Tumor CXCL8 Calibration & Serial Kinetics",
+      "coreHypothesis": "Circulating plasma/serum IL-8 reflects intratumoral CXCL8 expression (primarily in myeloid or stressed tumour cells) and defines HCC-specific cut-offs.",
+      "falsificationCriterion": "Hypothesis is falsified if plasma IL-8 shows zero correlation with tumour CXCL8 RNA/IHC or rises non-specifically with tumour size/liver inflammation alone.",
+      "recommendedAssay": "Matched baseline plasma IL-8 ELISA + FFPE tumour CXCL8 qPCR/RNA-seq correlation + serial Week 3 plasma ELISA",
+      "costTier": 2,
+      "timeline": "3–6 weeks",
+      "modelSystem": "Annotated HCC patient biobank (matched baseline blood + tissue + Week 3/6 serial plasma)",
+      "perturbationArms": [
+        "Baseline high vs. low plasma IL-8 strata",
+        "Serial on-treatment rising vs. falling IL-8 trajectories"
+      ],
+      "controls": [
+        "Healthy donor and cirrhotic non-HCC liver disease plasma controls",
+        "CRP / infection clinical covariate adjustment"
+      ],
+      "primaryReadout": "Spearman correlation (rho) between plasma IL-8 (pg/mL) and tumour CXCL8 TPM, adjusted for Child-Pugh/ALBI and tumour volume",
+      "bloodSurrogateBridge": {
+        "linkedSurrogateIds": ["serum-il8-baseline", "serum-il8-delta", "crp-blood"],
+        "expectedReadout": "Establishes whether Tier 1 serum IL-8 faithfully mirrors Tier 3 tumour CXCL8 independently of CRP acute-phase inflammation.",
+        "bridgeTest": "Multivariable regression of plasma IL-8 against tumour CXCL8 expression controlling for serum CRP and ALBI score."
+      },
+      "evidenceTier": "association",
+      "evidenceIds": ["a-il8-pan-cancer", "a-il8-atezolizumab-uc-rcc", "d-il8-myeloid-source"],
+      "unverifiedPlaceholder": true
+    },
+    {
+      "id": "exp-node-cxcr12-signalling",
+      "targetKind": "node",
+      "targetId": "cxcr12-signalling",
+      "title": "CXCR1/2 Receptor Occupancy & Myeloid Signalling Blockade Check",
+      "coreHypothesis": "CXCL8 engages functional CXCR1/2 receptors on HCC-infiltrating neutrophils/MDSCs (or tumour cells) and triggers ERK/AKT/calcium signalling reversible by CXCR1/2 antagonism.",
+      "falsificationCriterion": "Hypothesis is falsified if CXCR1 and CXCR2 protein/RNA are absent on HCC myeloid/tumour compartments or if selective CXCR1/2 blockade fails to inhibit CXCL8-induced migration/p-ERK.",
+      "recommendedAssay": "HCC FFPE multiplex IHC (CXCR1, CXCR2, CD15, CD14, CD68) + ex vivo peripheral neutrophil/PMN-MDSC chemotaxis assay ± CXCR1/2 antagonist",
+      "costTier": 2,
+      "timeline": "2–4 weeks",
+      "modelSystem": "Human HCC FFPE sections + freshly isolated peripheral PMN-MDSCs / neutrophils from HCC patients",
+      "perturbationArms": [
+        "Recombinant CXCL8 stimulation alone",
+        "Recombinant CXCL8 + CXCR1/2 antagonist (e.g., reparixin/navarixin/SX-682 tool compound)",
+        "Recombinant CXCL8 + neutralising anti-CXCL8 antibody"
+      ],
+      "controls": [
+        "Unstimulated vehicle control",
+        "Alternative CXCR2 ligand control (CXCL1/CXCL5) to test ligand redundancy"
+      ],
+      "primaryReadout": "Transwell myeloid chemotaxis index, p-ERK/p-AKT MFI, and % CXCR2+ cells among intratumoral CD15+/CD14+ cells",
+      "bloodSurrogateBridge": {
+        "linkedSurrogateIds": ["pmn-mdsc-flow", "nlr-blood", "tissue-cxcl8-cxcr2"],
+        "expectedReadout": "Peripheral CXCR2+ PMN-MDSC frequency and NLR track intratumoral CXCR2+ myeloid density.",
+        "bridgeTest": "Compare peripheral blood CXCR2+ PMN-MDSC flow frequency with matched FFPE CXCR2+ myeloid IHC counts."
+      },
+      "evidenceTier": "hypothesis",
+      "evidenceIds": ["h-cxcr12-signalling", "h-other-cxcr2-ligands"],
+      "unverifiedPlaceholder": true
+    },
+    {
+      "id": "exp-node-myeloid-angiogenesis",
+      "targetKind": "node",
+      "targetId": "myeloid-angiogenesis",
+      "title": "Myeloid Recruitment & VEGF-Independent Angiogenesis Sprouting Assay",
+      "coreHypothesis": "CXCR1/2-activated myeloid cells promote endothelial sprouting even in the presence of anti-VEGF blockade, and this escape is blocked by CXCR1/2 inhibition.",
+      "falsificationCriterion": "Hypothesis is falsified if CXCR1/2-stimulated myeloid conditioned media fails to rescue endothelial tube formation under bevacizumab.",
+      "recommendedAssay": "HUVEC / liver sinusoidal endothelial sprouting assay with bevacizumab + CXCL8-primed myeloid conditioned media ± CXCR1/2 inhibitor",
+      "costTier": 2,
+      "timeline": "2–3 weeks",
+      "modelSystem": "Primary human monocytes/neutrophils co-cultured with liver sinusoidal endothelial cells (LSECs) or HUVECs",
+      "perturbationArms": [
+        "Bevacizumab alone",
+        "Bevacizumab + CXCL8-primed myeloid conditioned media",
+        "Bevacizumab + CXCL8-primed myeloid media + CXCR1/2 antagonist"
+      ],
+      "controls": [
+        "VEGF-A positive sprouting control",
+        "Unprimed myeloid conditioned media control"
+      ],
+      "primaryReadout": "Endothelial tube length / branch points and CD8+ T-cell suppression index in autologous co-culture",
+      "bloodSurrogateBridge": {
+        "linkedSurrogateIds": ["nlr-blood", "pmn-mdsc-flow", "tissue-cd8-spatial"],
+        "expectedReadout": "High NLR and peripheral PMN-MDSC burden correspond to an immunosuppressive, pro-angiogenic myeloid state rather than Zhu et al.'s favourable myeloid signature.",
+        "bridgeTest": "Profile transcriptional overlap between peripheral sorted PMN-MDSCs from high-NLR patients and Cappuyns TREM2+/CD14+ resistance vs. Zhu myeloid signatures."
+      },
+      "evidenceTier": "association",
+      "evidenceIds": ["h-myeloid-angiogenesis", "a-zhu-myeloid-vs-atezolizumab", "a-cappuyns-myeloid-resistance"],
+      "unverifiedPlaceholder": true
+    },
+    {
+      "id": "exp-node-adaptive-resistance",
+      "targetKind": "node",
+      "targetId": "adaptive-resistance",
+      "title": "Longitudinal Progression Biobank & Preclinical Combination Survival Check",
+      "coreHypothesis": "Adding CXCR1/2 blockade to anti-PD-L1 + anti-VEGF delays acquired progression specifically in models exhibiting treatment-induced Cxcl1/2/IL-8 elevation.",
+      "falsificationCriterion": "Hypothesis is falsified if triple combination (anti-PD-L1 + anti-VEGF + CXCR1/2 inhibitor) shows no incremental tumour growth delay or CD8+ infiltration over anti-PD-L1 + anti-VEGF in high-myeloid HCC models.",
+      "recommendedAssay": "Orthotopic syngeneic HCC model (e.g., Hepa1-6 / hydrodynamic Myc;Trp53) treated with anti-PD-L1 + anti-VEGF ± CXCR1/2 inhibitor, tracking serial blood biomarkers",
+      "costTier": 4,
+      "timeline": "6–10 weeks",
+      "modelSystem": "Immunocompetent orthotopic HCC mouse models (CTNNB1 WT vs. CTNNB1 mutant backgrounds) + longitudinal human progression biobank",
+      "perturbationArms": [
+        "Anti-PD-L1 + anti-VEGF (standard backbone)",
+        "Anti-PD-L1 + anti-VEGF + CXCR1/2 inhibitor",
+        "Stratified by CTNNB1 WT vs. CTNNB1 mutant model"
+      ],
+      "controls": [
+        "Vehicle control",
+        "CXCR1/2 inhibitor monotherapy arm"
+      ],
+      "primaryReadout": "Tumour volume kinetics, survival to endpoint, intratumoral CD8+/Treg ratio, and serial plasma chemokine levels",
+      "bloodSurrogateBridge": {
+        "linkedSurrogateIds": ["serum-il8-delta", "afp-trajectory", "ctdna-ctnnb1"],
+        "expectedReadout": "Longitudinal blood cytokine rise and ctDNA/AFP trajectory precede radiographic escape by 2–4 weeks.",
+        "bridgeTest": "Sample weekly tail-vein plasma chemokines and ctDNA/AFP in treated mice and correlate early inflection with time to progression."
+      },
+      "evidenceTier": "hypothesis",
+      "evidenceIds": ["h-adaptive-resistance", "h-intervention"],
+      "unverifiedPlaceholder": true
+    },
+    {
+      "id": "exp-edge-vegf-hypoxia",
+      "targetKind": "edge",
+      "targetId": "edge-vegf-hypoxia",
+      "title": "Causal Link Test: VEGF Blockade → Tumour Hypoxia Stress",
+      "coreHypothesis": "Anti-VEGF exposure causally lowers intratumoral oxygenation (pimonidazole / HIF-1α) in HCC rather than solely normalising perfusion.",
+      "falsificationCriterion": "Link is falsified if anti-VEGF dosing increases vascular normalisation without elevating pimonidazole adducts or HIF-1α signatures in HCC.",
+      "recommendedAssay": "Pimonidazole hypoxia staining + CAIX/HIF-1α IHC in short-term anti-VEGF-treated HCC xenografts/syngeneic tumours",
+      "costTier": 2,
+      "timeline": "3 weeks",
+      "modelSystem": "Syngeneic murine HCC or patient-derived HCC xenografts harvested at Day 7 & Day 14 post-anti-VEGF",
+      "perturbationArms": [
+        "Anti-VEGF Days 0–7",
+        "Anti-VEGF Days 0–14 (testing pruning vs. transient normalisation window)"
+      ],
+      "controls": [
+        "Isotype IgG control",
+        "Vascular perfusion lectin dye control"
+      ],
+      "primaryReadout": "Pimonidazole-positive hypoxic area (%) and HIF-1α nuclear score",
+      "bloodSurrogateBridge": {
+        "linkedSurrogateIds": ["plasma-vegfa", "albi-score"],
+        "expectedReadout": "Circulating PlGF / VEGF-A shift tracks onset of tissue pimonidazole positivity.",
+        "bridgeTest": "Correlate Day 7/14 plasma angiogenic panel against matched tumour pimonidazole area."
+      },
+      "evidenceTier": "hypothesis",
+      "evidenceIds": ["h-vegf-hypoxia"],
+      "unverifiedPlaceholder": true
+    },
+    {
+      "id": "exp-edge-hypoxia-cxcl8",
+      "targetKind": "edge",
+      "targetId": "edge-hypoxia-cxcl8",
+      "title": "Causal Link Test: Hypoxia → CXCL8 Induction",
+      "coreHypothesis": "Hypoxia directly drives CXCL8 promoter activation and protein secretion in HCC cells or tumour-conditioned macrophages.",
+      "falsificationCriterion": "Link is falsified if HIF-1α/NF-κB knockdown or normoxic re-oxygenation fails to abrogate hypoxia-induced CXCL8 secretion.",
+      "recommendedAssay": "Hypoxia time-course (6h, 24h, 48h) with HIF1A/RELA siRNA knockdown and supernatant IL-8 ELISA",
+      "costTier": 1,
+      "timeline": "1–2 weeks",
+      "modelSystem": "Human HCC cell lines and primary human monocyte-derived macrophages",
+      "perturbationArms": [
+        "Hypoxia (1% O2) + non-targeting siRNA",
+        "Hypoxia (1% O2) + HIF1A siRNA",
+        "Hypoxia (1% O2) + NF-κB inhibitor"
+      ],
+      "controls": [
+        "Normoxia (21% O2) control",
+        "Cell viability / LDH cytotoxicity control to exclude non-specific cell lysis"
+      ],
+      "primaryReadout": "Conditioned-media IL-8 concentration (pg/mL) normalised to viable cell count",
+      "bloodSurrogateBridge": {
+        "linkedSurrogateIds": ["serum-il8-delta", "tissue-hypoxia-sig"],
+        "expectedReadout": "Confirming direct hypoxic secretion justifies pairing on-treatment serum IL-8 delta with baseline hypoxia context.",
+        "bridgeTest": "Verify whether supernatant IL-8 rise occurs prior to cell death markers."
+      },
+      "evidenceTier": "hypothesis",
+      "evidenceIds": ["h-hypoxia-cxcl8"],
+      "unverifiedPlaceholder": true
+    },
+    {
+      "id": "exp-edge-cxcl8-cxcr12",
+      "targetKind": "edge",
+      "targetId": "edge-cxcl8-cxcr12",
+      "title": "Causal Link Test: CXCL8 → CXCR1/2 Signalling Specificity",
+      "coreHypothesis": "Elevated HCC-derived CXCL8 signals predominantly via CXCR1/2 (rather than off-target receptors) and is not fully redundant with non-CXCL8 ligands.",
+      "falsificationCriterion": "Link is falsified if anti-CXCL8 neutralisation fails to mimic CXCR1/2 blockade (indicating dominant CXCL1/2/5 redundancy) or if CXCR1/2 blockade fails to block HCC-conditioned myeloid activation.",
+      "recommendedAssay": "HCC conditioned-media myeloid activation rescue comparing anti-CXCL8 mAb vs. small-molecule CXCR1/2 antagonist",
+      "costTier": 2,
+      "timeline": "2 weeks",
+      "modelSystem": "Human primary neutrophils/monocytes stimulated with hypoxic HCC organoid conditioned media",
+      "perturbationArms": [
+        "Hypoxic HCC conditioned media + IgG",
+        "Hypoxic HCC conditioned media + anti-CXCL8 neutralising antibody",
+        "Hypoxic HCC conditioned media + dual CXCR1/2 antagonist"
+      ],
+      "controls": [
+        "Unconditioned control media",
+        "Recombinant CXCL8 + CXCL1 dual-ligand comparison"
+      ],
+      "primaryReadout": "Myeloid calcium flux / chemotaxis and immunosuppressive PD-L1 / ARG1 induction",
+      "bloodSurrogateBridge": {
+        "linkedSurrogateIds": ["serum-il8-baseline", "pmn-mdsc-flow"],
+        "expectedReadout": "Determines whether blood IL-8 alone suffices or if broader CXCR2 ligands must be tracked alongside peripheral MDSCs.",
+        "bridgeTest": "Measure both CXCL8 and CXCL1/CXCL5 in patient plasma to check co-variation with peripheral PMN-MDSC activation."
+      },
+      "evidenceTier": "hypothesis",
+      "evidenceIds": ["h-cxcr12-signalling", "h-other-cxcr2-ligands"],
+      "unverifiedPlaceholder": true
+    },
+    {
+      "id": "exp-edge-cxcr12-myeloid",
+      "targetKind": "edge",
+      "targetId": "edge-cxcr12-myeloid",
+      "title": "Causal Link Test: CXCR1/2 Signalling → Myeloid Recruitment & Angiogenesis",
+      "coreHypothesis": "Blocking CXCR1/2 decreases intratumoral neutrophil/MDSC trafficking and alternative angiogenic factor release in HCC.",
+      "falsificationCriterion": "Link is falsified if CXCR1/2 inhibition fails to reduce CD11b+Ly6G+ / CD14+ infiltration or VEGF-independent vessel density in vivo.",
+      "recommendedAssay": "3D HCC-myeloid-endothelial spheroid invasion assay ± CXCR1/2 antagonist + murine intratumoral flow cytometry",
+      "costTier": 3,
+      "timeline": "3–5 weeks",
+      "modelSystem": "3D multicellular HCC-myeloid-endothelial co-culture spheroids and orthotopic HCC model",
+      "perturbationArms": [
+        "Control vehicle",
+        "CXCR1/2 inhibitor across 3 concentrations",
+        "Anti-VEGF + CXCR1/2 inhibitor"
+      ],
+      "controls": [
+        "Myeloid-depleted spheroid control",
+        "CXCR2-knockout myeloid donor control (where available)"
+      ],
+      "primaryReadout": "Infiltrating myeloid cells per spheroid / mg tumour and CD31+ microvascular sprouts",
+      "bloodSurrogateBridge": {
+        "linkedSurrogateIds": ["nlr-blood", "pmn-mdsc-flow"],
+        "expectedReadout": "Peripheral NLR and PMN-MDSC shifts mirror intratumoral myeloid trafficking reductions upon CXCR1/2 blockade.",
+        "bridgeTest": "Track paired blood NLR/PMN-MDSC counts vs. tumour myeloid flow cytometry in treated mice."
+      },
+      "evidenceTier": "hypothesis",
+      "evidenceIds": ["h-myeloid-angiogenesis"],
+      "unverifiedPlaceholder": true
+    },
+    {
+      "id": "exp-edge-myeloid-resistance",
+      "targetKind": "edge",
+      "targetId": "edge-myeloid-resistance",
+      "title": "Causal Link Test: Myeloid Angiogenesis → Adaptive Therapy Escape",
+      "coreHypothesis": "Myeloid-driven alternative angiogenesis and T-cell exclusion causally mediate escape from anti-PD-L1 + anti-VEGF, and myeloid depletion/reprogramming restores CD8+ T-cell killing.",
+      "falsificationCriterion": "Link is falsified if depleting CXCR2+ myeloid cells fails to restore CD8+ T-cell cytotoxicity or fails to alter progression kinetics under anti-PD-L1 + anti-VEGF.",
+      "recommendedAssay": "Ex vivo patient-derived tumour fragment (PDTF) / organoid + autologous TIL killing assay with anti-PD-L1 + anti-VEGF ± CXCR1/2 inhibitor",
+      "costTier": 3,
+      "timeline": "4 weeks",
+      "modelSystem": "Ex vivo HCC patient-derived tumour fragments or orthotopic HCC with CD8+ depletion rescue check",
+      "perturbationArms": [
+        "Anti-PD-L1 + anti-VEGF",
+        "Anti-PD-L1 + anti-VEGF + CXCR1/2 inhibitor",
+        "Anti-PD-L1 + anti-VEGF + CXCR1/2 inhibitor + anti-CD8 depletion (mechanistic dependency test)"
+      ],
+      "controls": [
+        "IgG isotype control",
+        "Paired CTNNB1 WT vs. CTNNB1 mutant tumour fragments"
+      ],
+      "primaryReadout": "Granzyme B+ CD8+ T-cell activation, cleaved caspase-3 tumour killing, and IFN-gamma release",
+      "bloodSurrogateBridge": {
+        "linkedSurrogateIds": ["serum-il8-delta", "ctdna-ctnnb1", "tissue-cd8-spatial"],
+        "expectedReadout": "Tests both whether blood IL-8 delta tracks functional T-cell rescue and whether CTNNB1 genotype modifies the magnitude of rescue.",
+        "bridgeTest": "Stratify ex vivo PDTF rescue results by CTNNB1 ctDNA/tissue status and baseline/delta supernatant IL-8."
+      },
+      "evidenceTier": "hypothesis",
+      "evidenceIds": ["h-adaptive-resistance", "h-ctnnb1-context"],
+      "unverifiedPlaceholder": true
+    }
+  ]
+}
